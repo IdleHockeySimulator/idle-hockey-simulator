@@ -25,6 +25,18 @@ for(let i=0;i<entries.length;i+=4){
 }
 const total=results.reduce((n,x)=>n+x.count,0);
 const missing=results.filter(x=>!x.players.some(p=>p.name&&p.role_key));
+const canonicalRules=[
+ [/металлург/i,"Металлург"],[/авангард/i,"Авангард"],[/автомобилист/i,"Автомобилист"],[/адмирал/i,"Адмирал"],[/ак барс/i,"Ак Барс"],[/амур/i,"Амур"],[/барыс/i,"Барыс"],[/нефтехимик/i,"Нефтехимик"],[/салават/i,"Салават Юлаев"],[/сибирь/i,"Сибирь"],[/трактор/i,"Трактор"],[/цска/i,"ЦСКА"],[/динамо\\s*мн/i,"Динамо Минск"],[/динамо\\s*м$/i,"Динамо Москва"],[/лада/i,"Лада"],[/локомотив/i,"Локомотив"],[/северсталь/i,"Северсталь"],[/ска/i,"СКА"],[/сочи/i,"Сочи"],[/спартак/i,"Спартак"],[/торпедо/i,"Торпедо"],[/дракон|dragon/i,"Шанхай Дрэгонс"]];
+function canonical(name){return canonicalRules.find(([re])=>re.test(name))?.[1]||null}
+const mapped=results.map(x=>({source:x.team,club:canonical(x.team)}));
+const unknown=mapped.filter(x=>!x.club);
+const duplicates=mapped.filter((x,i)=>mapped.findIndex(y=>y.club===x.club)!==i);
+const roles=[...new Set(results.flatMap(x=>x.players.map(p=>p.role_key)))];
+if(unknown.length||duplicates.length||new Set(mapped.map(x=>x.club)).size!==22)throw Error("Club mapping mismatch: "+JSON.stringify({unknown,duplicates}));
+if(roles.some(x=>!["forward","defensemen","goaltender"].includes(x)))throw Error("Unknown role keys: "+roles.join(", "));
+console.log("Canonical club mapping:",mapped.map(x=>x.source+" => "+x.club).join("; "));
+console.log("Position keys validated:",roles.join(", "));
+
 console.log("Team rosters:",results.map(x=>x.team+" ("+x.count+")").join("; "));
 console.log("Total active roster entries:",total);
 const sample=results[0]?.players?.[0]||{};

@@ -12,9 +12,53 @@
   .wrap{padding:22px 24px}
   .scoreboard{max-width:100%}
 }
+
+/* Idle Hockey Simulator — graphite glass visual system */
+:root{color-scheme:dark;--bg:#090a0c;--panel:rgba(27,29,33,.72);--panel2:rgba(39,41,46,.78);--line:rgba(255,255,255,.105);--text:#f4f3f0;--muted:#a3a4a8;--accent:#d69a58;--green:#73c69a;--red:#e47e78;--gold:#e4b66e;--glass:rgba(255,255,255,.055);--shadow:0 16px 42px rgba(0,0,0,.24)}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(255,255,255,.10),transparent 42%),radial-gradient(ellipse at 100% 25%,rgba(214,154,88,.055),transparent 35%),#090a0c;color:var(--text)}
+.top{background:linear-gradient(125deg,rgba(32,34,38,.88),rgba(17,18,21,.78));border-bottom:1px solid var(--line);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%)}
+.brand span{color:#d9a36c}.pill{border-color:rgba(214,154,88,.42);color:#e6bd91;background:rgba(214,154,88,.08)}
+.card,.quick{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);border-radius:17px}
+.metric strong{letter-spacing:-.035em}.sectionhead h2{letter-spacing:-.02em}
+.btn{background:linear-gradient(135deg,#e0ad75,#c98748);color:#17120d;box-shadow:0 5px 18px rgba(201,135,72,.16)}
+.btn.secondary{background:rgba(255,255,255,.065);border:1px solid var(--line);color:var(--text);box-shadow:none}
+.btn.danger{background:#713d3b;color:#fff}
+.quick{transition:transform .18s ease,border-color .18s ease,background .18s ease}.quick:active{transform:scale(.985)}
+.nav{background:rgba(17,18,21,.76);border-top:1px solid rgba(255,255,255,.12);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);box-shadow:0 -10px 35px rgba(0,0,0,.22)}
+.nav button.active{color:#e4ad75}
+.avatar{background:rgba(214,154,88,.14);color:#e9bb8c;border:1px solid rgba(214,154,88,.16)}
+.bar{background:rgba(255,255,255,.10)}.bar i{background:linear-gradient(90deg,#8fc7a5,#d6ad75)}
+.tabs button{background:rgba(255,255,255,.055);border:1px solid var(--line);color:var(--muted)}
+.tabs button.active{border-color:rgba(214,154,88,.6);color:#e9bd91;background:rgba(214,154,88,.10)}
+.scoreboard{background:linear-gradient(145deg,rgba(42,43,47,.88),rgba(19,20,23,.84));border:1px solid rgba(255,255,255,.14);box-shadow:var(--shadow);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.formrow select,.row select,select{background-color:rgba(255,255,255,.07)!important;color:var(--text)!important;border-color:var(--line)!important}
+select option{background:#202125;color:#f4f3f0}
+.notice{background:rgba(214,154,88,.09);border-left-color:#d69a58;color:#e8c69f}
+.toast{background:rgba(34,35,39,.92);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(22px);box-shadow:var(--shadow)}
+.theme-toggle{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--text);font-size:17px;display:grid;place-items:center}
+.player{border-color:var(--line)}
+.table th,.table td{border-color:var(--line)}
+@media(min-width:800px){.top{border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px}.wrap{padding-top:25px}.screen.active{max-width:920px}}
+@media(prefers-reduced-motion:no-preference){.card,.quick,.btn,.nav{transition:background .2s ease,border-color .2s ease,transform .2s ease}}
+/* Optional light theme, matching the KHL site's two-theme approach */
+:root[data-theme="light"]{color-scheme:light;--bg:#e9e9e7;--panel:rgba(255,255,255,.76);--panel2:rgba(245,245,243,.88);--line:rgba(25,26,28,.12);--text:#202124;--muted:#6d6f73;--accent:#b9793d;--green:#27865b;--red:#c94d4d;--gold:#a96f30;--glass:rgba(255,255,255,.72);--shadow:0 12px 30px rgba(24,24,24,.07)}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 50% -18%,rgba(255,255,255,.95),transparent 48%),#e9e9e7}
+:root[data-theme="light"] .top{background:linear-gradient(125deg,rgba(255,255,255,.86),rgba(239,239,236,.82))}
+:root[data-theme="light"] .brand span{color:#a86b35}
+:root[data-theme="light"] .pill{color:#8a592d;border-color:rgba(169,111,48,.35);background:rgba(169,111,48,.07)}
+:root[data-theme="light"] .nav{background:rgba(250,250,248,.82);border-color:rgba(25,26,28,.12)}
+:root[data-theme="light"] .nav button.active{color:#9a612e}
+:root[data-theme="light"] .avatar{background:rgba(169,111,48,.10);color:#8d5b2e}
+:root[data-theme="light"] .tabs button{background:rgba(255,255,255,.58);color:#626367}
+:root[data-theme="light"] .tabs button.active{color:#8d5b2e;background:rgba(169,111,48,.08)}
+:root[data-theme="light"] .scoreboard{background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(235,235,232,.88));border-color:rgba(25,26,28,.12)}
+:root[data-theme="light"] select option{background:#fff;color:#202124}
+:root[data-theme="light"] .notice{background:rgba(169,111,48,.08);color:#72502d}
+:root[data-theme="light"] .toast{background:rgba(255,255,255,.94);color:#202124;border-color:rgba(25,26,28,.14)}
+:root[data-theme="light"] .theme-toggle{background:rgba(0,0,0,.04);color:#333}
 </style></head>
 <body><div class="app">
-<header class="top"><div class="sub">МОБИЛЬНЫЙ ХОККЕЙНЫЙ МЕНЕДЖЕР</div><div class="brand">IDLE HOCKEY <span>SIMULATOR 2.8</span></div><div class="clubline"><div><div class="sub">ТВОЯ ОРГАНИЗАЦИЯ</div><h1>Металлург Магнитогорск</h1><div class="muted small">КХЛ · Карьера #001 · 2026/27</div></div><div class="pill">HARDCORE</div></div></header>
+<header class="top"><div class="sub">МОБИЛЬНЫЙ ХОККЕЙНЫЙ МЕНЕДЖЕР</div><div class="brand">IDLE HOCKEY <span>SIMULATOR 2.9</span></div><div class="clubline"><div><div class="sub">ТВОЯ ОРГАНИЗАЦИЯ</div><h1>Металлург Магнитогорск</h1><div class="muted small">КХЛ · Карьера #001 · 2026/27</div></div><div style="display:flex;gap:8px;align-items:center"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">☼</button><div class="pill">HARDCORE</div></div></div></header>
 <main class="wrap">
 <section id="home" class="screen active"><div class="metrics"><div class="card metric"><small>Бюджет клуба</small><strong id="cash">350 млн ₽</strong></div><div class="card metric"><small>Текущий день</small><strong id="date">13.12.2026</strong></div><div class="card metric"><small>Рекорд сезона</small><strong id="record">0–0–0</strong><small>Победы–ОТ–Поражения</small></div><div class="card metric"><small>Командный рейтинг</small><strong id="ovr">84 OVR</strong></div></div>
 <div class="sectionhead"><h2>Следующий матч</h2><small id="nextDate">15 декабря</small></div><div class="card"><div class="teamnames" id="homeFixtureTeams"><div>МЕТАЛЛУРГ</div><div class="muted">VS</div><div>СОПЕРНИК</div></div><p class="muted small" id="homeFixtureMeta" style="text-align:center">Регулярный чемпионат · игровой календарь</p><button class="btn wide" onclick="App.open('matches')">Перейти к матчу</button></div>
@@ -88,5 +132,6 @@ $('train').onclick=()=>{if(S.trained){toast('Тренировка сегодня
 $('upgradeArena').onclick=()=>upgrade('arena',10);$('upgradeAcademy').onclick=()=>upgrade('academy',8);function upgrade(key,cost){if(S.cash<cost){toast('Недостаточно средств');return}S.cash-=cost;S.expenses+=cost;S[key]++;toast('Уровень инфраструктуры повышен');save()}
 $('exportSave').onclick=()=>{let a=document.createElement('a'),blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='idle-hockey-save.json';a.click();URL.revokeObjectURL(a.href)};$('importSave').onclick=()=>$('saveFile').click();$('saveFile').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x.players||typeof x.cash!=='number')throw Error();S=x;save();toast('Сохранение импортировано')}catch(err){toast('Файл сохранения не распознан')}};
 $('eastTab').onclick=()=>renderStandings('Восток');$('westTab').onclick=()=>renderStandings('Запад');
+const themeToggle=$('themeToggle');function applyTheme(theme){document.documentElement.dataset.theme=theme; if(themeToggle)themeToggle.textContent=theme==='light'?'☾':'☼';try{localStorage.setItem('ihs-theme',theme)}catch(e){}}let savedTheme='dark';try{savedTheme=localStorage.getItem('ihs-theme')||'dark'}catch(e){}applyTheme(savedTheme);if(themeToggle)themeToggle.onclick=()=>applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});render();
 </script></body></html>

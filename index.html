@@ -426,7 +426,7 @@ const leagueClubs=[
 
 // Offline club marks bundled with the game.
 const clubLogoIds={'Металлург':37,'Авангард':34,'Автомобилист':190,'Адмирал':418,'Ак Барс':53,'Амур':54,'Барыс':198,'Нефтехимик':71,'Салават Юлаев':38,'Сибирь':29,'Трактор':25,'ЦСКА':2,'Динамо Москва':719,'Динамо Минск':207,'Лада':66,'Локомотив':1,'Северсталь':56,'СКА':24,'Сочи':451,'Спартак':7,'Торпедо':26,'Шанхай Дрэгонс':568};
-function clubBadge(name,size=48){const id=clubLogoIds[name];if(!id)return '<span class="club-badge club-badge-fallback" style="--badge-size:'+size+'px" role="img" aria-label="'+name+'">КХЛ</span>';const src='./assets/clubs/'+id+'.png';return '<span class="club-badge" style="--badge-size:'+size+'px" role="img" aria-label="Официальная эмблема клуба '+name+'"><img src="'+src+'" alt="'+name+'" loading="eager" decoding="auto" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'club-badge-fallback\');this.parentElement.textContent=\'КХЛ\'"></span>'}
+function clubBadge(name,size=48){const id=clubLogoIds[name];if(!id)return '<span class="club-badge club-badge-fallback" style="--badge-size:'+size+'px" role="img" aria-label="'+name+'">КХЛ</span>';const src='./assets/clubs/'+id+'.webp';return '<span class="club-badge" style="--badge-size:'+size+'px" role="img" aria-label="Официальная эмблема клуба '+name+'"><img src="'+src+'" alt="'+name+'" loading="eager" decoding="auto" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'club-badge-fallback\');this.parentElement.textContent=\'КХЛ\'"></span>'}
 
 const makeStandings=()=>leagueClubs.map(c=>({...c,gp:0,w:0,otw:0,otl:0,l:0,pts:0,gf:0,ga:0}));
 function makeLegacySchedule(club='Металлург'){

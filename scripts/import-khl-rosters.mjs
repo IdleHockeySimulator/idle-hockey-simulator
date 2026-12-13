@@ -19,7 +19,8 @@ function findSessid(html) {
     /bitrix_sessid["']?\s*:\s*["']([^"']+)["']/,
     /name=["']sessid["'][^>]*value=["']([^"']+)["']/,
     /value=["']([^"']+)["'][^>]*name=["']sessid["']/
-  ];  for (const pattern of patterns) {
+  ];
+  for (const pattern of patterns) {
     const match = html.match(pattern);
     if (match) return match[1];
   }
@@ -45,8 +46,14 @@ async function main() {
   if (!root.ok) throw new Error("KHL homepage HTTP " + root.status);
   const html = await root.text();
   const sessid = findSessid(html);
-  const cookie = (root.headers.getSetCookie?.() || [])
-    .map(item => item.split(";")[0]).join("; ");
+  const rawCookies = typeof root.headers.getSetCookie === "function"
+    ? root.headers.getSetCookie()
+    : [root.headers.get("set-cookie") || ""];
+  const cookie = rawCookies
+    .flatMap(value => value.split(/, (?=[^;,]+=)/))
+    .map(item => item.split(";")[0])
+    .filter(Boolean)
+    .join("; ");
 
   async function post(path, fields) {
     const body = new URLSearchParams({ ...fields, sessid });

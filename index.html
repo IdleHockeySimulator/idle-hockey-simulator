@@ -573,7 +573,7 @@ body.match-mode #matches>.matches-date-top{display:none!important}
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.67</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.68</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
       <section id="ihsDebugPanel" class="menu-debug-panel" style="display:none" aria-label="Диагностика игры"><div class="menu-debug-head"><b>Диагностика игры</b><div><button id="ihsDebugCopy" type="button">Скопировать отчёт</button><button id="ihsDebugClear" type="button">Очистить</button></div></div><div id="ihsDebugMeta">Сбор ошибок включён.</div><div id="ihsDebugList"><div>Ошибок пока нет.</div></div></section>
       <div class="menu-hero-mark">🏒</div>
       <div class="menu-eyebrow">ХОККЕЙНЫЙ МЕНЕДЖЕР · СЕЗОН 2026/27</div>
@@ -584,7 +584,7 @@ body.match-mode #matches>.matches-date-top{display:none!important}
         <button class="menu-action" id="loadCareerButton"><span>↻</span><b>Продолжить карьеру</b><small>Вернуться к сохранённому клубу</small></button>
       </div>
       <button class="menu-settings-button" id="settingsButton"><span>⚙</span> Настройки</button>
-      <div class="menu-foot"><span>22 КЛУБА КХЛ</span><i></i><span>АВТОСОХРАНЕНИЕ</span><i></i><span>SIMULATOR 3.67</span></div>
+      <div class="menu-foot"><span>22 КЛУБА КХЛ</span><i></i><span>АВТОСОХРАНЕНИЕ</span><i></i><span>SIMULATOR 3.68</span></div>
     </section>
     <section id="settingsScreen" class="career-screen settings-screen" hidden>
       <button class="back-button" id="settingsBackButton">← Главное меню</button>
@@ -863,7 +863,7 @@ function clubProfile(club){
  const r=leagueRosters[club]||[],f=r.filter(p=>p.pos==='F'),d=r.filter(p=>p.pos==='D'),g=r.find(p=>p.pos==='G'),fallback=Number(leagueClubs.find(c=>c.name===club)?.rating)||70;const avg=(a,k,v)=>a.length?a.reduce((n,p)=>n+(Number(p[k])||v),0)/a.length:v;return{attack:avg(f,'atk',fallback)*.45+avg(f,'shot',fallback)*.35+avg(f,'pass',fallback)*.2,defense:avg(d,'def',fallback)*.72+(Number(g?.ovr)||fallback)*.28,goalie:Number(g?.ovr)||fallback,form:100}
 }
 function activeShiftPlayers(m){ensureLineup();const elapsed=Math.max(0,((Number(m?.period)||1)-1)*20+(Number(m?.minute)||0)-1),shift=Math.floor(elapsed/2)%4,pair=Math.floor(elapsed/2)%3;return{forwards:S.lineup.forwards.slice(shift*3,shift*3+3),defense:S.lineup.defense.slice(pair*2,pair*2+2)}}
-function recordIceTime(m){if(!m)return;const shift=activeShiftPlayers(m);m.playerIceTime=m.playerIceTime||{};[...shift.forwards,...shift.defense,S.lineup.goalie].filter(Boolean).forEach(id=>{m.playerIceTime[String(id)]=(Number(m.playerIceTime[String(id)])||0)+1});}
+function recordIceTime(m){if(!m)return;const shift=activeShiftPlayers(m);m.playerIceTime=m.playerIceTime||{};[...shift.forwards,...shift.defense,S.lineup.goalie].filter(Boolean).forEach(id=>{m.playerIceTime[String(id)]=(Number(m.playerIceTime[String(id)])||0)+1;const player=S.players.find(p=>String(p.id)===String(id));if(player)player.minutesPlayed=(Number(player.minutesPlayed)||0)+1});}
 function pickClubSkater(club,m){let r;if(club===myClub()){const shift=activeShiftPlayers(m);r=S.players.filter(p=>[...shift.forwards,...shift.defense].includes(p.id))}else r=(leagueRosters[club]||[]).filter(p=>p.pos==='F'||p.pos==='D');return r.length?r[Math.floor(Math.random()*r.length)]:null}
 function registerShot(club,m){const p=pickClubSkater(club,m);if(p)p.shots=(p.shots||0)+1;return p}
 let matchTimer=null;function stopMatchTimer(){if(matchTimer){clearInterval(matchTimer);matchTimer=null}}function runMatchSimulation(mode){const m=normalizeActiveMatch();if(!m||m.done){toast('Нет активного матча для симуляции');return}try{if(mode==='minute')minute();else if(mode==='period'){const p=m.period;let n=0;while(S.match&&!S.match.done&&S.match.period===p&&n++<25)minute()}else{let n=0;while(S.match&&!S.match.done&&n++<80)minute()}if(S.match)persistState();renderMatch();if(S.match&&!S.match.done)ensureMatchTimer();else stopMatchTimer()}catch(err){console.error('IHS manual match simulation failed',err);toast('Ошибка симуляции: '+(err&&err.message?err.message:'неизвестная ошибка'));try{renderMatch()}catch(e){}}}function ensureMatchTimer(){stopMatchTimer();const active=normalizeActiveMatch();if(!active||active.done)return;matchTimer=window.setInterval(()=>{const m=normalizeActiveMatch();if(!m||m.done){stopMatchTimer();return}try{minute();if(!S.match||S.match.done){stopMatchTimer();renderMatch();return}renderMatch()}catch(err){ihsDebugRecord('ERROR','Игровой таймер',err);console.error('IHS match timer failed',err);stopMatchTimer();toast('Ошибка симуляции матча: '+(err&&err.message?err.message:'неизвестная ошибка'));}},1000)}

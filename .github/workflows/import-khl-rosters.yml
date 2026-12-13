@@ -13,7 +13,7 @@ permissions:
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,7 +21,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Import official KHL rosters
+      - name: Install parser
+        run: npm install --no-save cheerio
+      - name: Import and validate current KHL rosters
         run: node scripts/import-khl-rosters.mjs
       - name: Upload roster dataset for review
         uses: actions/upload-artifact@v4

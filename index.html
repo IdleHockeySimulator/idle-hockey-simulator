@@ -455,7 +455,7 @@ body.match-mode .ihs-live-match.match-finished .ihs-match-moment,body.match-mode
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><span class="menu-version">ВЕРСИЯ 3.52</span></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><span class="menu-version">ВЕРСИЯ 3.54</span></div>
       <div class="menu-hero-mark">🏒</div>
       <div class="menu-eyebrow">ХОККЕЙНЫЙ МЕНЕДЖЕР · СЕЗОН 2026/27</div>
       <h1 class="start-title">Твой клуб.<br>Твоя история.</h1>
@@ -465,7 +465,7 @@ body.match-mode .ihs-live-match.match-finished .ihs-match-moment,body.match-mode
         <button class="menu-action" id="loadCareerButton"><span>↻</span><b>Продолжить карьеру</b><small>Вернуться к сохранённому клубу</small></button>
       </div>
       <button class="menu-settings-button" id="settingsButton"><span>⚙</span> Настройки</button>
-      <div class="menu-foot"><span>22 КЛУБА КХЛ</span><i></i><span>АВТОСОХРАНЕНИЕ</span><i></i><span>SIMULATOR 3.52</span></div>
+      <div class="menu-foot"><span>22 КЛУБА КХЛ</span><i></i><span>АВТОСОХРАНЕНИЕ</span><i></i><span>SIMULATOR 3.54</span></div>
     </section>
     <section id="settingsScreen" class="career-screen settings-screen" hidden>
       <button class="back-button" id="settingsBackButton">← Главное меню</button>
@@ -654,7 +654,7 @@ function renderMatch(){
  const events=m?(m.events.length?m.events:m.log.map((text,i)=>({text,kind:matchEventKind(text),period:1,minute:i}))):[],last=events[events.length-1],moment=$('matchMoment');
  if(moment){moment.hidden=done;const k=last?.kind||'start',ic=k==='goal'?'🥅':k==='penalty'?'🚨':k==='period'?'🔔':k==='final'?'🏁':k==='shot'?'🧤':'🏒',head=last?(k==='goal'?'ГОЛ!':k==='penalty'?'УДАЛЕНИЕ':k==='period'?'ПЕРЕРЫВ':k==='final'?'МАТЧ ЗАВЕРШЁН':k==='shot'?'ОПАСНЫЙ МОМЕНТ':'ПОСЛЕДНЕЕ СОБЫТИЕ'):'До стартового вбрасывания';moment.className='ihs-match-moment '+(k==='goal'?'goal':k==='penalty'?'penalty':'');moment.innerHTML='<span class="ihs-moment-icon">'+ic+'</span><div><b>'+head+'</b><small>'+(last?last.text:'Подготовь команду к матчу')+'</small></div>'}
  $('matchLog').innerHTML=events.length?events.slice().reverse().map(e=>{const k=e.kind||matchEventKind(e.text),ic=k==='goal'?'🥅':k==='penalty'?'🚨':k==='period'?'🔔':k==='final'?'🏁':k==='shot'?'🧤':'🏒',tm='П'+(e.period||1)+' · '+String(e.minute||0).padStart(2,'0')+':00';return '<article class="ihs-event '+k+'"><span class="ihs-event-time">'+tm+'</span><span class="ihs-event-icon">'+ic+'</span><div><b>'+String(e.text).replaceAll('<','&lt;').replaceAll('>','&gt;')+'</b><small>'+(k==='goal'?'Изменение счёта':k==='penalty'?'Игра в неравных составах':k==='period'?'Событие периода':'Матч · КХЛ')+'</small></div></article>'}).join(''):'<div class="ihs-feed-empty"><span>🏒</span><b>Матч ещё не начался</b><small>Здесь появятся голы, броски, удаления и другие события</small></div>';
- const management=document.querySelector('.ihs-match-management');if(management)management.classList.toggle('live-hidden',active||done);$('backToSchedule').disabled=false;$('backToSchedule').title='Вернуться к расписанию';
+ const management=document.querySelector('.ihs-match-management');if(management)management.classList.toggle('live-hidden',active||done);const backToSchedule=$('backToSchedule');if(backToSchedule){backToSchedule.disabled=false;backToSchedule.title='Вернуться к расписанию'}
  $('startMatch').disabled=done||(!active&&!today);$('startMatch').textContent=done?'Матч завершён':active?'Продолжить матч':today?'Начать матч':'Сегодня нет матча';$('nextMinute').disabled=$('periodSim').disabled=$('fullSim').disabled=!active;
  const result=$('matchFinalResult');if(result)result.hidden=!done;
 }
@@ -744,7 +744,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
     // Explicit update check prevents stale app shells after simply reopening the game.
     reg.update().then(activateWaiting).catch(()=>{});
   }).catch(()=>{});
-}loadLeagueRosters();if(S.calendarMode==='official')repairCareerSchedule(myClub());render();showBootScreen();
+}showBootScreen();try{loadLeagueRosters()}catch(error){leagueRosterLoadStatus='error';console.error('IHS roster initialization failed',error)}try{if(S.calendarMode==='official')repairCareerSchedule(myClub());render()}catch(error){console.error('IHS startup render failed',error)}
 </script></body></html>
 <style>
 .sv-day-compact-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 2px 13px;margin-bottom:12px;border-bottom:1px solid #353535}.sv-day-club{display:flex;align-items:center;gap:9px;min-width:0}.sv-day-club>span{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;border-radius:50%;background:#242424;border:1px solid #555;overflow:hidden}.sv-day-club .club-badge{--badge-size:27px!important;width:27px;height:27px}.sv-day-club b{font-size:15px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv-day-compact-head time{font-size:15px;font-weight:850;font-variant-numeric:tabular-nums;color:#ddd}

@@ -884,17 +884,19 @@ try{render()}catch(error){console.error('IHS initial render failed',error)}
   draw();
  }
  function draw(){
-  if(status)status.textContent=errors.length+' ошибок';
-  if(meta)meta.textContent='Собрано ошибок: '+errors.length+' · Запись ошибок включена с момента открытия игры.';
-  if(list)list.innerHTML=errors.length?errors.map(e=>'<article><b>'+e.time+' · '+e.level+' · '+e.source+'</b>'+e.message.replaceAll('<','&lt;').replaceAll('>','&gt;')+(e.stack?'<details><summary>Стек ошибки</summary><pre>'+e.stack.replaceAll('<','&lt;').replaceAll('>','&gt;')+'</pre></details>':'')+'</article>').join(''):'<div>Ошибок пока нет.</div>';
+  let appErrors=[];try{appErrors=typeof IHS_DEBUG_STATE!=='undefined'?IHS_DEBUG_STATE.errors||[]:[]}catch(e){}
+  const all=errors.concat(appErrors.map(e=>({time:e.time,level:e.level,source:e.source,message:e.message,stack:e.detail})));
+  if(status)status.textContent=all.length+' ошибок';
+  if(meta)meta.textContent='Собрано ошибок: '+all.length+' · Запись ошибок включена с момента открытия игры.';
+  if(list)list.innerHTML=all.length?all.map(e=>'<article><b>'+e.time+' · '+e.level+' · '+e.source+'</b>'+String(e.message).replaceAll('<','&lt;').replaceAll('>','&gt;')+(e.stack?'<details><summary>Стек ошибки</summary><pre>'+String(e.stack).replaceAll('<','&lt;').replaceAll('>','&gt;')+'</pre></details>':'')+'</article>').join(''):'<div>Ошибок пока нет.</div>';
  }
  window.addEventListener('error',e=>add('ERROR',(e.filename||location.pathname||'index.html')+':'+(e.lineno||'?')+':'+(e.colno||'?'),e.message||e.error,e.error&&e.error.stack));
  window.addEventListener('unhandledrejection',e=>add('REJECTION','unhandled promise',e.reason&&e.reason.message||e.reason,e.reason&&e.reason.stack));
  if(toggle&&panel)toggle.addEventListener('click',()=>{const open=panel.style.display==='none';panel.style.display=open?'block':'none';toggle.setAttribute('aria-expanded',String(open));});
  const copy=document.getElementById('ihsDebugCopy');
- if(copy)copy.addEventListener('click',()=>{const report=JSON.stringify({url:location.href,userAgent:navigator.userAgent,errors},null,2);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(report).then(()=>{copy.textContent='Скопировано'}).catch(()=>{copy.textContent='Ошибка копирования'});else{const area=document.createElement('textarea');area.value=report;document.body.appendChild(area);area.select();try{document.execCommand('copy');copy.textContent='Скопировано'}catch(e){copy.textContent='Не удалось'}area.remove();}});
+ if(copy)copy.addEventListener('click',()=>{let appErrors=[];try{appErrors=typeof IHS_DEBUG_STATE!=='undefined'?IHS_DEBUG_STATE.errors||[]:[]}catch(e){}const report=JSON.stringify({url:location.href,userAgent:navigator.userAgent,errors,appErrors},null,2);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(report).then(()=>{copy.textContent='Скопировано'}).catch(()=>{copy.textContent='Ошибка копирования'});else{const area=document.createElement('textarea');area.value=report;document.body.appendChild(area);area.select();try{document.execCommand('copy');copy.textContent='Скопировано'}catch(e){copy.textContent='Не удалось'}area.remove();}});
  const clear=document.getElementById('ihsDebugClear');
- if(clear)clear.addEventListener('click',()=>{errors.length=0;draw()});
+ if(clear)clear.addEventListener('click',()=>{errors.length=0;try{if(typeof IHS_DEBUG_STATE!=='undefined')IHS_DEBUG_STATE.errors=[]}catch(e){}draw()});
  draw();
 })();
 </script></body></html>

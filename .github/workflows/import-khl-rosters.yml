@@ -1,25 +1,31 @@
-name: Validate KHL player API
-
+name: Import bundled KHL assets
 on:
-  workflow_dispatch:
   push:
     paths:
       - "scripts/import-khl-rosters.mjs"
       - ".github/workflows/import-khl-rosters.yml"
-
+  workflow_dispatch:
 permissions:
-  contents: read
-
+  contents: write
 jobs:
-  validate:
+  import:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check live KHL player API
+      - name: Download KHL rosters and club marks into repository
         run: node scripts/import-khl-rosters.mjs
+      - name: Commit bundled data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/league-rosters-2026-27.js assets/clubs
+          if git diff --cached --quiet; then
+            echo "No data changes"
+          else
+            git commit -m "Bundle 2026-27 KHL rosters and club logos"
+            git push
+          fi

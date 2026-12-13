@@ -232,5 +232,28 @@ $('upgradeArena').onclick=()=>upgrade('arena',10);$('upgradeAcademy').onclick=()
 $('exportSave').onclick=()=>{let a=document.createElement('a'),blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='idle-hockey-save.json';a.click();URL.revokeObjectURL(a.href)};$('importSave').onclick=()=>$('saveFile').click();$('saveFile').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x.players||typeof x.cash!=='number')throw Error();S=x;save();toast('Сохранение импортировано')}catch(err){toast('Файл сохранения не распознан')}};
 $('eastTab').onclick=()=>renderStandings('Восток');$('westTab').onclick=()=>renderStandings('Запад');
 const themeToggle=$('themeToggle');function applyTheme(theme){document.documentElement.dataset.theme=theme; if(themeToggle)themeToggle.textContent=theme==='light'?'☾':'☼';try{localStorage.setItem('ihs-theme',theme)}catch(e){}}let savedTheme='dark';try{savedTheme=localStorage.getItem('ihs-theme')||'dark'}catch(e){}applyTheme(savedTheme);if(themeToggle)themeToggle.onclick=()=>applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});render();
+// Cross-device PWA updates: check the worker on every app launch and activate updates automatically.
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  let refreshing=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(refreshing)return;
+    refreshing=true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+    const activateWaiting=()=>{
+      if(reg.waiting&&navigator.serviceWorker.controller)reg.waiting.postMessage('SKIP_WAITING');
+    };
+    activateWaiting();
+    reg.addEventListener('updatefound',()=>{
+      const worker=reg.installing;
+      if(!worker)return;
+      worker.addEventListener('statechange',()=>{
+        if(worker.state==='installed'&&navigator.serviceWorker.controller)activateWaiting();
+      });
+    });
+    // Explicit update check prevents stale app shells after simply reopening the game.
+    reg.update().then(activateWaiting).catch(()=>{});
+  }).catch(()=>{});
+}render();
 </script></body></html>

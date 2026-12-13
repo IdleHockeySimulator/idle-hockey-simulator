@@ -400,7 +400,7 @@ body.match-mode .ihs-live-match.match-finished .ihs-match-moment,body.match-mode
 <div class="sectionhead"><h2>Следующий матч</h2><small id="nextDate">15 декабря</small></div><div class="card hero-match"><div class="hero-match-kicker">KHL · REGULAR SEASON · 2026/27</div><div class="teamnames" id="homeFixtureTeams"><div>МЕТАЛЛУРГ</div><div class="muted">VS</div><div>СОПЕРНИК</div></div><p class="muted small" id="homeFixtureMeta" style="text-align:center">Регулярный чемпионат · игровой календарь</p></div>
 
 <div class="sectionhead"><h2>Новости клуба</h2></div><div class="card" id="news"><div class="empty">Карьера создана. Утверди состав и подготовь команду к первому матчу.</div></div>
-<div class="ihs-debug-card"><div class="ihs-debug-head"><div><b>Диагностика игры</b><small id="ihsDebugStatus">Ошибок пока нет</small></div><button class="btn secondary" id="ihsDebugToggle" type="button">Показать</button></div><div id="ihsDebugPanel" hidden><div class="ihs-debug-meta" id="ihsDebugMeta">Запуск диагностики…</div><div class="ihs-debug-actions"><button class="btn secondary" id="ihsDebugCopy" type="button">Скопировать отчёт</button><button class="btn secondary" id="ihsDebugClear" type="button">Очистить</button></div><div class="ihs-debug-list" id="ihsDebugList"><div>Ошибок нет.</div></div></div></div></section>
+</section>
 <section id="roster" class="screen">
 <div class="sectionhead"><div><h2>Команда</h2><div class="muted small">Управление составом клуба</div></div><small id="rosterCount">36 игроков</small></div>
 <div class="roster-tabs"><button class="active" data-roster-tab="players"><span>👥</span> Игроки</button><button data-roster-tab="lines"><span>🏒</span> Звенья</button><button data-roster-tab="training"><span>⚡</span> Тренировка</button></div>
@@ -456,7 +456,8 @@ body.match-mode .ihs-live-match.match-finished .ihs-match-moment,body.match-mode
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><span class="menu-version">ВЕРСИЯ 3.57</span></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.59</span><button id="ihsDebugToggle" class="menu-debug-button" type="button">ОТЛАДКА <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
+      <section id="ihsDebugPanel" class="menu-debug-panel" style="display:none" aria-label="Диагностика игры"><div class="menu-debug-head"><b>Диагностика игры</b><div><button id="ihsDebugCopy" type="button">Скопировать отчёт</button><button id="ihsDebugClear" type="button">Очистить</button></div></div><div id="ihsDebugMeta">Сбор ошибок включён.</div><div id="ihsDebugList"><div>Ошибок пока нет.</div></div></section>
       <div class="menu-hero-mark">🏒</div>
       <div class="menu-eyebrow">ХОККЕЙНЫЙ МЕНЕДЖЕР · СЕЗОН 2026/27</div>
       <h1 class="start-title">Твой клуб.<br>Твоя история.</h1>
@@ -855,7 +856,48 @@ async function initializeLeagueData(){
 showBootScreen();
 try{render()}catch(error){console.error('IHS initial render failed',error)}
 
-</script><style>.ihs-debug-card{margin:18px 0 24px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}.ihs-debug-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.ihs-debug-head>div{display:grid;gap:4px}.ihs-debug-head b{font-size:13px}.ihs-debug-head small,.ihs-debug-meta{font-size:10px;color:var(--muted)}.ihs-debug-head .btn,.ihs-debug-actions .btn{min-height:32px;padding:6px 10px;font-size:10px}.ihs-debug-meta{padding:10px 0;line-height:1.5}.ihs-debug-actions{display:flex;gap:7px;margin-bottom:9px}.ihs-debug-list{display:grid;gap:7px;max-height:300px;overflow:auto}.ihs-debug-list article{display:grid;gap:4px;padding:9px;border:1px solid rgba(220,100,100,.25);border-radius:9px;background:rgba(160,45,45,.08);font:10px/1.4 monospace;overflow-wrap:anywhere}.ihs-debug-list article b{color:#d98e8e}.ihs-debug-list details{color:var(--muted)}.ihs-debug-list pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9px}</style></body></html>
+</script><style>.ihs-debug-card{margin:18px 0 24px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}.ihs-debug-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.ihs-debug-head>div{display:grid;gap:4px}.ihs-debug-head b{font-size:13px}.ihs-debug-head small,.ihs-debug-meta{font-size:10px;color:var(--muted)}.ihs-debug-head .btn,.ihs-debug-actions .btn{min-height:32px;padding:6px 10px;font-size:10px}.ihs-debug-meta{padding:10px 0;line-height:1.5}.ihs-debug-actions{display:flex;gap:7px;margin-bottom:9px}.ihs-debug-list{display:grid;gap:7px;max-height:300px;overflow:auto}.ihs-debug-list article{display:grid;gap:4px;padding:9px;border:1px solid rgba(220,100,100,.25);border-radius:9px;background:rgba(160,45,45,.08);font:10px/1.4 monospace;overflow-wrap:anywhere}.ihs-debug-list article b{color:#d98e8e}.ihs-debug-list details{color:var(--muted)}.ihs-debug-list pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9px}</style><style>
+.menu-version-wrap{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.menu-debug-button{border:1px solid rgba(168,201,236,.28);background:rgba(168,201,236,.08);color:#c6def7;border-radius:99px;padding:7px 10px;font-size:9px;font-weight:900;letter-spacing:.08em}
+.menu-debug-button span{opacity:.75;margin-left:4px}
+.menu-debug-panel{position:relative;z-index:5;margin-top:12px;padding:12px;border:1px solid rgba(168,201,236,.22);border-radius:14px;background:rgba(5,11,20,.94);color:#dce9f7;font:11px/1.45 system-ui;max-height:34vh;overflow:auto}
+.menu-debug-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.menu-debug-head>div{display:flex;gap:6px}
+.menu-debug-head button{border:1px solid rgba(168,201,236,.25);border-radius:8px;padding:5px 8px;background:rgba(168,201,236,.08);color:#dce9f7;font-size:9px}
+#ihsDebugMeta{color:#9db6d1;margin-bottom:8px}
+#ihsDebugList{display:grid;gap:7px}
+#ihsDebugList article{padding:8px;border:1px solid rgba(255,130,130,.25);border-radius:8px;background:rgba(140,40,40,.12);overflow-wrap:anywhere}
+#ihsDebugList article b{display:block;color:#ffb1b1;margin-bottom:3px}
+#ihsDebugList pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9px}
+</style>
+<script>
+(function(){
+ const errors=[];
+ const panel=document.getElementById('ihsDebugPanel');
+ const toggle=document.getElementById('ihsDebugToggle');
+ const status=document.getElementById('ihsDebugStatus');
+ const list=document.getElementById('ihsDebugList');
+ const meta=document.getElementById('ihsDebugMeta');
+ function add(level,source,message,stack){
+  errors.unshift({time:new Date().toLocaleTimeString('ru-RU'),level,source,message:String(message||'Неизвестная ошибка'),stack:String(stack||'')});
+  if(errors.length>50)errors.length=50;
+  draw();
+ }
+ function draw(){
+  if(status)status.textContent=errors.length+' ошибок';
+  if(meta)meta.textContent='Собрано ошибок: '+errors.length+' · Запись ошибок включена с момента открытия игры.';
+  if(list)list.innerHTML=errors.length?errors.map(e=>'<article><b>'+e.time+' · '+e.level+' · '+e.source+'</b>'+e.message.replaceAll('<','&lt;').replaceAll('>','&gt;')+(e.stack?'<details><summary>Стек ошибки</summary><pre>'+e.stack.replaceAll('<','&lt;').replaceAll('>','&gt;')+'</pre></details>':'')+'</article>').join(''):'<div>Ошибок пока нет.</div>';
+ }
+ window.addEventListener('error',e=>add('ERROR',(e.filename||location.pathname||'index.html')+':'+(e.lineno||'?')+':'+(e.colno||'?'),e.message||e.error,e.error&&e.error.stack));
+ window.addEventListener('unhandledrejection',e=>add('REJECTION','unhandled promise',e.reason&&e.reason.message||e.reason,e.reason&&e.reason.stack));
+ if(toggle&&panel)toggle.addEventListener('click',()=>{const open=panel.style.display==='none';panel.style.display=open?'block':'none';toggle.setAttribute('aria-expanded',String(open));});
+ const copy=document.getElementById('ihsDebugCopy');
+ if(copy)copy.addEventListener('click',()=>{const report=JSON.stringify({url:location.href,userAgent:navigator.userAgent,errors},null,2);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(report).then(()=>{copy.textContent='Скопировано'}).catch(()=>{copy.textContent='Ошибка копирования'});else{const area=document.createElement('textarea');area.value=report;document.body.appendChild(area);area.select();try{document.execCommand('copy');copy.textContent='Скопировано'}catch(e){copy.textContent='Не удалось'}area.remove();}});
+ const clear=document.getElementById('ihsDebugClear');
+ if(clear)clear.addEventListener('click',()=>{errors.length=0;draw()});
+ draw();
+})();
+</script></body></html>
 <style>
 .sv-day-compact-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 2px 13px;margin-bottom:12px;border-bottom:1px solid #353535}.sv-day-club{display:flex;align-items:center;gap:9px;min-width:0}.sv-day-club>span{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;border-radius:50%;background:#242424;border:1px solid #555;overflow:hidden}.sv-day-club .club-badge{--badge-size:27px!important;width:27px;height:27px}.sv-day-club b{font-size:15px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv-day-compact-head time{font-size:15px;font-weight:850;font-variant-numeric:tabular-nums;color:#ddd}
 .sv-day-games{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.sv-day-match{padding:8px 9px;border-radius:12px}.sv-day-match-top{display:none}.sv-day-teams{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);gap:3px}.sv-day-team{gap:4px}.sv-day-team b{font-size:9px;line-height:1.15}.sv-day-logo{width:34px;height:34px;flex:0 0 34px;border-radius:50%}.sv-day-logo .club-badge{--badge-size:29px!important;width:29px;height:29px}.sv-day-time{font-size:11px}.sv-day-score{font-size:17px}.sv-day-center{gap:0}.sv-day-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.sv-day-actions .btn{min-height:44px;padding:8px 10px;font-size:11px}.sv-day-summary{margin:10px 2px 0;font-size:10px}

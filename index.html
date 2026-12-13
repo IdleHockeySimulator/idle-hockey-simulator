@@ -455,7 +455,7 @@ body.match-mode .ihs-live-match.match-finished .ihs-match-moment,body.match-mode
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><span class="menu-version">ВЕРСИЯ 3.56</span></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><span class="menu-version">ВЕРСИЯ 3.57</span></div>
       <div class="menu-hero-mark">🏒</div>
       <div class="menu-eyebrow">ХОККЕЙНЫЙ МЕНЕДЖЕР · СЕЗОН 2026/27</div>
       <h1 class="start-title">Твой клуб.<br>Твоя история.</h1>
@@ -465,7 +465,7 @@ body.match-mode .ihs-live-match.match-finished .ihs-match-moment,body.match-mode
         <button class="menu-action" id="loadCareerButton"><span>↻</span><b>Продолжить карьеру</b><small>Вернуться к сохранённому клубу</small></button>
       </div>
       <button class="menu-settings-button" id="settingsButton"><span>⚙</span> Настройки</button>
-      <div class="menu-foot"><span>22 КЛУБА КХЛ</span><i></i><span>АВТОСОХРАНЕНИЕ</span><i></i><span>SIMULATOR 3.56</span></div>
+      <div class="menu-foot"><span>22 КЛУБА КХЛ</span><i></i><span>АВТОСОХРАНЕНИЕ</span><i></i><span>SIMULATOR 3.57</span></div>
     </section>
     <section id="settingsScreen" class="career-screen settings-screen" hidden>
       <button class="back-button" id="settingsBackButton">← Главное меню</button>
@@ -618,7 +618,7 @@ function loadLeagueRosters(){
   leagueRosterLoadStatus='error';
   console.error('IHS roster load failed:',error);
   const status=$('startRosterStatus');
-  if(status){status.textContent='Ошибка загрузки заявок: '+(error&&error.message||error)+'. Нажми «Повторить загрузку».';const retry=document.createElement('button');retry.type='button';retry.className='btn secondary';retry.style.marginTop='8px';retry.textContent='Повторить загрузку';retry.onclick=()=>loadLeagueRosters();status.appendChild(document.createElement('br'));status.appendChild(retry)}
+  if(status){status.textContent='Ошибка загрузки заявок: '+(error&&error.message||error)+'. Нажми «Повторить загрузку».';const retry=document.createElement('button');retry.type='button';retry.className='btn secondary';retry.style.marginTop='8px';retry.textContent='Повторить загрузку';retry.onclick=()=>initializeLeagueData();status.appendChild(document.createElement('br'));status.appendChild(retry)}
   return false;
  }
 }
@@ -786,7 +786,37 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
     // Explicit update check prevents stale app shells after simply reopening the game.
     reg.update().then(activateWaiting).catch(()=>{});
   }).catch(()=>{});
-}showBootScreen();try{loadLeagueRosters()}catch(error){leagueRosterLoadStatus='error';console.error('IHS roster initialization failed',error)}try{if(S.calendarMode==='official')repairCareerSchedule(myClub());render()}catch(error){console.error('IHS startup render failed',error)}
+}
+async function ensureEmbeddedData(path,name){
+ const valid=name==='IHS_KHL_CALENDAR_2026_27'
+  ?Array.isArray(window[name])&&window[name].length>0
+  :window[name]&&typeof window[name]==='object'&&Object.keys(window[name]).length>=22;
+ if(valid)return;
+ const response=await fetch(path,{cache:'no-store'});
+ if(!response.ok)throw new Error('Не удалось загрузить '+path+' (HTTP '+response.status+')');
+ const source=await response.text(),marker='window.'+name+'=',at=source.indexOf(marker);
+ if(at<0)throw new Error('В файле '+path+' отсутствует база '+name);
+ let payload=source.slice(at+marker.length).trim();
+ if(payload.endsWith(';'))payload=payload.slice(0,-1);
+ window[name]=JSON.parse(payload);
+}
+async function initializeLeagueData(){
+ await Promise.all([
+  ensureEmbeddedData('./data/league-rosters-2026-27.js','IHS_LEAGUE_RAW_ROSTERS'),
+  ensureEmbeddedData('./data/khl-calendar-2026-27.js','IHS_KHL_CALENDAR_2026_27')
+ ]);
+ if(!loadLeagueRosters())throw new Error('Заявки клубов не прошли проверку');
+ if(S.calendarMode==='official')repairCareerSchedule(myClub());
+ render();
+}
+showBootScreen();
+try{render()}catch(error){console.error('IHS initial render failed',error)}
+initializeLeagueData().catch(error=>{
+ leagueRosterLoadStatus='error';
+ console.error('IHS embedded data initialization failed:',error);
+ const message='Не удалось загрузить базу игры: '+(error&&error.message||error);
+ ['startRosterStatus','leagueRosterStatus'].forEach(id=>{const el=$(id);if(el)el.textContent=message});
+});
 </script></body></html>
 <style>
 .sv-day-compact-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 2px 13px;margin-bottom:12px;border-bottom:1px solid #353535}.sv-day-club{display:flex;align-items:center;gap:9px;min-width:0}.sv-day-club>span{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;border-radius:50%;background:#242424;border:1px solid #555;overflow:hidden}.sv-day-club .club-badge{--badge-size:27px!important;width:27px;height:27px}.sv-day-club b{font-size:15px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv-day-compact-head time{font-size:15px;font-weight:850;font-variant-numeric:tabular-nums;color:#ddd}

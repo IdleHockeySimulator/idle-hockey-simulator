@@ -43,5 +43,8 @@ const sampleTeam = [...teams.values()][0];
 const teamResult = await getJson(
   "team_v2.json?id=" + sampleTeam.webcasterId + "&season=2027&stage=regular&locale=ru"
 );
-console.log("Team endpoint response:", JSON.stringify(teamResult.body).slice(0, 5000));
+const teamData = teamResult.body.team || teamResult.body;
+console.log("Team response keys:", Object.keys(teamData || {}).join(", "));
+console.log("Roster field type:", typeof teamData.players, Array.isArray(teamData.players) ? teamData.players.length : "not array");
+console.log("Roster sample:", JSON.stringify(teamData.players).slice(0, 2500));
 console.log("LIVE KHL ROSTER API CHECK PASSED — " + lightRows.length + " players / " + teams.size + " clubs.");

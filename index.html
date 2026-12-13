@@ -818,12 +818,7 @@ async function initializeLeagueData(){
 }
 showBootScreen();
 try{render()}catch(error){console.error('IHS initial render failed',error)}
-initializeLeagueData().catch(error=>{
- leagueRosterLoadStatus='error';
- console.error('IHS embedded data initialization failed:',error);
- const message='Не удалось загрузить базу игры: '+(error&&error.message||error);
- ['startRosterStatus','leagueRosterStatus'].forEach(id=>{const el=$(id);if(el)el.textContent=message});
-});
+
 </script></body></html>
 <style>
 .sv-day-compact-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 2px 13px;margin-bottom:12px;border-bottom:1px solid #353535}.sv-day-club{display:flex;align-items:center;gap:9px;min-width:0}.sv-day-club>span{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;border-radius:50%;background:#242424;border:1px solid #555;overflow:hidden}.sv-day-club .club-badge{--badge-size:27px!important;width:27px;height:27px}.sv-day-club b{font-size:15px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv-day-compact-head time{font-size:15px;font-weight:850;font-variant-numeric:tabular-nums;color:#ddd}

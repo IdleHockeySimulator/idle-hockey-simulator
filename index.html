@@ -388,7 +388,21 @@ const clubLogoIds={'Металлург':37,'Авангард':34,'Автомоб
 function clubBadge(name,size=48){const id=clubLogoIds[name];if(!id)return '<span class="club-badge club-badge-fallback" style="--badge-size:'+size+'px" role="img" aria-label="'+name+'">КХЛ</span>';const src='https://img.khl.ru/teams/ru/1436/'+id+'/80.png?u=2025';return '<span class="club-badge" style="--badge-size:'+size+'px" role="img" aria-label="Официальная эмблема клуба '+name+'"><img src="'+src+'" alt="'+name+'" loading="eager" decoding="auto" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'club-badge-fallback\');this.parentElement.textContent=\'КХЛ\'"></span>'}
 
 const makeStandings=()=>leagueClubs.map(c=>({...c,gp:0,w:0,otw:0,otl:0,l:0,pts:0,gf:0,ga:0}));
-function makeSchedule(club='Металлург'){let opponents=leagueClubs.filter(c=>c.name!==club);let list=[];for(let round=0;round<3;round++)for(let c of opponents)list.push({opponent:c.name,home:((list.length+round)%2===0),played:false});let extra=opponents.slice().sort((a,b)=>b.rating-a.rating).slice(0,5).map(c=>c.name);extra.forEach((n,i)=>list.push({opponent:n,home:i%2===0,played:false}));let d=new Date(2026,11,15);return list.map((g,i)=>{let item={...g,id:i+1,date:d.toISOString().slice(0,10)};d.setDate(d.getDate()+(i%3===0?3:2));return item})}
+function makeSchedule(club='Металлург'){
+ const opponents=leagueClubs.filter(c=>c.name!==club),extra=opponents.slice().sort((a,b)=>b.rating-a.rating).slice(0,5),extraNames=new Set(extra.map(c=>c.name));
+ const regular=opponents.filter(c=>!extraNames.has(c.name)).slice().sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+ const doubleHome=new Set(regular.slice(0,8).map(c=>c.name)),homeFlags={};
+ for(let i=0;i<extra.length;i++)homeFlags[extra[i].name]=i<3?[true,false,true]:[false,true,false];
+ for(const c of regular)homeFlags[c.name]=doubleHome.has(c.name)?[true,false,true]:[false,true,false];
+ const list=[];
+ for(let round=0;round<3;round++){
+  const offset=round*7%opponents.length,ordered=opponents.slice(offset).concat(opponents.slice(0,offset));
+  for(const c of ordered)list.push({opponent:c.name,home:homeFlags[c.name][round],played:false});
+ }
+ for(let i=0;i<extra.length;i++){const c=extra[i],baseHome=homeFlags[c.name].filter(Boolean).length;list.push({opponent:c.name,home:baseHome===1,played:false})}
+ let date=new Date(2026,11,15);
+ return list.map((g,i)=>{const item={...g,id:i+1,date:date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')};date.setDate(date.getDate()+(i%3===0?3:2));return item})
+}
 const fresh=(club='Металлург',roster=initialPlayers)=>({clubName:club,cash:350,transfer:120,day:13,month:12,year:2026,wins:0,ot:0,losses:0,games:0,points:0,gf:0,ga:0,income:0,expenses:0,arena:1,academy:1,players:roster.map(p=>({...p,form:100,goals:p.goals||0,assists:p.assists||0,shots:0})),signed:[],trained:false,results:[],match:null,seasonSchedule:makeSchedule(club),standings:makeStandings(),currentFixture:0,seasonGames:68,lineup:{forwards:[],defense:[],goalie:null}});
 const hasExistingSave=!!localStorage.getItem('ihs-save');let S;try{S={...fresh(),...JSON.parse(localStorage.getItem('ihs-save')||'{}')};if(!Array.isArray(S.players)||!S.players.length)S=fresh();if(!Array.isArray(S.seasonSchedule)||S.seasonSchedule.length!==68)S.seasonSchedule=makeSchedule();if(!Array.isArray(S.standings)||S.standings.length!==22)S.standings=makeStandings();if(S.currentFixture==null)S.currentFixture=0;if(!S.clubName)S.clubName='Металлург';S.players=S.players.map(p=>({...p,goals:p.goals||0,assists:p.assists||0,shots:p.shots||0,form:p.form??100}));if(S.match&&!S.match.homeName)S.match=null}catch(e){S=fresh()}
 if((S.rosterVersion||0)<24){const oldStats=new Map((S.players||[]).filter(p=>p.num).map(p=>[p.num,p]));S.players=initialPlayers.map(p=>{const old=oldStats.get(p.num)||{};return {...p,goals:old.goals||0,assists:old.assists||0,shots:old.shots||0,form:old.form??100}});S.rosterVersion=24;}

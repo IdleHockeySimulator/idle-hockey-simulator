@@ -8,7 +8,7 @@ async function get(url){const r=await fetch(url,{headers:{Accept:"application/js
 const raw=await get(base+"players_v2_light.json?locale=ru"),rows=Array.isArray(raw)?raw:(raw.data||raw.players||raw.items||[]),teams=new Map();
 for(const row of rows){const p=row.player||row,t=p.team||{};if(t.id!=null&&!teams.has(String(t.id)))teams.set(String(t.id),t)}
 if(rows.length<700||teams.size!==22)throw Error("Expected 22 clubs, got "+rows.length+" players / "+teams.size+" teams");
-console.log("Light API sample:",JSON.stringify((rows.slice(0,3)).map(x=>{const p=x.player||x;return{keys:Object.keys(p),team:p.team,role_key:p.role_key,role:p.role,name:p.name,shirt_number:p.shirt_number}})));\nconst directoryByClub={};
+console.log("Light API sample:",JSON.stringify((rows.slice(0,3)).map(x=>{const p=x.player||x;return{keys:Object.keys(p),team:p.team,role_key:p.role_key,role:p.role,name:p.name,shirt_number:p.shirt_number}})));const directoryByClub={};
 for(const row of rows){const p=row.player||row,club=canonical(p.team||{});if(!club||!p.name||!["forward","defensemen","goaltender"].includes(p.role_key))continue;if(!directoryByClub[club])directoryByClub[club]=[];directoryByClub[club].push({id:p.khl_id||p.id,num:Number(p.shirt_number)||null,name:p.name,role_key:p.role_key,country:p.country||"",goals:Number(p.g??p.goals)||0,assists:Number(p.a??p.assists)||0,age:Number(p.age)||null})}
 const directoryTotal=Object.values(directoryByClub).reduce((n,list)=>n+list.length,0);
 if(Object.keys(directoryByClub).length!==22||directoryTotal<700)throw Error("Incomplete full player directory: "+directoryTotal+" players / "+Object.keys(directoryByClub).length+" clubs");

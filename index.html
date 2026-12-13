@@ -511,7 +511,7 @@ function renderStandings(){
   draw('Запад','westStandings');draw('Восток','eastStandings');
 }
 function renderMatch(){
- let m=S.match;const today=S.calendarMode==='legacy'?nextFixture():todayFixture();if(m&&!m.done&&(m.homeName!==myClub()&&m.awayName!==myClub()||S.calendarMode==='official'&&(!today||today.id!==m.fixtureId))){S.match=null;m=null}S.calendarMode==='legacy'?nextFixture():todayFixture(),done=!!(m&&m.done);
+ let m=S.match;const today=S.calendarMode==='legacy'?nextFixture():todayFixture();if(m&&!m.done&&(m.homeName!==myClub()&&m.awayName!==myClub()||S.calendarMode==='official'&&(!today||today.id!==m.fixtureId))){S.match=null;m=null}const done=!!(m&&m.done);
  if(!m||done){
   $('scoreHome').textContent=done?m.home:'—';$('scoreAway').textContent=done?m.away:'—';$('matchState').textContent=done?'ФИНАЛЬНАЯ СИРЕНА':'ПРЕДМАТЧЕВАЯ ПОДГОТОВКА';
   if(done){$('matchTeamNames').innerHTML='<div class="fixture-team">'+clubBadge(m.homeName,48)+'<b>'+m.homeName.toUpperCase()+'</b></div><div class="fixture-team">'+clubBadge(m.awayName,48)+'<b>'+m.awayName.toUpperCase()+'</b></div>';$('shotsHomeLabel').textContent='Броски · '+m.homeName;$('shotsAwayLabel').textContent='Броски · '+m.awayName;$('penHomeLabel').textContent='Удаления · '+m.homeName;$('penAwayLabel').textContent='Удаления · '+m.awayName;$('shotsHome').textContent=m.shotsH;$('shotsAway').textContent=m.shotsA;$('penHome').textContent=m.penH;$('penAway').textContent=m.penA;$('clock').textContent='Матч завершён';$('matchLog').innerHTML=m.log.slice().reverse().map(x=>'<p>'+x+'</p>').join('')}

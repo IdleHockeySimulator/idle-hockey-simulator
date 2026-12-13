@@ -13,5 +13,19 @@ for(let i=0;i<entries.length;i+=4){const batch=await Promise.all(entries.slice(i
 if(Object.keys(rosters).length!==22)throw Error("Incomplete club set");
 await fs.mkdir("data",{recursive:true});await fs.writeFile("data/league-rosters-2026-27.js","window.IHS_LEAGUE_RAW_ROSTERS="+JSON.stringify(rosters)+";\n");
 await fs.mkdir("assets/clubs",{recursive:true});
-for(const [club,id] of Object.entries(logoIds)){const source="https://img.khl.ru/teams/ru/1436/"+id+"/80.png?u=2025";let response=await fetch(source,{headers:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36","Referer":"https://www.khl.ru/","Origin":"https://www.khl.ru"},signal:AbortSignal.timeout(20000)});if(!response.ok)response=await fetch("https://images.weserv.nl/?url="+encodeURIComponent(source),{headers:{"User-Agent":"Mozilla/5.0 IdleHockeySimulator/1.0"},signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error("Logo "+club+" HTTP "+response.status);const bytes=Buffer.from(await response.arrayBuffer());if(bytes.length<300)throw Error("Logo response too small: "+club);await fs.writeFile(path.join("assets/clubs",id+".png"),bytes)}
+const logoSlugs={"Металлург":"metallurg-magnitogorsk","Авангард":"avangard-omsk","Автомобилист":"avtomobilist-yekaterinburg","Адмирал":"admiral-vladivostok","Ак Барс":"ak-bars-kazan","Амур":"amur-khabarovsk","Барыс":"barys-astana","Нефтехимик":"hc-neftekhimik-nizhnekamsk","Салават Юлаев":"salavat-yulaev-ufa","Сибирь":"hc-sibir-novosibirsk","Трактор":"traktor-chelyabinsk","ЦСКА":"hc-cska-moscow","Динамо Москва":"hc-dynamo-moscow","Динамо Минск":"hc-dinamo-minsk","Лада":"lada-togliatti","Локомотив":"lokomotiv-yaroslavl","Северсталь":"severstal-cherepovets","СКА":"ska-saint-petersburg","Сочи":"hc-sochi","Спартак":"hc-spartak-moscow","Торпедо":"torpedo-nizhny-novgorod","Шанхай Дрэгонс":"shanghai-dragons"};
+for(const [club,id] of Object.entries(logoIds)){
+ const page=await fetch("https://www.footylogos.com/logos/"+logoSlugs[club],{headers:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"},signal:AbortSignal.timeout(15000)});
+ if(!page.ok)throw Error("Logo page "+club+" HTTP "+page.status);
+ const html=await page.text();
+ const match=html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)||html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
+ if(!match)throw Error("No logo image URL for "+club);
+ const imageUrl=match[1].replace(/&amp;/g,"&");
+ const imageResponse=await fetch(imageUrl,{headers:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36","Referer":"https://www.footylogos.com/"},signal:AbortSignal.timeout(20000)});
+ if(!imageResponse.ok)throw Error("Logo image "+club+" HTTP "+imageResponse.status);
+ const bytes=Buffer.from(await imageResponse.arrayBuffer());
+ if(bytes.length<300)throw Error("Logo response too small: "+club);
+ await fs.writeFile(path.join("assets/clubs",id+".png"),bytes);
+ console.log("Saved logo:",club,bytes.length,"bytes");
+}
 console.log("Saved offline roster data and 22 club logos.");

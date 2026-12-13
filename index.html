@@ -209,9 +209,161 @@ body{min-height:100svh;background:radial-gradient(ellipse at 50% -18%,rgba(255,2
 
 /* First-launch club selection */
 .start-overlay[hidden]{display:none!important}.start-overlay{position:fixed;inset:0;z-index:10000;overflow-y:auto;background:rgba(5,8,13,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:22px 14px 36px;display:flex;justify-content:center;align-items:flex-start}.start-shell{width:min(920px,100%);margin:auto}.start-brand{font-weight:900;letter-spacing:.12em;font-size:12px;color:#8abfff}.start-title{font-size:clamp(28px,6vw,42px);line-height:1.04;margin:14px 0 8px;letter-spacing:-.04em}.start-subtitle{color:#aab3c1;max-width:620px;line-height:1.5;font-size:14px}.start-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.start-team{display:flex;align-items:center;gap:10px;text-align:left;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);border-radius:14px;color:#f5f7fb;padding:11px;min-width:0}.start-team.selected{border-color:#62aaff;background:rgba(55,135,220,.16);box-shadow:0 0 0 1px rgba(98,170,255,.22) inset}.start-team b{font-size:13px}.start-team small{display:block;color:#aab3c1;font-size:11px;margin-top:3px}.start-preview{margin-top:16px;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:linear-gradient(145deg,rgba(40,52,68,.86),rgba(17,23,32,.92));box-shadow:0 18px 60px rgba(0,0,0,.24)}.start-preview-head{display:flex;align-items:center;gap:13px}.start-preview-head b{font-size:19px}.start-preview .btn{width:100%;margin-top:13px;min-height:48px}.start-preview .btn:disabled{opacity:.42;cursor:not-allowed}.start-player-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.start-player{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.055);font-size:11px}.start-player b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.start-help{font-size:11px;color:#aab3c1;margin-top:10px;line-height:1.45}@media(max-width:520px){.start-grid{gap:6px}.start-team{padding:9px;gap:7px}.start-team .club-badge{--badge-size:38px!important}.start-team b{font-size:12px}.start-player-list{grid-template-columns:1fr}.start-overlay{padding:18px 10px 28px}}
+
+/* 3.18 — Apple Liquid Glass redesign */
+:root{
+ --bg:#080b12;--panel:rgba(30,39,54,.48);--panel2:rgba(46,57,74,.48);
+ --line:rgba(220,235,255,.16);--text:#f5f8ff;--muted:#a9b5c8;
+ --accent:#80baff;--green:#68d6a0;--red:#ff858c;--gold:#f2c879;
+ --glass:rgba(235,244,255,.075);--shadow:0 18px 55px rgba(0,0,0,.24);
+}
+html{background:#080b12}
+body{
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(70,126,207,.20),transparent 36%),
+  radial-gradient(ellipse at 90% 22%,rgba(111,157,221,.12),transparent 34%),
+  linear-gradient(160deg,#101827 0%,#090d16 52%,#080b12 100%);
+ color:var(--text);letter-spacing:-.018em;
+}
+.top{
+ background:linear-gradient(135deg,rgba(117,151,198,.17),rgba(30,43,64,.28) 52%,rgba(255,255,255,.045));
+ border:1px solid rgba(226,239,255,.15);border-top:0;
+ box-shadow:0 18px 60px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.14);
+ backdrop-filter:blur(42px) saturate(185%);-webkit-backdrop-filter:blur(42px) saturate(185%);
+}
+.top:after{opacity:.08;background:radial-gradient(ellipse at 20% 0%,white,transparent 58%)}
+.brand{letter-spacing:.105em}.brand span{color:#a9d2ff}
+.sub{color:#aebbd0}.pill{border:1px solid rgba(147,193,255,.27);background:rgba(104,164,241,.11);color:#c4e0ff}
+.theme-toggle{
+ border:1px solid rgba(226,239,255,.19);background:rgba(230,241,255,.09);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 5px 18px rgba(0,0,0,.12);
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)
+}
+.card,.quick,.scoreboard,.day-games,.club-row,.start-preview,.roster-tabs,.match-tabs,.conference-tabs{
+ background:linear-gradient(145deg,rgba(224,237,255,.105),rgba(153,181,220,.035));
+ border:1px solid rgba(224,237,255,.15);
+ box-shadow:0 14px 38px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.12);
+ backdrop-filter:blur(30px) saturate(175%);-webkit-backdrop-filter:blur(30px) saturate(175%);
+}
+.card,.quick{border-radius:22px}
+.metrics .card{position:relative;overflow:hidden}
+.metrics .card:before,.hero-match:after,.scoreboard:after{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(118deg,rgba(255,255,255,.10),transparent 34%,transparent 72%,rgba(170,207,255,.045));
+}
+.metric strong{font-weight:760;letter-spacing:-.055em}
+.sectionhead h2{font-weight:760;letter-spacing:-.04em}
+.hero-match{
+ position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 50% -10%,rgba(116,173,255,.2),transparent 60%),
+ linear-gradient(145deg,rgba(111,153,211,.15),rgba(30,43,64,.27));
+ border-color:rgba(173,209,255,.2)
+}
+.hero-match-kicker{color:#a9cfff}
+.fixture-vs{color:#b4c5dc}
+.btn{
+ border:1px solid rgba(221,239,255,.28);border-radius:15px;
+ background:linear-gradient(180deg,rgba(146,198,255,.98),rgba(75,145,232,.94));
+ color:#07172c;font-weight:780;letter-spacing:-.02em;
+ box-shadow:0 8px 25px rgba(64,139,232,.24),inset 0 1px 0 rgba(255,255,255,.5)
+}
+.btn.secondary{
+ background:rgba(225,239,255,.075);border:1px solid rgba(225,239,255,.16);
+ color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)
+}
+.btn.danger{background:linear-gradient(180deg,#ef9298,#cb626e);color:#260b10}
+.quick{min-height:98px;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.quick:active,.btn:active{transform:scale(.975)}
+.quick b{letter-spacing:-.035em}
+.nav{
+ width:calc(100% - 28px);max-width:720px;bottom:calc(10px + env(safe-area-inset-bottom));
+ padding:7px;border-radius:25px;
+ background:rgba(31,43,62,.62);border:1px solid rgba(225,239,255,.2);
+ box-shadow:0 18px 55px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.19);
+ backdrop-filter:blur(42px) saturate(190%);-webkit-backdrop-filter:blur(42px) saturate(190%);
+}
+.nav button{border-radius:18px;color:#aabbd2}
+.nav button.active{color:#d8eaff;background:rgba(130,185,255,.17);box-shadow:inset 0 0 0 1px rgba(165,207,255,.19)}
+.tabs button,.match-tabs button,.conference-tabs button,.roster-tabs button{
+ border-radius:14px;background:rgba(225,239,255,.055);border:1px solid rgba(225,239,255,.105);color:#afbed3
+}
+.tabs button.active,.match-tabs button.active,.conference-tabs button.active,.roster-tabs button.active{
+ color:#d8eaff;background:rgba(111,174,255,.16);border-color:rgba(145,195,255,.28);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12)
+}
+.scoreboard{
+ position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 0%,rgba(109,172,255,.2),transparent 58%),
+ linear-gradient(145deg,rgba(78,105,145,.25),rgba(22,31,47,.55));
+ border-radius:25px
+}
+.score{letter-spacing:-.065em;font-weight:780}
+.player{border-color:rgba(220,235,255,.10)}
+.avatar{background:rgba(128,186,255,.13);border:1px solid rgba(156,203,255,.16);color:#c7e1ff}
+.bar{background:rgba(225,239,255,.10)}.bar i{background:linear-gradient(90deg,#76cfa7,#8fc4ff)}
+.formrow select,.row select,select{
+ background:rgba(225,239,255,.08)!important;color:var(--text)!important;
+ border:1px solid rgba(225,239,255,.16)!important;border-radius:13px!important
+}
+select option{background:#1b2638;color:#f5f8ff}
+.notice{background:rgba(242,200,121,.085);border-left:2px solid #e8bd73;color:#f0d7a8;border-radius:13px}
+.toast{background:rgba(27,39,57,.86);border:1px solid rgba(225,239,255,.18);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
+.table th,.table td{border-color:rgba(220,235,255,.11)}
+.khl-standings-art{border-radius:22px;box-shadow:0 18px 48px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.1)}
+.day-date{color:#cfe4ff;border-color:rgba(145,195,255,.23);background:rgba(111,174,255,.09)}
+.day-game-featured{background:rgba(111,174,255,.08)}
+.day-score{color:#cfe4ff}
+.roster-summary,.training-card,.lineup-board,.roster-pane-intro{
+ background:rgba(224,237,255,.055);border:1px solid rgba(224,237,255,.12);border-radius:18px
+}
+.start-overlay{background:rgba(5,9,16,.78);backdrop-filter:blur(36px) saturate(170%);-webkit-backdrop-filter:blur(36px) saturate(170%)}
+.start-team{background:rgba(224,237,255,.07);border-color:rgba(224,237,255,.13);border-radius:17px}
+.start-team.selected{border-color:rgba(139,194,255,.58);background:rgba(91,157,238,.18);box-shadow:inset 0 0 0 1px rgba(139,194,255,.22)}
+.start-preview{background:linear-gradient(145deg,rgba(99,137,190,.22),rgba(27,39,57,.62))}
+.start-brand{color:#b8d9ff}
+@media(hover:hover){
+ .quick:hover,.card:hover{border-color:rgba(190,219,255,.24)}
+ .nav button:hover{background:rgba(225,239,255,.08)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .card,.quick,.btn,.nav button,.tabs button{transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+}
+:root[data-theme="light"]{
+ color-scheme:light;--bg:#e9f0f8;--panel:rgba(255,255,255,.55);--panel2:rgba(255,255,255,.72);
+ --line:rgba(47,73,108,.14);--text:#172337;--muted:#64748a;--accent:#2878d8;
+ --green:#23865b;--red:#c94d5a;--gold:#9c6a22;--shadow:0 14px 38px rgba(40,65,98,.10)
+}
+:root[data-theme="light"] html,:root[data-theme="light"] body{
+ background:radial-gradient(ellipse at 10% 0%,rgba(255,255,255,.98),transparent 38%),
+ radial-gradient(ellipse at 90% 15%,rgba(145,190,245,.22),transparent 38%),#e9f0f8
+}
+:root[data-theme="light"] .top{background:rgba(255,255,255,.48);border-color:rgba(255,255,255,.72);box-shadow:0 15px 45px rgba(53,82,120,.10),inset 0 1px 0 white}
+:root[data-theme="light"] .brand span,:root[data-theme="light"] .nav button.active{color:#246fc5}
+:root[data-theme="light"] .sub{color:#65758b}
+:root[data-theme="light"] .pill{color:#2866a8;background:rgba(62,139,224,.08);border-color:rgba(62,139,224,.2)}
+:root[data-theme="light"] .card,:root[data-theme="light"] .quick,:root[data-theme="light"] .scoreboard,:root[data-theme="light"] .day-games{
+ background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.78);box-shadow:0 12px 34px rgba(43,69,105,.09),inset 0 1px 0 white
+}
+:root[data-theme="light"] .hero-match{background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(206,225,249,.56))}
+:root[data-theme="light"] .hero-match-kicker{color:#477eb8}
+:root[data-theme="light"] .nav{background:rgba(245,249,255,.68);border-color:rgba(255,255,255,.85);box-shadow:0 14px 42px rgba(44,68,101,.16),inset 0 1px 0 white}
+:root[data-theme="light"] .nav button{color:#66778f}
+:root[data-theme="light"] .nav button.active{background:rgba(62,139,224,.13);color:#246fc5}
+:root[data-theme="light"] .tabs button,:root[data-theme="light"] .match-tabs button,:root[data-theme="light"] .conference-tabs button,:root[data-theme="light"] .roster-tabs button{background:rgba(255,255,255,.42);color:#60738d;border-color:rgba(75,111,158,.13)}
+:root[data-theme="light"] .tabs button.active,:root[data-theme="light"] .match-tabs button.active,:root[data-theme="light"] .conference-tabs button.active,:root[data-theme="light"] .roster-tabs button.active{background:rgba(62,139,224,.13);color:#246fc5;border-color:rgba(62,139,224,.24)}
+:root[data-theme="light"] .btn.secondary{background:rgba(255,255,255,.55);color:#20314a;border-color:rgba(76,112,157,.16)}
+:root[data-theme="light"] .avatar{background:rgba(62,139,224,.10);color:#286ab5}
+:root[data-theme="light"] select option{background:#fff;color:#172337}
+:root[data-theme="light"] .notice{background:rgba(217,160,73,.10);color:#76551f}
+:root[data-theme="light"] .toast{background:rgba(255,255,255,.88);color:#172337;border-color:rgba(75,111,158,.16)}
+:root[data-theme="light"] .start-overlay{background:rgba(224,234,247,.76)}
+:root[data-theme="light"] .start-team{color:#172337;background:rgba(255,255,255,.58);border-color:rgba(255,255,255,.85)}
+:root[data-theme="light"] .start-subtitle,:root[data-theme="light"] .start-help{color:#62748b}
+@media(max-width:700px){.nav{width:calc(100% - 22px);bottom:calc(8px + env(safe-area-inset-bottom));border-radius:23px}.metrics .card{border-radius:19px}.quick{min-height:88px}}
+
 </style></head>
 <body><div class="app">
-<header class="top"><div class="sub">МОБИЛЬНЫЙ ХОККЕЙНЫЙ МЕНЕДЖЕР</div><div class="brand">IDLE HOCKEY <span>SIMULATOR 3.17</span></div><div class="clubline"><div class="club-title"><div class="sub">ТВОЯ ОРГАНИЗАЦИЯ</div><div class="club-title-row"><span id="mainClubBadge" class="club-badge" style="--badge-size:46px" aria-label="Эмблема Металлурга"></span><div><h1 id="mainClubName">Металлург Магнитогорск</h1><div class="muted small">КХЛ · Карьера #001 · 2026/27</div></div></div></div><div style="display:flex;gap:8px;align-items:center"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">☼</button><div class="pill">HARDCORE</div></div></div></header>
+<header class="top"><div class="sub">МОБИЛЬНЫЙ ХОККЕЙНЫЙ МЕНЕДЖЕР</div><div class="brand">IDLE HOCKEY <span>SIMULATOR 3.18</span></div><div class="clubline"><div class="club-title"><div class="sub">ТВОЯ ОРГАНИЗАЦИЯ</div><div class="club-title-row"><span id="mainClubBadge" class="club-badge" style="--badge-size:46px" aria-label="Эмблема Металлурга"></span><div><h1 id="mainClubName">Металлург Магнитогорск</h1><div class="muted small">КХЛ · Карьера #001 · 2026/27</div></div></div></div><div style="display:flex;gap:8px;align-items:center"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">☼</button><div class="pill">HARDCORE</div></div></div></header>
 <main class="wrap">
 <section id="home" class="screen active"><div class="metrics"><div class="card metric"><small>Бюджет клуба</small><strong id="cash">350 млн ₽</strong></div><div class="card metric"><small>Текущий день</small><strong id="date">13.12.2026</strong></div><div class="card metric"><small>Рекорд сезона</small><strong id="record">0–0–0</strong><small>Победы–ОТ–Поражения</small></div><div class="card metric"><small>Командный рейтинг</small><strong id="ovr">84 OVR</strong></div></div>
 <div class="sectionhead"><h2>Следующий матч</h2><small id="nextDate">15 декабря</small></div><div class="card hero-match"><div class="hero-match-kicker">KHL · REGULAR SEASON · 2026/27</div><div class="teamnames" id="homeFixtureTeams"><div>МЕТАЛЛУРГ</div><div class="muted">VS</div><div>СОПЕРНИК</div></div><p class="muted small" id="homeFixtureMeta" style="text-align:center">Регулярный чемпионат · игровой календарь</p><button class="btn wide" onclick="App.open('matches')">Перейти к матчу</button></div>

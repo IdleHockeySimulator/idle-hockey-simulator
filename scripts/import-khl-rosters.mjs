@@ -1,148 +1,102 @@
 /**
- * Import current KHL club rosters into data/league-rosters.json.
+ * Import the 2026/27 KHL player roster directory from HockeyLedger.
+ * KHL's own website currently returns HTTP 403 to GitHub-hosted runners.
  *
- * Run with: node scripts/import-khl-rosters.mjs
- * Source: official KHL REST endpoints (www.khl.ru/rest).
- * This utility is intentionally a local/manual import; review KHL terms before
- * publishing or redistributing the resulting roster dataset.
+ * Run: npm install --no-save cheerio && node scripts/import-khl-rosters.mjs
+ * This produces data/league-rosters.json for review; it does not publish or
+ * deploy the dataset automatically.
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
+import * as cheerio from "cheerio";
 
-const BASE = "https://www.khl.ru";
-const SEASON = 2026; // season end year: 2026/27
-const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
-
-function findSessid(html) {
-  const patterns = [
-    /BX\.bitrix_sessid\s*=\s*["']([^"']+)["']/,
-    /bitrix_sessid["']?\s*:\s*["']([^"']+)["']/,
-    /name=["']sessid["'][^>]*value=["']([^"']+)["']/,
-    /value=["']([^"']+)["'][^>]*name=["']sessid["']/
-  ];
-  for (const pattern of patterns) {
-    const match = html.match(pattern);
-    if (match) return match[1];
-  }
-  throw new Error("Не удалось получить sessid с khl.ru");
-}
-
-function collectObjects(value, predicate, out = []) {
-  if (!value || typeof value !== "object") return out;
-  if (!Array.isArray(value) && predicate(value)) out.push(value);
-  for (const child of Object.values(value)) collectObjects(child, predicate, out);
-  return out;
-}
-
-function unwrap(payload) {
-  if (!payload || payload.status !== "success") {
-    throw new Error("KHL API вернул ошибку: " + JSON.stringify(payload?.errors || payload));
-  }
-  return payload.data;
-}
-
-async function main() {
-  const root = await fetch(BASE + "/", { headers: { "User-Agent": "IdleHockeySimulator roster importer" } });
-  if (!root.ok) throw new Error("KHL homepage HTTP " + root.status);
-  const html = await root.text();
-  const sessid = findSessid(html);
-  const rawCookies = typeof root.headers.getSetCookie === "function"
-    ? root.headers.getSetCookie()
-    : [root.headers.get("set-cookie") || ""];
-  const cookie = rawCookies
-    .flatMap(value => value.split(/, (?=[^;,]+=)/))
-    .map(item => item.split(";")[0])
-    .filter(Boolean)
-    .join("; ");
-
-  async function post(path, fields) {
-    const body = new URLSearchParams({ ...fields, sessid });
-    const response = await fetch(BASE + path, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-        "X-Requested-With": "XMLHttpRequest",
-        "Origin": BASE,
-        "Referer": BASE + "/",
-        "Cookie": cookie,
-        "User-Agent": "IdleHockeySimulator roster importer"
-      },
-      body
-    });
-    if (!response.ok) throw new Error(path + " HTTP " + response.status);
-    return response.json();
-  }
-
-  // The official calendar contains stable club IDs and Russian club names.
-  const calendarPayload = await post("/rest/calendar/list/", { season: String(SEASON), stage: "regular" });
-  const calendar = unwrap(calendarPayload);
-  const games = collectObjects(calendar, row =>
-    row.home_club_id != null && row.away_club_id != null &&
-    row.home_name && row.away_name
-  );
-  const clubsById = new Map();
-  for (const game of games) {
-    clubsById.set(Number(game.home_club_id), String(game.home_name));
-    clubsById.set(Number(game.away_club_id), String(game.away_name));
-  }
-  if (clubsById.size !== 22) {
-    throw new Error("Ожидалось 22 клуба в календаре, получено: " + clubsById.size);
-  }
-
-  const clubs = [];
-  for (const [clubId, clubName] of clubsById) {
-    await delay(1100);
-    const rosterPayload = await post("/rest/clubs/team/", {
-      page: "team",
-      "values[club_id]": String(clubId)
-    });
-    const rosterData = unwrap(rosterPayload);
-    const rows = collectObjects(rosterData, row =>
-      row.player_id != null && (row.firstname || row.lastname)
-    );
-    const unique = new Map();
-    for (const row of rows) {
-      const group = String(row.group || "").toLowerCase();
-      const position = /goal|врат/.test(group) ? "G"
-        : /defen|защит/.test(group) ? "D"
-        : /forward|напад/.test(group) ? "F" : null;
-      const player = {
-        sourceId: Number(row.player_id),
-        name: [row.firstname, row.lastname].filter(Boolean).join(" ").trim(),
-        clubId,
-        club: clubName,
-        position,
-        number: Number(row.jn) || null,
-        age: Number(row.age) || null,
-        country: row.country || null,
-        photo: row.photo ? (String(row.photo).startsWith("//") ? "https:" + row.photo : row.photo) : null,
-        source: "khl.ru"
-      };
-      if (player.name) unique.set(player.sourceId, player);
-    }
-    const players = [...unique.values()];
-    if (!players.length) throw new Error("Пустой состав: " + clubName + " (id " + clubId + ")");
-    clubs.push({ id: clubId, name: clubName, players });
-    console.log(clubName + ": " + players.length + " игроков");
-  }
-
-  const totalPlayers = clubs.reduce((sum, club) => sum + club.players.length, 0);
-  const output = {
-    season: "2026/27",
-    seasonEndYear: SEASON,
-    source: "https://www.khl.ru/",
-    generatedAt: new Date().toISOString(),
-    totalClubs: clubs.length,
-    totalPlayers,
-    clubs: clubs.sort((a, b) => a.name.localeCompare(b.name, "ru"))
-  };
-  const path = "data/league-rosters.json";
-  await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, JSON.stringify(output, null, 2) + "\n", "utf8");
-  console.log("Готово: " + path + " — " + totalPlayers + " игроков / " + clubs.length + " клубов");
-}
-
-main().catch(error => {
-  console.error(error);
-  process.exitCode = 1;
+const URL = "https://www.hockeyledger.com/en/leagues/khl/?season=2026%E2%80%9327";
+const response = await fetch(URL, {
+  headers: {
+    "User-Agent": "Mozilla/5.0 (compatible; IdleHockeySimulatorRosterImporter/1.0)",
+    "Accept": "text/html,application/xhtml+xml",
+    "Accept-Language": "en-US,en;q=0.9"
+  },
+  signal: AbortSignal.timeout(30000)
 });
+if (!response.ok) throw new Error("HockeyLedger HTTP " + response.status);
+const html = await response.text();
+const $ = cheerio.load(html);
+
+const teamHeadings = $("h1,h2,h3,h4,h5").filter((_, el) =>
+  /·\s*\d+\s*players\s*$/i.test($(el).text().trim())
+);
+
+const clubs = [];
+teamHeadings.each((_, heading) => {
+  const title = $(heading).text().replace(/\s+/g, " ").trim();
+  const match = title.match(/^(.*?)\s*·\s*(\d+)\s*players\s*$/i);
+  if (!match) return;
+  let table = $(heading).nextAll("table").first();
+  if (!table.length) table = $(heading).parent().nextAll("table").first();
+  if (!table.length) table = $(heading).parent().find("table").first();
+  if (!table.length) table = $(heading).parent().parent().find("table").first();
+  if (!table.length) {
+    console.warn("Таблица не найдена для клуба: " + match[1]);
+    return;
+  }
+
+  const players = [];
+  table.find("tr").each((_, tr) => {
+    const cells = $(tr).find("td");
+    if (cells.length < 2) return;
+    const nameCell = $(cells[0]);
+    const name = nameCell.text().replace(/\s+/g, " ").trim();
+    const rawPosition = $(cells[1]).text().trim().toUpperCase();
+    if (!name || /^(PLAYER|NAME)$/i.test(name)) return;
+    const position = rawPosition === "G" ? "G"
+      : rawPosition === "D" ? "D"
+      : ["F", "C", "L", "R", "LW", "RW"].includes(rawPosition) ? "F" : null;
+    if (!position) return;
+    const href = nameCell.find("a").attr("href") || null;
+    const number = nameCell.find("[data-number]").attr("data-number") || null;
+    const gp = Number($(cells[2]).text().trim()) || 0;
+    const goals = Number($(cells[3]).text().trim()) || 0;
+    const assists = Number($(cells[4]).text().trim()) || 0;
+    const points = Number($(cells[5]).text().trim()) || 0;
+    const pim = Number($(cells[6]).text().trim()) || 0;
+    players.push({
+      sourceId: href,
+      name,
+      position,
+      number: number ? Number(number) : null,
+      stats: { gp, goals, assists, points, pim },
+      source: "HockeyLedger"
+    });
+  });
+  const expected = Number(match[2]);
+  if (players.length !== expected) {
+    throw new Error(
+      match[1] + ": ожидалось " + expected + " игроков по заголовку, распознано " +
+      players.length + ". Импорт остановлен, чтобы не сохранить неполные данные."
+    );
+  }
+  clubs.push({ name: match[1], players });
+  console.log(match[1] + ": " + players.length + " игроков");
+});
+
+if (clubs.length !== 22) {
+  throw new Error("Ожидалось 22 клуба, найдено " + clubs.length);
+}
+const totalPlayers = clubs.reduce((sum, club) => sum + club.players.length, 0);
+if (totalPlayers < 600) {
+  throw new Error("Подозрительно мало игроков: " + totalPlayers + ". Файл не создан.");
+}
+const output = {
+  season: "2026/27",
+  generatedAt: new Date().toISOString(),
+  source: URL,
+  sourceNote: "Составы и сезонная статистика из HockeyLedger; игровая оценка OVR рассчитывается отдельно.",
+  totalClubs: clubs.length,
+  totalPlayers,
+  clubs: clubs.sort((a, b) => a.name.localeCompare(b.name, "en"))
+};
+const path = "data/league-rosters.json";
+await mkdir(dirname(path), { recursive: true });
+await writeFile(path, JSON.stringify(output, null, 2) + "\n", "utf8");
+console.log("ГОТОВО: " + totalPlayers + " игроков / " + clubs.length + " клубов");

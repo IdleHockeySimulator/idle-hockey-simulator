@@ -1,102 +1,49 @@
 /**
- * Import the 2026/27 KHL player roster directory from HockeyLedger.
- * KHL's own website currently returns HTTP 403 to GitHub-hosted runners.
- *
- * Run: npm install --no-save cheerio && node scripts/import-khl-rosters.mjs
- * This produces data/league-rosters.json for review; it does not publish or
- * deploy the dataset automatically.
+ * Validate access to the current KHL Webcaster player API.
+ * The endpoint is queried live; this script does not mirror or publish player data.
+ * Season parameter is the END year: 2027 means 2026/27.
  */
-import { mkdir, writeFile } from "node:fs/promises";
-import { dirname } from "node:path";
-import * as cheerio from "cheerio";
-
-const URL = "https://www.hockeyledger.com/en/leagues/khl/?season=2026%E2%80%9327";
-const response = await fetch(URL, {
+const url = "https://khl.api.webcaster.pro/api/khl_mobile/players_v2.json?season=2027&stage=regular&locale=ru";
+const response = await fetch(url, {
   headers: {
-    "User-Agent": "Mozilla/5.0 (compatible; IdleHockeySimulatorRosterImporter/1.0)",
-    "Accept": "text/html,application/xhtml+xml",
-    "Accept-Language": "en-US,en;q=0.9"
+    "User-Agent": "Mozilla/5.0 (compatible; IdleHockeySimulator/1.0)",
+    "Accept": "application/json"
   },
   signal: AbortSignal.timeout(30000)
 });
-if (!response.ok) throw new Error("HockeyLedger HTTP " + response.status);
-const html = await response.text();
-const $ = cheerio.load(html);
+if (!response.ok) throw new Error("KHL Webcaster API HTTP " + response.status);
+const body = await response.json();
 
-const teamHeadings = $("h1,h2,h3,h4,h5").filter((_, el) =>
-  /·\s*\d+\s*players\s*$/i.test($(el).text().trim())
-);
-
-const clubs = [];
-teamHeadings.each((_, heading) => {
-  const title = $(heading).text().replace(/\s+/g, " ").trim();
-  const match = title.match(/^(.*?)\s*·\s*(\d+)\s*players\s*$/i);
-  if (!match) return;
-  let table = $(heading).nextAll("table").first();
-  if (!table.length) table = $(heading).parent().nextAll("table").first();
-  if (!table.length) table = $(heading).parent().find("table").first();
-  if (!table.length) table = $(heading).parent().parent().find("table").first();
-  if (!table.length) {
-    console.warn("Таблица не найдена для клуба: " + match[1]);
-    return;
+function findRows(value) {
+  if (Array.isArray(value)) {
+    if (value.length && value.every(row => row && typeof row === "object")) return value;
+    for (const item of value) {
+      const found = findRows(item);
+      if (found.length) return found;
+    }
+  } else if (value && typeof value === "object") {
+    for (const child of Object.values(value)) {
+      const found = findRows(child);
+      if (found.length) return found;
+    }
   }
-
-  const players = [];
-  table.find("tr").each((_, tr) => {
-    const cells = $(tr).find("td");
-    if (cells.length < 2) return;
-    const nameCell = $(cells[0]);
-    const name = nameCell.text().replace(/\s+/g, " ").trim();
-    const rawPosition = $(cells[1]).text().trim().toUpperCase();
-    if (!name || /^(PLAYER|NAME)$/i.test(name)) return;
-    const position = rawPosition === "G" ? "G"
-      : rawPosition === "D" ? "D"
-      : ["F", "C", "L", "R", "LW", "RW"].includes(rawPosition) ? "F" : null;
-    if (!position) return;
-    const href = nameCell.find("a").attr("href") || null;
-    const number = nameCell.find("[data-number]").attr("data-number") || null;
-    const gp = Number($(cells[2]).text().trim()) || 0;
-    const goals = Number($(cells[3]).text().trim()) || 0;
-    const assists = Number($(cells[4]).text().trim()) || 0;
-    const points = Number($(cells[5]).text().trim()) || 0;
-    const pim = Number($(cells[6]).text().trim()) || 0;
-    players.push({
-      sourceId: href,
-      name,
-      position,
-      number: number ? Number(number) : null,
-      stats: { gp, goals, assists, points, pim },
-      source: "HockeyLedger"
-    });
-  });
-  const expected = Number(match[2]);
-  if (players.length !== expected) {
-    throw new Error(
-      match[1] + ": ожидалось " + expected + " игроков по заголовку, распознано " +
-      players.length + ". Импорт остановлен, чтобы не сохранить неполные данные."
-    );
-  }
-  clubs.push({ name: match[1], players });
-  console.log(match[1] + ": " + players.length + " игроков");
-});
-
-if (clubs.length !== 22) {
-  throw new Error("Ожидалось 22 клуба, найдено " + clubs.length);
+  return [];
 }
-const totalPlayers = clubs.reduce((sum, club) => sum + club.players.length, 0);
-if (totalPlayers < 600) {
-  throw new Error("Подозрительно мало игроков: " + totalPlayers + ". Файл не создан.");
+
+const rows = findRows(body);
+if (!rows.length) throw new Error("API ответил без массива игроков: " + JSON.stringify(body).slice(0, 1000));
+const teams = new Map();
+for (const player of rows) {
+  const teamId = player.team_khl_id ?? player.team_id;
+  const teamName = player.team_name ?? player.team ?? "Неизвестный клуб";
+  if (teamId != null) teams.set(String(teamId), teamName);
 }
-const output = {
-  season: "2026/27",
-  generatedAt: new Date().toISOString(),
-  source: URL,
-  sourceNote: "Составы и сезонная статистика из HockeyLedger; игровая оценка OVR рассчитывается отдельно.",
-  totalClubs: clubs.length,
-  totalPlayers,
-  clubs: clubs.sort((a, b) => a.name.localeCompare(b.name, "en"))
-};
-const path = "data/league-rosters.json";
-await mkdir(dirname(path), { recursive: true });
-await writeFile(path, JSON.stringify(output, null, 2) + "\n", "utf8");
-console.log("ГОТОВО: " + totalPlayers + " игроков / " + clubs.length + " клубов");
+console.log("API response keys:", Object.keys(body || {}).join(", "));
+console.log("Sample player:", JSON.stringify(rows[0]));
+console.log("Players:", rows.length);
+console.log("Teams:", teams.size, [...teams.values()].join(" | "));
+if (teams.size !== 22) {
+  throw new Error("Ожидалось 22 клуба, API вернул " + teams.size);
+}
+if (rows.length < 500) throw new Error("Подозрительно мало игроков: " + rows.length);
+console.log("API CHECK PASSED. Player data is available live; no dataset file was written.");

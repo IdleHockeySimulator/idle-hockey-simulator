@@ -1,15 +1,21 @@
 /**
- * Validate the KHL live player endpoints. No player dataset is copied into the repo.
- * Detailed API season uses END year: 2027 means 2026/27.
+ * Validate complete access to the live KHL Webcaster roster.
+ * No player data is mirrored or written into this public repository.
+ * season=2027 means 2026/27 (season end year).
  */
 const base = "https://khl.api.webcaster.pro/api/khl_mobile/";
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function getJson(path) {
   const response = await fetch(base + path, {
-    headers: { "User-Agent": "Mozilla/5.0 (compatible; IdleHockeySimulator/1.0)", "Accept": "application/json" },
+    headers: {
+      "User-Agent": "Mozilla/5.0 (compatible; IdleHockeySimulator/1.0)",
+      "Accept": "application/json",
+      "Origin": "https://idlehockeysimulator.github.io"
+    },
     signal: AbortSignal.timeout(30000)
   });
   if (!response.ok) throw new Error(path + " HTTP " + response.status);
-  return response.json();
+  return { body: await response.json(), headers: response.headers };
 }
 function rowsOf(body) {
   if (Array.isArray(body)) return body;
@@ -18,28 +24,50 @@ function rowsOf(body) {
   }
   return [];
 }
-const lightBody = await getJson("players_v2_light.json?locale=ru");
+const { body: lightBody, headers: lightHeaders } =
+  await getJson("players_v2_light.json?locale=ru");
 const lightRows = rowsOf(lightBody).map(row => row.player || row);
-console.log("Light response type:", Array.isArray(lightBody) ? "array" : Object.keys(lightBody || {}).join(", "));
-console.log("Light count:", lightRows.length);
-console.log("Light sample:", JSON.stringify(lightRows[0]));
-const teamMap = new Map();
+const teams = new Map();
 for (const p of lightRows) {
-  const t = p.team || {};
-  const id = t.khl_id ?? p.team_khl_id ?? t.id ?? p.team_id;
-  const name = t.name ?? p.team_name ?? p.team ?? "Неизвестный клуб";
-  if (id != null) teamMap.set(String(id), name);
+  const team = p.team || {};
+  const id = team.khl_id ?? p.team_khl_id ?? team.id ?? p.team_id;
+  const name = team.name ?? p.team_name ?? "Неизвестный клуб";
+  if (id != null) teams.set(String(id), name);
 }
-console.log("Teams:", teamMap.size, [...teamMap.values()].join(" | "));
-if (lightRows.length < 500) throw new Error("Список текущих игроков неполный: " + lightRows.length);
-if (teamMap.size !== 22) throw new Error("Ожидалось 22 клуба, API вернул " + teamMap.size);
+console.log("Light roster:", lightRows.length, "players;", teams.size, "clubs");
+console.log("CORS allow-origin:", lightHeaders.get("access-control-allow-origin") || "NOT PRESENT");
+if (lightRows.length < 700 || teams.size !== 22) {
+  throw new Error("Неполная light-база: " + lightRows.length + " игроков / " + teams.size + " клубов");
+}
 
-const ids = lightRows.slice(0, 5).map(p => p.id).filter(Boolean);
-const query = new URLSearchParams({ season: "2027", stage: "regular", locale: "ru" });
-for (const id of ids) query.append("q[id_in][]", String(id));
-const detailBody = await getJson("players_v2.json?" + query.toString());
-const detailRows = rowsOf(detailBody);
-console.log("Detailed sample:", JSON.stringify(detailRows[0]).slice(0, 2500));
-console.log("Detailed count for sample IDs:", detailRows.length);
-if (!detailRows.length) throw new Error("Подробный API не вернул данные по ID игроков");
-console.log("LIVE API CHECK PASSED");
+const details = [];
+const batchSize = 50;
+for (let start = 0; start < lightRows.length; start += batchSize) {
+  const batch = lightRows.slice(start, start + batchSize);
+  const query = new URLSearchParams({ season: "2027", stage: "regular", locale: "ru" });
+  for (const p of batch) query.append("q[id_in][]", String(p.id));
+  const result = await getJson("players_v2.json?" + query.toString());
+  details.push(...rowsOf(result.body).map(row => row.player || row));
+  console.log("Detailed roster:", Math.min(start + batch.length, lightRows.length), "/", lightRows.length);
+  if (start + batchSize < lightRows.length) await wait(1100);
+}
+const detailById = new Map(details.map(p => [String(p.id), p]));
+const roleCounts = { forward: 0, defense: 0, goalie: 0, unknown: 0 };
+let matched = 0;
+for (const light of lightRows) {
+  const detail = detailById.get(String(light.id));
+  if (!detail) continue;
+  matched++;
+  const role = detail.role_key;
+  if (role === "forward") roleCounts.forward++;
+  else if (role === "defensemen") roleCounts.defense++;
+  else if (role === "goaltender") roleCounts.goalie++;
+  else roleCounts.unknown++;
+}
+console.log("Detailed profiles matched:", matched, "/", lightRows.length);
+console.log("Position coverage:", JSON.stringify(roleCounts));
+console.log("Sample detailed player:", JSON.stringify(details[0]).slice(0, 1800));
+if (matched < lightRows.length * 0.95) {
+  throw new Error("Подробные профили найдены только для " + matched + " игроков");
+}
+console.log("LIVE KHL ROSTER API CHECK PASSED — " + lightRows.length + " players / " + teams.size + " clubs.");

@@ -576,7 +576,7 @@ function renderMatch(){
  const homeName=m?m.homeName:(f?(f.home?myClub():f.opponent):myClub()),awayName=m?m.awayName:(f?(f.home?f.opponent:myClub()):'Соперник');
  $('matchTeamNames').innerHTML='<div class="ihs-team-side">'+clubBadge(homeName,68)+'<b>'+displayClubName(homeName).toUpperCase()+'</b><small>ХОЗЯЕВА</small></div><div class="ihs-match-score"><b id="scoreHome">'+(m?m.home:'—')+'</b><span>:</span><b id="scoreAway">'+(m?m.away:'—')+'</b></div><div class="ihs-team-side">'+clubBadge(awayName,68)+'<b>'+displayClubName(awayName).toUpperCase()+'</b><small>ГОСТИ</small></div>';
  $('matchState').textContent=done?'МАТЧ ЗАВЕРШЁН':active?'ИДЁТ МАТЧ':'ПРЕДМАТЧЕВАЯ ПОДГОТОВКА';
- const len=m&&m.period===4?5:20,sec=Number(m?.clockSecond)||0,remaining=m?Math.max(0,len-m.minute):len,seconds=m&&sec?60-sec:0;
+ const len=m&&m.period===4?5:20,totalClock=m?Math.max(0,len*60-(Number(m.displayElapsed)||0)):len*60,remaining=Math.floor(totalClock/60),seconds=totalClock%60;
  $('clock').textContent=done?'ФИНАЛ':active?((m.period<=3?'ПЕРИОД '+m.period:'ОВЕРТАЙМ')+' · '+String(remaining).padStart(2,'0')+':'+String(seconds).padStart(2,'0')):(f?.date?f.date.split('-').reverse().join('.'):'НЕТ БЛИЖАЙШЕГО МАТЧА');
  const bar=$('matchClockBar');if(bar)bar.style.width=(m?((remaining*60+seconds)/(len*60))*100:100)+'%';
  $('shotsHomeLabel').textContent=homeName;$('shotsAwayLabel').textContent=awayName;$('penHomeLabel').textContent=homeName;$('penAwayLabel').textContent=awayName;
@@ -596,7 +596,7 @@ function clubProfile(club){
 }
 function pickClubSkater(club){let r;if(club===myClub()){ensureLineup();r=S.players.filter(p=>S.lineup.forwards.includes(p.id))}else r=(leagueRosters[club]||[]).filter(p=>p.pos==='F'||p.pos==='D');return r.length?r[Math.floor(Math.random()*r.length)]:null}
 function registerShot(club){const p=pickClubSkater(club);if(p)p.shots=(p.shots||0)+1;return p}
-let matchTimer=null;function ensureMatchTimer(){if(matchTimer){clearInterval(matchTimer);matchTimer=null}if(!S.match||S.match.done)return;matchTimer=setInterval(()=>{const m=S.match;if(!m||m.done){clearInterval(matchTimer);matchTimer=null;return}try{m.clockSecond=(Number(m.clockSecond)||0)+1;if(m.clockSecond>=60)m.clockSecond=0;minute();renderMatch()}catch(err){console.error('IHS match tick failed',err);clearInterval(matchTimer);matchTimer=null;toast('Ошибка симуляции матча. Попробуй перезапустить игру.')}},1000)}
+let matchTimer=null;function ensureMatchTimer(){if(matchTimer){clearInterval(matchTimer);matchTimer=null}if(!S.match||S.match.done)return;matchTimer=setInterval(()=>{const m=S.match;if(!m||m.done){clearInterval(matchTimer);matchTimer=null;return}try{m.clockSecond=(Number(m.clockSecond)||0)+1;if(m.clockSecond>=60)m.clockSecond=0;m.displayElapsed=(Number(m.displayElapsed)||0)+1;minute();renderMatch()}catch(err){console.error('IHS match tick failed',err);clearInterval(matchTimer);matchTimer=null;toast('Ошибка симуляции матча. Попробуй перезапустить игру.')}},1000)}
 function startMatch(){
  let f;if(S.calendarMode==='legacy'){f=nextFixture();if(!f){toast('Сезон завершён');return}S.daySlate={date:f.date,opponent:f.opponent,games:buildLegacyDaySlate(f)}}else{const game=todayFixture();if(!game){toast('Сегодня у клуба нет матча. Перейди к следующему дню.');return}f=S.seasonSchedule.find(x=>Number(x.id)===Number(game.id))||{...game,opponent:game.home===myClub()?game.away:game.home,home:game.home===myClub(),played:false};}
  ensureLineup();const homeName=f.home?myClub():f.opponent,awayName=f.home?f.opponent:myClub(),hp=clubProfile(homeName),ap=clubProfile(awayName);
@@ -618,7 +618,7 @@ function minute(){
  if(Math.random()<.57){m.shotsA++;m.lastShooterAway=registerShot(m.awayName);const chance=.057+(away.attack-home.defense)*.00115+(!myHome?atk+def:0)+(m.ppA>0?.035:0)-(m.awayName===myClub()?fatigue*.00025:0);if(Math.random()<Math.max(.018,Math.min(.15,chance)))scoreGoal(m,'away');else if(Math.random()<.13)log(m,'🧤 Вратарь '+m.homeName+' отражает опасный бросок.')}
  if(Math.random()<(tactic==='forecheck'?.026:.018)){if(Math.random()<.5){m.penH++;m.ppA=2;log(m,'🚨 Удаление '+m.homeName+'. Большинство '+m.awayName+' — 2 минуты.')}else{m.penA++;m.ppH=2;log(m,'🚨 Удаление '+m.awayName+'. Большинство '+m.homeName+' — 2 минуты.')}}
  if(m.ppH)m.ppH--;if(m.ppA)m.ppA--;const len=m.period===4?5:20;
- if(m.minute>=len){if(m.period<3){log(m,'🔔 Окончен '+m.period+' период. Счёт '+m.home+':'+m.away+'.');m.period++;m.minute=0;log(m,'Начало '+m.period+' периода.')}else if(m.period===3&&m.home===m.away){m.period=4;m.minute=0;log(m,'⏱️ Ничья после трёх периодов. Пятиминутный овертайм 3 на 3!')}else if(m.period===3)endMatch();else{if(m.home===m.away)resolveShootout(m);endMatch()}}
+ if(m.minute>=len){if(m.period<3){log(m,'🔔 Окончен '+m.period+' период. Счёт '+m.home+':'+m.away+'.');m.period++;m.minute=0;m.displayElapsed=0;log(m,'Начало '+m.period+' периода.')}else if(m.period===3&&m.home===m.away){m.period=4;m.minute=0;m.displayElapsed=0;log(m,'⏱️ Ничья после трёх периодов. Пятиминутный овертайм 3 на 3!')}else if(m.period===3)endMatch();else{if(m.home===m.away)resolveShootout(m);endMatch()}}
  save()
 }
 function updateTable(clubName,opponentName,clubGoals,oppGoals,wasOT){

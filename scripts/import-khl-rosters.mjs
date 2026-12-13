@@ -1,47 +1,17 @@
-/**
- * Integration check for the live KHL Webcaster roster used by the app.
- * season=2027 means 2026/27. No source dataset is mirrored in this repository.
- */
+import fs from "node:fs/promises";
+import path from "node:path";
 const base="https://khl.api.webcaster.pro/api/khl_mobile/";
-async function get(path){const r=await fetch(base+path,{headers:{Accept:"application/json",Origin:"https://idlehockeysimulator.github.io","User-Agent":"Mozilla/5.0 IdleHockeySimulator/1.0"},signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error(path+" HTTP "+r.status);return{body:await r.json(),headers:r.headers}}
-const {body:light,headers}=await get("players_v2_light.json?locale=ru");
-const rows=(Array.isArray(light)?light:(light.data||light.players||light.items||[])).map(x=>x.player||x);
-const teams=new Map();
-for(const p of rows){const t=p.team||{};if(t.id!=null&&!teams.has(String(t.id)))teams.set(String(t.id),t)}
-console.log("Light roster:",rows.length,"players;",teams.size,"clubs; CORS:",headers.get("access-control-allow-origin"));
-if(rows.length!==804||teams.size!==22)throw Error("Expected current 804-player/22-club directory; got "+rows.length+"/"+teams.size);
-const results=[];
-const entries=[...teams.entries()];
-for(let i=0;i<entries.length;i+=4){
- const batch=await Promise.all(entries.slice(i,i+4).map(async([id,team])=>{
-  const {body}=await get("team_v2.json?id="+encodeURIComponent(id)+"&season=2027&stage=regular&locale=ru");
-  const data=body.team||body;
-  const players=Array.isArray(data.players)?data.players:[];
-  if(players.length<18)throw Error("Roster too short for "+team.name+": "+players.length);
-  return{team:team.name,location:team.location,count:players.length,players};
- }));
- results.push(...batch);
- console.log("Club roster requests:",Math.min(i+4,entries.length),"/",entries.length);
-}
-const total=results.reduce((n,x)=>n+x.count,0);
-const missing=results.filter(x=>!x.players.some(p=>p.name&&p.role_key));
-const canonicalRules=[
- [/металлург/i,"Металлург"],[/авангард/i,"Авангард"],[/автомобилист/i,"Автомобилист"],[/адмирал/i,"Адмирал"],[/ак барс/i,"Ак Барс"],[/амур/i,"Амур"],[/барыс/i,"Барыс"],[/нефтехимик/i,"Нефтехимик"],[/салават/i,"Салават Юлаев"],[/сибирь/i,"Сибирь"],[/трактор/i,"Трактор"],[/цска/i,"ЦСКА"],[/динамо\s*мн/i,"Динамо Минск"],[/динамо\s*м$/i,"Динамо Москва"],[/лада/i,"Лада"],[/локомотив/i,"Локомотив"],[/северсталь/i,"Северсталь"],[/ска/i,"СКА"],[/сочи/i,"Сочи"],[/спартак/i,"Спартак"],[/торпедо/i,"Торпедо"],[/дракон|dragon/i,"Шанхай Дрэгонс"]];
-function canonical(name){return canonicalRules.find(([re])=>re.test(name))?.[1]||null}
-const mapped=results.map(x=>({source:x.team,club:canonical(x.team)}));
-const unknown=mapped.filter(x=>!x.club);
-const duplicates=mapped.filter((x,i)=>mapped.findIndex(y=>y.club===x.club)!==i);
-const roles=[...new Set(results.flatMap(x=>x.players.map(p=>p.role_key)))];
-if(unknown.length||duplicates.length||new Set(mapped.map(x=>x.club)).size!==22)throw Error("Club mapping mismatch: "+JSON.stringify({unknown,duplicates}));
-if(roles.some(x=>!["forward","defensemen","goaltender"].includes(x)))throw Error("Unknown role keys: "+roles.join(", "));
-console.log("Canonical club mapping:",mapped.map(x=>x.source+" => "+x.club).join("; "));
-console.log("Position keys validated:",roles.join(", "));
-
-console.log("Team rosters:",results.map(x=>x.team+" ("+x.count+")").join("; "));
-console.log("Total active roster entries:",total);
-const sample=results[0]?.players?.[0]||{};
-console.log("Player sample fields:",Object.keys(sample).join(", "));
-console.log("Role keys:",[...new Set(results.flatMap(x=>x.players.map(p=>p.role_key)))].join(", "));
-console.log("Sample player:",JSON.stringify(sample));
-if(results.length!==22||missing.length)throw Error("One or more club rosters are incomplete");
-console.log("LIVE ROSTER INTEGRATION CHECK PASSED");
+const logoIds={"Металлург":37,"Авангард":34,"Автомобилист":190,"Адмирал":418,"Ак Барс":53,"Амур":54,"Барыс":198,"Нефтехимик":71,"Салават Юлаев":38,"Сибирь":29,"Трактор":25,"ЦСКА":2,"Динамо Москва":719,"Динамо Минск":207,"Лада":66,"Локомотив":1,"Северсталь":56,"СКА":24,"Сочи":451,"Спартак":7,"Торпедо":26,"Шанхай Дрэгонс":568};
+const aliases=[["Металлург",["металлург"]],["Авангард",["авангард"]],["Автомобилист",["автомобилист"]],["Адмирал",["адмирал"]],["Ак Барс",["ак барс"]],["Амур",["амур"]],["Барыс",["барыс"]],["Нефтехимик",["нефтехимик"]],["Салават Юлаев",["салават"]],["Сибирь",["сибирь"]],["Трактор",["трактор"]],["ЦСКА",["цска"]],["Динамо Москва",["динамо москва","динамо м"]],["Динамо Минск",["динамо минск","динамо мн"]],["Лада",["лада"]],["Локомотив",["локомотив"]],["Северсталь",["северсталь"]],["СКА",["ска"]],["Сочи",["сочи"]],["Спартак",["спартак"]],["Торпедо",["торпедо"]],["Шанхай Дрэгонс",["шанхай","shanghai","dragons","драконы"]]];
+function canonical(t){const n=String(t?.name||"").toLocaleLowerCase("ru");for(const [club,keys] of aliases)if(keys.some(k=>n.includes(k)))return club;return null}
+async function get(url){const r=await fetch(url,{headers:{Accept:"application/json","User-Agent":"IdleHockeySimulator/1.0"},signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error(url+" HTTP "+r.status);return r.json()}
+const raw=await get(base+"players_v2_light.json?locale=ru"),rows=Array.isArray(raw)?raw:(raw.data||raw.players||raw.items||[]),teams=new Map();
+for(const row of rows){const p=row.player||row,t=p.team||{};if(t.id!=null&&!teams.has(String(t.id)))teams.set(String(t.id),t)}
+if(rows.length<700||teams.size!==22)throw Error("Expected 22 clubs, got "+rows.length+" players / "+teams.size+" teams");
+const rosters={},entries=[...teams.entries()];
+for(let i=0;i<entries.length;i+=4){const batch=await Promise.all(entries.slice(i,i+4).map(async([id])=>{const body=await get(base+"team_v2.json?id="+encodeURIComponent(id)+"&season=2027&stage=regular&locale=ru"),data=body.team||body,club=canonical(data),players=Array.isArray(data.players)?data.players:[];if(!club||players.length<18||players.some(p=>!p.name||!["forward","defensemen","goaltender"].includes(p.role_key)))throw Error("Invalid roster: "+(data.name||id));return{club,players:players.map(p=>({id:p.khl_id||p.id,num:Number(p.shirt_number)||null,name:p.name,role_key:p.role_key,country:p.country||"",goals:Number(p.g)||0,assists:Number(p.a)||0,age:Number(p.age)||null}))}}));for(const item of batch){if(rosters[item.club])throw Error("Duplicate club "+item.club);rosters[item.club]=item.players}console.log("Imported",Math.min(i+4,22),"/22 clubs")}
+if(Object.keys(rosters).length!==22)throw Error("Incomplete club set");
+await fs.mkdir("data",{recursive:true});await fs.writeFile("data/league-rosters-2026-27.js","window.IHS_LEAGUE_RAW_ROSTERS="+JSON.stringify(rosters)+";\n");
+await fs.mkdir("assets/clubs",{recursive:true});
+for(const [club,id] of Object.entries(logoIds)){const response=await fetch("https://img.khl.ru/teams/ru/1436/"+id+"/80.png?u=2025",{headers:{"User-Agent":"Mozilla/5.0 IdleHockeySimulator/1.0"},signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error("Logo "+club+" HTTP "+response.status);const bytes=Buffer.from(await response.arrayBuffer());if(bytes.length<300)throw Error("Logo response too small: "+club);await fs.writeFile(path.join("assets/clubs",id+".png"),bytes)}
+console.log("Saved offline roster data and 22 club logos.");

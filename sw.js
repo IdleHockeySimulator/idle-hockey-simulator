@@ -1,4 +1,4 @@
-const CACHE='idle-hockey-v3.57';
+const CACHE='idle-hockey-v3.58';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./data/league-rosters-2026-27.js','./data/khl-calendar-2026-27.js','./assets/clubs/37.webp','./assets/clubs/34.webp','./assets/clubs/190.webp','./assets/clubs/418.webp','./assets/clubs/53.webp','./assets/clubs/54.webp','./assets/clubs/54.png','./assets/clubs/198.webp','./assets/clubs/71.webp','./assets/clubs/38.webp','./assets/clubs/29.webp','./assets/clubs/25.webp','./assets/clubs/2.webp','./assets/clubs/719.webp','./assets/clubs/207.webp','./assets/clubs/66.webp','./assets/clubs/1.webp','./assets/clubs/56.webp','./assets/clubs/24.webp','./assets/clubs/451.webp','./assets/clubs/7.webp','./assets/clubs/26.webp','./assets/clubs/568.webp'];
 
 self.addEventListener('install',event=>{

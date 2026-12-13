@@ -487,7 +487,7 @@ function rebuildSchedulePreservingProgress(club){
   if(prior?.played){
    e.played=true;
    const resultText=oldResults.find(r=>typeof r?.text==='string'&&r.text.includes(e.opponent)&&r.text.includes(club))?.text||'';
-   const score=resultText.match(/(\\d+)\\s*:\\s*(\\d+)/);
+   const score=resultText.match(/(\d+)\s*:\s*(\d+)/);
    if(score){const clubHome=e.home,clubScore=Number(score[clubHome?1:2]),oppScore=Number(score[clubHome?2:1]);results[e.id]={homeScore:clubHome?clubScore:oppScore,awayScore:clubHome?oppScore:clubScore,ot:false,migrated:true}}
    else results[e.id]={played:true,migrated:true};
   }
@@ -497,7 +497,7 @@ function rebuildSchedulePreservingProgress(club){
  S.seasonSchedule=expected.map(e=>({...e,played:!!results[e.id]||e.played}));
  S.leagueResults=results;S.calendarMode='official';S.scheduleVersion=5;
  if(S.match&&!S.match.done){
-  const m=S.match,fixture=expected.find(g=>(Number(g.id)===Number(m.fixtureId))||(g.opponent===m.opponent&&((g.home&&m.homeName===club&&m.awayName===g.opponent)||(!g.home&&m.awayName===club&&m.homeName===g.opponent))));
+  const m=S.match,fixture=expected.find(g=>g.opponent===m.opponent&&((g.home&&m.homeName===club&&m.awayName===g.opponent)||(!g.home&&m.awayName===club&&m.homeName===g.opponent)));
   if(fixture){m.fixtureId=fixture.id;m.opponent=fixture.opponent;setDateKey(fixture.date)}
   else S.calendarMode='legacy';
  }

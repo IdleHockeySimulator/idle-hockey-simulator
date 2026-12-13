@@ -499,7 +499,7 @@ function rebuildSchedulePreservingProgress(club){
  if(S.match&&!S.match.done){
   const m=S.match,fixture=expected.find(g=>g.opponent===m.opponent&&((g.home&&m.homeName===club&&m.awayName===g.opponent)||(!g.home&&m.awayName===club&&m.homeName===g.opponent)));
   if(fixture){m.fixtureId=fixture.id;m.opponent=fixture.opponent;setDateKey(fixture.date)}
-  else S.calendarMode='legacy';
+  else{S.seasonSchedule=old;S.leagueResults=priorResults;S.calendarMode='legacy'};
  }
  const validDates=new Set((window.IHS_KHL_CALENDAR_2026_27||[]).map(g=>g.date));
  if(S.calendarMode==='official'&&!validDates.has(dateKey())){

@@ -761,7 +761,7 @@ function minute(){
  if(Math.random()<.57){m.shotsA++;m.lastShooterAway=registerShot(m.awayName);const chance=.057+(away.attack-home.defense)*.00115+(!myHome?atk+def:0)+(m.ppA>0?.035:0)-(m.awayName===myClub()?fatigue*.00025:0);if(Math.random()<Math.max(.018,Math.min(.15,chance)))scoreGoal(m,'away');else if(Math.random()<.13)log(m,'🧤 Вратарь '+m.homeName+' отражает опасный бросок.')}
  if(Math.random()<(tactic==='forecheck'?.026:.018)){if(Math.random()<.5){m.penH++;m.ppA=2;log(m,'🚨 Удаление '+m.homeName+'. Большинство '+m.awayName+' — 2 минуты.')}else{m.penA++;m.ppH=2;log(m,'🚨 Удаление '+m.awayName+'. Большинство '+m.homeName+' — 2 минуты.')}}
  if(m.ppH)m.ppH--;if(m.ppA)m.ppA--;const len=m.period===4?5:20;
- if(m.minute>=len){if(m.period<3){log(m,'🔔 Окончен '+m.period+' период. Счёт '+m.home+':'+m.away+'.');m.period++;m.minute=0;m.displayElapsed=0;log(m,'Начало '+m.period+' периода.')}else if(m.period===3&&m.home===m.away){m.period=4;m.minute=0;m.displayElapsed=0;log(m,'⏱️ Ничья после трёх периодов. Пятиминутный овертайм 3 на 3!')}else if(m.period===3)endMatch();else{if(m.home===m.away)resolveShootout(m);endMatch()}}
+ if(m.minute>=len){if(m.period<3){log(m,'🔔 Окончен '+m.period+' период. Счёт '+m.home+':'+m.away+'.');m.period++;m.minute=0;m.displayElapsed=0;log(m,'Начало '+m.period+' периода.')}else if(m.period===3&&m.home===m.away){log(m,'🎯 Ничья после основного времени. Победитель определён серией буллитов.');resolveShootout(m);endMatch()}else if(m.period===3)endMatch();else{if(m.home===m.away)resolveShootout(m);endMatch()}}
  persistState()
 }
 function updateTable(clubName,opponentName,clubGoals,oppGoals,wasOT){

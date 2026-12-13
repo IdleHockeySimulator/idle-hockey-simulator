@@ -399,7 +399,7 @@ body{background:var(--bg);color:var(--text)}
       <div class="notice" id="startRosterStatus" style="margin-top:10px">Подключаем базу заявок КХЛ…</div>
       <div class="start-grid" id="startClubGrid"></div>
       <div class="start-preview" id="startClubPreview"><div class="muted small">Загружаем заявки клубов…</div></div>
-      <div class="start-help">Составы и игровые номера берутся из доступной базы КХЛ. Рейтинги и финансовые параметры — оценки симулятора.</div>
+      <div class="start-help">Составы и эмблемы клубов встроены в игру и доступны без подключения к интернету. Рейтинги и финансовые параметры — оценки симулятора.</div>
     </section>
   </div>
 </div>
@@ -422,7 +422,7 @@ const leagueClubs=[
 {name:'Шанхай Дрэгонс',city:'Шанхай',conf:'Запад',rating:79}
 ];
 
-// Official club marks served by the KHL image CDN (img.khl.ru).
+// Offline club marks bundled with the game.
 const clubLogoIds={'Металлург':37,'Авангард':34,'Автомобилист':190,'Адмирал':418,'Ак Барс':53,'Амур':54,'Барыс':198,'Нефтехимик':71,'Салават Юлаев':38,'Сибирь':29,'Трактор':25,'ЦСКА':2,'Динамо Москва':719,'Динамо Минск':207,'Лада':66,'Локомотив':1,'Северсталь':56,'СКА':24,'Сочи':451,'Спартак':7,'Торпедо':26,'Шанхай Дрэгонс':568};
 function clubBadge(name,size=48){const id=clubLogoIds[name];if(!id)return '<span class="club-badge club-badge-fallback" style="--badge-size:'+size+'px" role="img" aria-label="'+name+'">КХЛ</span>';const src='./assets/clubs/'+id+'.png';return '<span class="club-badge" style="--badge-size:'+size+'px" role="img" aria-label="Официальная эмблема клуба '+name+'"><img src="'+src+'" alt="'+name+'" loading="eager" decoding="auto" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'club-badge-fallback\');this.parentElement.textContent=\'КХЛ\'"></span>'}
 

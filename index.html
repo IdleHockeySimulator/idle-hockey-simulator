@@ -411,6 +411,11 @@ body.match-mode .ihs-match-hero{margin-top:0;padding-top:12px}
 .ihs-final-summary-details span{padding:7px;border-radius:8px;background:rgba(255,255,255,.045);font-size:10px;color:#aaa}
 .ihs-final-summary-details b{float:right;color:#eee}
 #roster.screen.active>.sectionhead:first-child{margin-top:2px}
+
+.matches-date-top{padding-top:0}
+body.match-mode #matches>.matches-date-top{display:none!important}
+.ihs-final-result[hidden]{display:none!important}
+#home.screen.active{margin-top:-7px}
 </style></head>
 <body><div class="app">
 <header class="top"><div class="clubline"><div class="club-title-row"><span id="mainClubBadge"><span class="club-badge" style="--badge-size:42px"></span></span><h1 id="mainClubName">Металлург</h1></div><div class="club-header-meta"><div><small>РЕЙТИНГ КЛУБА</small><b id="ovr">84 OVR</b></div><div><small>ДАТА</small><b id="date">13.12.2026</b></div></div></div></header>
@@ -474,7 +479,7 @@ body.match-mode .ihs-match-hero{margin-top:0;padding-top:12px}
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.60</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.61</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
       <section id="ihsDebugPanel" class="menu-debug-panel" style="display:none" aria-label="Диагностика игры"><div class="menu-debug-head"><b>Диагностика игры</b><div><button id="ihsDebugCopy" type="button">Скопировать отчёт</button><button id="ihsDebugClear" type="button">Очистить</button></div></div><div id="ihsDebugMeta">Сбор ошибок включён.</div><div id="ihsDebugList"><div>Ошибок пока нет.</div></div></section>
       <div class="menu-hero-mark">🏒</div>
       <div class="menu-eyebrow">ХОККЕЙНЫЙ МЕНЕДЖЕР · СЕЗОН 2026/27</div>
@@ -796,14 +801,14 @@ function advanceDay(){if(S.match&&!S.match.done){toast('Сначала заве�
 function clubGameTime(club){const times={'Локомотив':'19:00','Спартак':'19:30','Динамо Москва':'19:30','ЦСКА':'19:30','Торпедо':'19:00','СКА':'19:30','Динамо Минск':'19:10','Северсталь':'19:00','Сочи':'19:00','Металлург':'17:00','Салават Юлаев':'19:00','Нефтехимик':'19:00','Ак Барс':'19:00','Барыс':'19:00','Автомобилист':'19:00','Авангард':'19:30','Амур':'19:00','Адмирал':'19:30','Сибирь':'19:30','Трактор':'19:00','Шанхай Дрэгонс':'19:30','Лада':'19:00'};return times[club]||'19:00'}
 function renderDayGames(){
  const host=$('dayGames'),dateHost=$('dayDate'),badge=$('dayClubBadge'),club=$('dayClubName'),meta=$('dayMeta');
- if(!host||!dateHost||!badge||!club||!meta)throw new Error('Не найдены элементы расписания дня');
+ if(!host||!dateHost||!meta)throw new Error('Не найдены элементы расписания дня');
  IHS_DEBUG_STATE.stage='Матч-центр: подготовка расписания';
  const legacy=S.calendarMode==='legacy';let games=Array.isArray(currentDaySlate())?currentDaySlate():[];
  if(!games.length&&!legacy){const calendar=window.IHS_KHL_CALENDAR_2026_27||[],own=calendar.filter(g=>(g.home===myClub()||g.away===myClub())&&!S.leagueResults?.[g.id]).sort((x,y)=>x.date.localeCompare(y.date))[0];if(own)games=calendar.filter(g=>g.date===own.date).map(g=>{const r=S.leagueResults?.[g.id];return {...g,played:!!r,homeScore:r?.homeScore,awayScore:r?.awayScore,metal:g.home===myClub()||g.away===myClub()}})}
  if(!games.length&&legacy){const f=nextFixture();if(f)games=buildLegacyDaySlate(f)}
  const date=games[0]?.date||(legacy?nextFixture()?.date:'')||dateKey();
  const colors={'Локомотив':'#c81035','Спартак':'#c8102e','СКА':'#17469e','Торпедо':'#172b9b','Динамо Москва':'#087fc2','Динамо Минск':'#16a6d8','ЦСКА':'#d71938','Лада':'#145c92','Шанхай Дрэгонс':'#07466c','Северсталь':'#d0ad24','Сочи':'#087b85','Металлург':'#15518a','Салават Юлаев':'#08a96c','Нефтехимик':'#247a64','Ак Барс':'#25856b','Барыс':'#1267a7','Автомобилист':'#dc1026','Авангард':'#c51b32','Амур':'#ef542d','Адмирал':'#b8a36a','Сибирь':'#2775c9','Трактор':'#777777'};
- dateHost.textContent=date?date.split('-').reverse().join('.'):'Сезон завершён';badge.innerHTML=clubBadge(myClub(),28);club.textContent=displayClubName(myClub());
+ dateHost.textContent=date?date.split('-').reverse().join('.'):'Сезон завершён';
  const played=games.filter(g=>g.played).length,upcoming=games.length-played;meta.textContent=games.length?games.length+' матчей · '+played+' сыграно · '+upcoming+' впереди':'Не удалось найти матчи. Проверь диагностику на главном экране.';
  host.innerHTML=games.map(g=>{const hc=colors[g.home]||'#777',ac=colors[g.away]||'#777',done=g.played&&g.homeScore!==undefined&&g.homeScore!==null&&g.awayScore!==undefined&&g.awayScore!==null,time=g.time||clubGameTime(g.home),score=done?'<b class="sv-day-score">'+g.homeScore+'<i>:</i>'+g.awayScore+'</b><small class="sv-day-game-time">'+time+'</small>':g.played?'<span class="sv-day-time">СЫГРАН</span>':'<span class="sv-day-time">'+time+'</span>';return '<article class="sv-day-match '+(g.metal?'is-featured':'')+'"><div class="sv-day-teams"><div class="sv-day-team"><span class="sv-day-logo" style="--team:'+hc+'">'+clubBadge(g.home,34)+'</span><b>'+displayClubName(g.home)+'</b></div><div class="sv-day-center">'+score+'</div><div class="sv-day-team away"><span class="sv-day-logo" style="--team:'+ac+'">'+clubBadge(g.away,34)+'</span><b>'+displayClubName(g.away)+'</b></div></div></article>'}).join('')||'<div class="empty">В календаре пока нет матчей на эту дату.</div>';
  const ownPending=games.some(g=>g.metal&&!g.played),advance=$('advanceDay'),sim=$('simulateDay');if(advance){advance.disabled=!!(S.match&&!S.match.done);advance.textContent='Симулировать до матча'}if(sim){sim.disabled=!!(S.match&&!S.match.done);sim.title=ownPending?'Рассчитать остальные матчи игрового дня':'Симулировать результаты дня и перейти к следующему игровому дню'}

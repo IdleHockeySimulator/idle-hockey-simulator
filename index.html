@@ -623,6 +623,13 @@ function loadLeagueRosters(){
  }
 }
 let selectedStartClub='Металлург';
+// Start data loading before the rest of the UI setup, so a later UI error cannot leave the roster spinner running forever.
+initializeLeagueData().catch(error=>{
+ leagueRosterLoadStatus='error';
+ console.error('IHS embedded data initialization failed:',error);
+ const message='Не удалось загрузить базу игры: '+(error&&error.message||error);
+ ['startRosterStatus','leagueRosterStatus'].forEach(id=>{const el=$(id);if(el)el.textContent=message});
+});
 function showStartStage(stage){['bootScreen','mainMenuScreen','loadCareerScreen','newCareerScreen','settingsScreen'].forEach(id=>{const el=$(id);if(el)el.hidden=id!==stage});const overlay=$('clubStartOverlay');if(overlay)overlay.hidden=false}
 function showBootScreen(){showStartStage('bootScreen');setTimeout(()=>showStartStage('mainMenuScreen'),1350)}
 function savedCareers(){const all=getCareers();if(!Object.keys(all).length&&localStorage.getItem('ihs-save')){try{const legacy=JSON.parse(localStorage.getItem('ihs-save'));if(legacy&&legacy.clubName)all[legacy.clubName]=legacy}catch(e){}}return all}

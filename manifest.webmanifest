@@ -1,1 +1,23 @@
-{"name":"Idle Hockey Simulator","short_name":"Idle Hockey","start_url":"./index.html","display":"standalone","background_color":"#0b1220","theme_color":"#101a2a","description":"Мобильный хоккейный менеджер"}
+{
+  "name": "Idle Hockey Simulator",
+  "short_name": "Idle Hockey",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#090a0c",
+  "theme_color": "#090a0c",
+  "description": "Мобильный хоккейный менеджер",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

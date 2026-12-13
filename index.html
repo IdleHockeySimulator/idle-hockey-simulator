@@ -493,7 +493,7 @@ function rebuildSchedulePreservingProgress(club){
   }
  }
  const priorResults=S.leagueResults&&typeof S.leagueResults==='object'?S.leagueResults:{};
- for(const e of expected)if(priorResults[e.id])results[e.id]=priorResults[e.id];
+ const oldById=new Map(old.map(g=>[Number(g.id),g]));for(const e of expected){const prior=oldById.get(Number(e.id));if(prior&&prior.date===e.date&&prior.opponent===e.opponent&&!!prior.home===!!e.home&&priorResults[e.id])results[e.id]=priorResults[e.id]}
  S.seasonSchedule=expected.map(e=>({...e,played:!!results[e.id]||e.played}));
  S.leagueResults=results;S.calendarMode='official';S.scheduleVersion=5;
  if(S.match&&!S.match.done){
@@ -592,7 +592,7 @@ function renderStandings(view='west'){
 function matchEventKind(t){const x=String(t||'');if(x.includes('ГОЛ'))return'goal';if(x.includes('Удаление'))return'penalty';if(x.includes('период')||x.includes('Период')||x.includes('Овертайм'))return'period';if(x.includes('Стартовое вбрасывание'))return'start';if(x.includes('Победа')||x.includes('Поражение')||x.includes('уступил')||x.includes('Статистика'))return'final';if(x.includes('Бросок')||x.includes('Сейв')||x.includes('отраж'))return'shot';return'event'}
 function renderMatch(){
  let m=S.match;const today=S.calendarMode==='legacy'?nextFixture():todayFixture();
- if(m&&!m.done){if(m.homeName!==myClub()&&m.awayName!==myClub()){S.calendarMode='legacy'}else if(S.calendarMode==='official'&&(!today||Number(today.id)!==Number(m.fixtureId))){const fixture=(window.IHS_KHL_CALENDAR_2026_27||[]).find(g=>Number(g.id)===Number(m.fixtureId))||(window.IHS_KHL_CALENDAR_2026_27||[]).find(g=>g.home===m.homeName&&g.away===m.awayName||g.home===m.awayName&&g.away===m.homeName);if(fixture){m.fixtureId=fixture.id;m.opponent=fixture.home===myClub()?fixture.away:fixture.home;setDateKey(fixture.date)}else S.calendarMode='legacy'}}
+ if(m&&!m.done){if(m.homeName!==myClub()&&m.awayName!==myClub()){S.calendarMode='legacy'}else if(S.calendarMode==='official'&&(!today||Number(today.id)!==Number(m.fixtureId))){const fixture=(window.IHS_KHL_CALENDAR_2026_27||[]).find(g=>g.home===m.homeName&&g.away===m.awayName||g.home===m.awayName&&g.away===m.homeName);if(fixture){m.fixtureId=fixture.id;m.opponent=fixture.home===myClub()?fixture.away:fixture.home;setDateKey(fixture.date)}else S.calendarMode='legacy'}}
  const done=!!(m&&m.done),active=!!(m&&!done),pane=$('matchCurrentPane');document.body.classList.toggle('match-mode',!!(pane&&!pane.hidden));
  const f=active?{home:m.homeName===myClub(),opponent:m.opponent}:today||(S.calendarMode==='legacy'?nextFixture():null);
  const homeName=m?m.homeName:(f?(f.home?myClub():f.opponent):myClub()),awayName=m?m.awayName:(f?(f.home?f.opponent:myClub()):'Соперник');

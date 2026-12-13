@@ -15,11 +15,11 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 function findSessid(html) {
   const patterns = [
-    /BX\\.bitrix_sessid\\s*=\\s*["']([^"']+)["']/,
+    /BX\.bitrix_sessid\s*=\s*["']([^"']+)["']/,
+    /bitrix_sessid["']?\s*:\s*["']([^"']+)["']/,
     /name=["']sessid["'][^>]*value=["']([^"']+)["']/,
     /value=["']([^"']+)["'][^>]*name=["']sessid["']/
-  ];
-  for (const pattern of patterns) {
+  ];  for (const pattern of patterns) {
     const match = html.match(pattern);
     if (match) return match[1];
   }
@@ -131,7 +131,7 @@ async function main() {
   };
   const path = "data/league-rosters.json";
   await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, JSON.stringify(output, null, 2) + "\\n", "utf8");
+  await writeFile(path, JSON.stringify(output, null, 2) + "\n", "utf8");
   console.log("Готово: " + path + " — " + totalPlayers + " игроков / " + clubs.length + " клубов");
 }
 

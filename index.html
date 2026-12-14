@@ -1381,7 +1381,7 @@ body:has(#phone.screen.active) .nav{display:grid!important;z-index:60!important}
 /* v3.82: hidden app panes must remain hidden; center phone above fixed game dock */
 #phone .phone-app-view[hidden],#phone #phoneHomeScreen[hidden],#phone #phoneChatThread[hidden],#phone #phoneMailDetail[hidden],#phone #phoneMailComposer[hidden]{display:none!important}
 #phone .ios-settings-view{display:block!important}
-body:has(#phone.screen.active){position:fixed!important;inset:0!important;width:100%!important;height:100svh!important;overflow:hidden!important;overscroll-behavior:none!important}
+body:has(#phone.screen.active){position:static!important;inset:auto!important;width:100%!important;height:100svh!important;overflow:hidden!important;overscroll-behavior:none!important}
 body:has(#phone.screen.active) .top{display:none!important}
 body:has(#phone.screen.active) .nav{display:grid!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:100!important}
 #phone.screen.active{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:calc(66px + env(safe-area-inset-bottom))!important;inset:0 0 calc(66px + env(safe-area-inset-bottom)) 0!important;z-index:50!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;margin:0!important;padding:8px 10px!important;overflow:hidden!important;background:transparent!important;box-sizing:border-box!important;transform:none!important}

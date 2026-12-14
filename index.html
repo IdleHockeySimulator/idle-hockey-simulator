@@ -923,7 +923,7 @@ function phoneSendChat(choiceIndex){
  const stamp=phoneDayStamp(),time=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
  const outgoing={id:phoneId('msg'),title:'Ответ тренера',message:choice[0],from:S.coach?.name||'Главный тренер',date:stamp,time,read:true,outgoing:true,chatId:phoneOpenChat};
  const incoming={id:phoneId('msg'),title:'Ответ',message:choice[1],from:d.name,date:stamp,time,read:true,outgoing:false,chatId:phoneOpenChat};
- S.careerSystem.messages.unshift(incoming);S.careerSystem.messages.unshift(outgoing);
+ S.careerSystem.messages.unshift(outgoing);S.careerSystem.messages.unshift(incoming);
  if(S.careerSystem.messages.length>60)S.careerSystem.messages.length=60;
  if(phoneOpenChat==='director')S.careerSystem.reputation=Math.min(100,S.careerSystem.reputation+1);
  if(phoneOpenChat==='team')S.careerSystem.morale=Math.min(100,S.careerSystem.morale+1);

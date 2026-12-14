@@ -871,11 +871,33 @@ const App={open(page){if(S&&S.match&&!S.match.done&&page!=='matches'){toast('Ð¡Ð
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>App.open(b.dataset.page));
 function ensureLineup(){
  if(!S.lineup)S.lineup={forwards:[],defense:[],goalie:null};
- const best=(pos,n)=>S.players.filter(p=>p.pos===pos).sort((a,b)=>b.ovr-a.ovr).slice(0,n).map(p=>p.id);
- const valid=(ids,pos,n)=>Array.isArray(ids)&&ids.length===n&&new Set(ids).size===n&&ids.every(id=>S.players.some(p=>p.id===id&&p.pos===pos));
- if(!valid(S.lineup.forwards,'F',12))S.lineup.forwards=best('F',12);
- if(!valid(S.lineup.defense,'D',6))S.lineup.defense=best('D',6);
- if(!S.players.some(p=>p.id===S.lineup.goalie&&p.pos==='G'))S.lineup.goalie=best('G',1)[0]||null;
+ const tokens=p=>String(p.position||'').toUpperCase().split(/[\\/;,\\s-]+/).filter(Boolean);
+ const fits=(p,slot)=>tokens(p).includes(slot);
+ const assign=(pos,slots)=>{
+  const pool=S.players.filter(p=>p.pos===pos);
+  const result=Array(slots.length).fill(null),used=new Set();
+  const slotOrder=slots.map((slot,index)=>({slot,index,count:pool.filter(p=>fits(p,slot)).length}))
+   .sort((a,b)=>a.count-b.count||a.index-b.index);
+  for(const item of slotOrder){
+   const candidates=pool.filter(p=>!used.has(String(p.id))&&fits(p,item.slot))
+    .sort((a,b)=>{
+     const ap=tokens(a),bp=tokens(b);
+     const apr=ap[0]===item.slot?1:0,bpr=bp[0]===item.slot?1:0;
+     return bpr-apr||(Number(b.ovr)||0)-(Number(a.ovr)||0);
+    });
+   let player=candidates[0];
+   if(!player)player=pool.filter(p=>!used.has(String(p.id))).sort((a,b)=>(Number(b.ovr)||0)-(Number(a.ovr)||0))[0];
+   if(player){result[item.index]=player.id;used.add(String(player.id));}
+  }
+  return result.filter(id=>id!==null);
+ };
+ const valid=(ids,pos,slots)=>Array.isArray(ids)&&ids.length===slots.length&&new Set(ids.map(String)).size===slots.length&&slots.every((slot,i)=>{const p=S.players.find(x=>String(x.id)===String(ids[i])&&x.pos===pos);return !!p&&fits(p,slot)});
+ if(!valid(S.lineup.forwards,'F',['LW','C','RW','LW','C','RW','LW','C','RW','LW','C','RW']))
+  S.lineup.forwards=assign('F',['LW','C','RW','LW','C','RW','LW','C','RW','LW','C','RW']);
+ if(!valid(S.lineup.defense,'D',['LD','RD','LD','RD','LD','RD']))
+  S.lineup.defense=assign('D',['LD','RD','LD','RD','LD','RD']);
+ const goalies=S.players.filter(p=>p.pos==='G').sort((a,b)=>(Number(b.ovr)||0)-(Number(a.ovr)||0));
+ if(!S.players.some(p=>String(p.id)===String(S.lineup.goalie)&&p.pos==='G'))S.lineup.goalie=goalies[0]?.id||null;
 }
 function renderLineup(){
  ensureLineup();const host=$('lineup');if(!host)return;

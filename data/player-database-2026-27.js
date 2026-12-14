@@ -10305,7 +10305,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 1,
       "ratingAssists": 4,
-      "ovr": null,
+      "ovr": 65,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10320,7 +10320,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 64,
+      "currentSeasonAdjustment": 1,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 24925,
@@ -10336,7 +10339,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 0,
       "ratingAssists": 0,
-      "ovr": null,
+      "ovr": 75,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10357,7 +10360,10 @@ window.IHS_PLAYER_DATABASE={
         "gaa": 2.26,
         "shutouts": 3
       },
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 73,
+      "currentSeasonAdjustment": 2,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 23815,
@@ -10373,7 +10379,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 0,
       "ratingAssists": 2,
-      "ovr": null,
+      "ovr": 69,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10388,7 +10394,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 69,
+      "currentSeasonAdjustment": 0,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 17901,
@@ -10404,7 +10413,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 2,
       "ratingAssists": 2,
-      "ovr": null,
+      "ovr": 70,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10419,7 +10428,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 70,
+      "currentSeasonAdjustment": 0,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 25020,
@@ -10435,7 +10447,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 1,
       "ratingAssists": 7,
-      "ovr": null,
+      "ovr": 69,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10450,7 +10462,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 68,
+      "currentSeasonAdjustment": 1,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 17906,
@@ -10466,7 +10481,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 1,
       "ratingAssists": 5,
-      "ovr": null,
+      "ovr": 62,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10483,7 +10498,10 @@ window.IHS_PLAYER_DATABASE={
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
       "marketSalary": 64,
       "marketSalarySource": "Спорт-Экспресс, КХЛ 2026/27",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 60,
+      "currentSeasonAdjustment": 2,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 25222,
@@ -10499,7 +10517,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 0,
       "ratingAssists": 0,
-      "ovr": null,
+      "ovr": 74,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10520,7 +10538,10 @@ window.IHS_PLAYER_DATABASE={
         "gaa": 2.17,
         "shutouts": 0
       },
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 74,
+      "currentSeasonAdjustment": 0,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 33578,
@@ -10536,7 +10557,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 5,
       "ratingAssists": 2,
-      "ovr": null,
+      "ovr": 70,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10551,7 +10572,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 69,
+      "currentSeasonAdjustment": 1,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 39276,
@@ -10567,7 +10591,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 3,
       "ratingAssists": 5,
-      "ovr": null,
+      "ovr": 69,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10582,7 +10606,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 68,
+      "currentSeasonAdjustment": 1,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 31961,
@@ -10598,7 +10625,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 0,
       "ratingAssists": 1,
-      "ovr": null,
+      "ovr": 65,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10613,7 +10640,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 65,
+      "currentSeasonAdjustment": 0,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 42976,
@@ -10629,7 +10659,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 8,
       "ratingAssists": 9,
-      "ovr": null,
+      "ovr": 69,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10644,7 +10674,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 67,
+      "currentSeasonAdjustment": 2,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 31982,
@@ -10660,7 +10693,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 6,
       "ratingAssists": 4,
-      "ovr": null,
+      "ovr": 71,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10675,7 +10708,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 70,
+      "currentSeasonAdjustment": 1,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 19787,
@@ -10691,7 +10727,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 1,
       "ratingAssists": 8,
-      "ovr": null,
+      "ovr": 72,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10706,7 +10742,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 71,
+      "currentSeasonAdjustment": 1,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 42941,
@@ -10722,7 +10761,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 0,
       "ratingAssists": 0,
-      "ovr": null,
+      "ovr": 65,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10737,7 +10776,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 64,
+      "currentSeasonAdjustment": 1,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 42944,
@@ -10753,7 +10795,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 9,
       "ratingAssists": 13,
-      "ovr": null,
+      "ovr": 71,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10768,7 +10810,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 69,
+      "currentSeasonAdjustment": 2,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 44766,
@@ -10803,7 +10848,7 @@ window.IHS_PLAYER_DATABASE={
       "previousSeasonOVR": 77,
       "currentSeasonAdjustment": 0,
       "style": "TWD",
-      "ratingSource": "User-supplied 2025/26 rating; checked against 2026/27 season statistics"
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 45392,
@@ -10819,7 +10864,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 5,
       "ratingAssists": 20,
-      "ovr": null,
+      "ovr": 78,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10834,7 +10879,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 78,
+      "currentSeasonAdjustment": 0,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 45620,
@@ -10850,7 +10898,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 13,
       "ratingAssists": 7,
-      "ovr": null,
+      "ovr": 74,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10865,7 +10913,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 73,
+      "currentSeasonAdjustment": 1,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 45586,
@@ -10881,7 +10932,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 6,
       "ratingAssists": 13,
-      "ovr": null,
+      "ovr": 76,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10896,7 +10947,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 75,
+      "currentSeasonAdjustment": 1,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 45622,
@@ -10912,7 +10966,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 7,
       "ratingAssists": 19,
-      "ovr": null,
+      "ovr": 78,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10927,7 +10981,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 76,
+      "currentSeasonAdjustment": 2,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 46550,
@@ -10943,7 +11000,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 21,
       "ratingAssists": 12,
-      "ovr": null,
+      "ovr": 81,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10958,7 +11015,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 81,
+      "currentSeasonAdjustment": 0,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 46355,
@@ -10974,7 +11034,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 6,
       "ratingAssists": 19,
-      "ovr": null,
+      "ovr": 77,
       "atk": null,
       "def": null,
       "shot": null,
@@ -10989,7 +11049,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 77,
+      "currentSeasonAdjustment": 0,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 45417,
@@ -11005,7 +11068,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 0,
       "ratingAssists": 3,
-      "ovr": null,
+      "ovr": 62,
       "atk": null,
       "def": null,
       "shot": null,
@@ -11020,7 +11083,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 62,
+      "currentSeasonAdjustment": 0,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 28140,
@@ -11036,7 +11102,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 0,
       "ratingAssists": 0,
-      "ovr": null,
+      "ovr": 62,
       "atk": null,
       "def": null,
       "shot": null,
@@ -11057,7 +11123,10 @@ window.IHS_PLAYER_DATABASE={
         "gaa": 4,
         "shutouts": 0
       },
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 62,
+      "currentSeasonAdjustment": 0,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 42908,
@@ -11073,7 +11142,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 4,
       "ratingAssists": 1,
-      "ovr": null,
+      "ovr": 65,
       "atk": null,
       "def": null,
       "shot": null,
@@ -11088,7 +11157,10 @@ window.IHS_PLAYER_DATABASE={
       "discipline": 70,
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "ageSource": "EliteProspects 2026-27"
+      "ageSource": "EliteProspects 2026-27",
+      "previousSeasonOVR": 65,
+      "currentSeasonAdjustment": 0,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     },
     {
       "id": 901040,
@@ -11105,7 +11177,7 @@ window.IHS_PLAYER_DATABASE={
       "countryFlag": "",
       "ratingGoals": 0,
       "ratingAssists": 0,
-      "ovr": null,
+      "ovr": 63,
       "atk": null,
       "def": null,
       "shot": null,
@@ -11119,7 +11191,10 @@ window.IHS_PLAYER_DATABASE={
       "price": 8,
       "discipline": 70,
       "contract": 1,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "previousSeasonOVR": 63,
+      "currentSeasonAdjustment": 0,
+      "ratingSource": "Расчёт IHS: рейтинг прошлого сезона + корректировка по статистике EliteProspects 2026/27"
     }
   ],
   "Автомобилист": [

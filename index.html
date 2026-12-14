@@ -1118,7 +1118,7 @@ function migrateCareerRoster(career){
   const signed=new Set((career.signed||[]).map(String));
   const extras=previous.filter(p=>!used.has(p)&&signed.has(String(p.id)));
   career.players=[...roster,...extras];
-  career.rosterVersion=29;
+  career.rosterVersion=30;
   if(career.lineup){
    const valid=new Set(career.players.map(p=>p.id));
    career.lineup.forwards=(career.lineup.forwards||[]).filter(id=>valid.has(id));

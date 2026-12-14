@@ -1394,6 +1394,7 @@ body:has(#phone.screen.active) .nav{display:grid!important;z-index:100!important
 </style>
 
 <style id="phone-nav-centering-fix-v383">
-/* v3.90: keep the shared .nav positioning, width and centering rules on every tab. */
+/* v3.91: keep shared navigation geometry; lower only the phone mockup slightly. */
 body:has(#phone.screen.active) .nav{display:grid!important;z-index:100!important}
+body:has(#phone.screen.active) #phone .coach-device{transform:translateY(10px)!important}
 </style>

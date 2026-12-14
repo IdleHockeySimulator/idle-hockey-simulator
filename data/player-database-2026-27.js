@@ -11784,10 +11784,10 @@ window.IHS_PLAYER_DATABASE={
       "ageSource": "EliteProspects 2026-27"
     },
     {
-      "id": 901072,
-      "khlId": null,
+      "id": 22160,
+      "khlId": 22160,
       "num": 38,
-      "name": "Волков Артём",
+      "name": "Волков Артём А.",
       "role_key": "defensemen",
       "pos": "D",
       "role": "Защитник",

@@ -1390,3 +1390,21 @@ body:has(#phone.screen.active) .nav{display:grid!important;position:fixed!import
 #phone .coach-device-screen{height:min(740px,calc(100svh - 190px))!important;min-height:0!important;max-height:100%!important;transform:none!important;transition:none!important;animation:none!important}
 #phone .ios-settings-view[hidden]{display:none!important}
 </style>
+
+<style id="phone-nav-centering-fix-v383">
+/* v3.83: restore the game dock's centered floating position while the phone is open */
+body:has(#phone.screen.active) .nav{
+  position:fixed!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:calc(7px + env(safe-area-inset-bottom))!important;
+  width:min(720px,calc(100% - 22px))!important;
+  max-width:720px!important;
+  margin:0!important;
+  transform:translateX(-50%)!important;
+  z-index:100!important;
+}
+@media(max-width:360px){
+  body:has(#phone.screen.active) .nav{width:calc(100% - 14px)!important}
+}
+</style>

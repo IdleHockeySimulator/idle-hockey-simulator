@@ -6391,10 +6391,10 @@ window.IHS_PLAYER_DATABASE={
       "source": "Рейтинг не получен из видео КХЛ 2025/26"
     },
     {
-      "id": 901118,
+      "id": 46287,
       "khlId": null,
       "num": 13,
-      "name": "Вайссбах Линус",
+      "name": "Вайссбак Линус",
       "role_key": "forward",
       "pos": "F",
       "role": "Нападающий",

@@ -1392,19 +1392,19 @@ body:has(#phone.screen.active) .nav{display:grid!important;position:fixed!import
 </style>
 
 <style id="phone-nav-centering-fix-v383">
-/* v3.83: restore the game dock's centered floating position while the phone is open */
+/* v3.84: use the exact same dock position as every other tab */
 body:has(#phone.screen.active) .nav{
   position:fixed!important;
   left:50%!important;
   right:auto!important;
-  bottom:calc(7px + env(safe-area-inset-bottom))!important;
-  width:min(720px,calc(100% - 22px))!important;
+  bottom:calc(12px + env(safe-area-inset-bottom))!important;
+  width:calc(100% - 32px)!important;
   max-width:720px!important;
   margin:0!important;
   transform:translateX(-50%)!important;
   z-index:100!important;
 }
 @media(max-width:360px){
-  body:has(#phone.screen.active) .nav{width:calc(100% - 14px)!important}
+  body:has(#phone.screen.active) .nav{width:calc(100% - 18px)!important}
 }
 </style>

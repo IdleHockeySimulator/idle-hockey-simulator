@@ -1245,7 +1245,7 @@ function renderSavedCareers(){const host=$('savedCareerList');if(!host)return;co
 
 function loadCareer(club){const careers=savedCareers();const data=careers[club];if(!data)return;S={...fresh(club,leagueRosters[club]||initialPlayers),...data};S.clubName=club;if(!S.coach)S.coach={name:'Главный тренер',age:42,style:'balanced',styleLabel:'Универсальный'};if(!Array.isArray(S.players)||!S.players.length)S.players=(leagueRosters[club]||initialPlayers).map(p=>({...p,form:100}));if(!S.leagueResults||typeof S.leagueResults!=='object')S.leagueResults={};if(!Array.isArray(S.seasonSchedule)||!S.seasonSchedule.length)S.seasonSchedule=makeSchedule(club);if(S.calendarMode==='official'&&(S.games||0)===0&&Object.keys(S.leagueResults).length===0&&!S.match){S.seasonSchedule=makeSchedule(club);const first=S.seasonSchedule.find(g=>!g.played);if(first)setDateKey(first.date)}if(S.calendarMode==='legacy'&&(!S.match||S.match.done))rebuildSchedulePreservingProgress(club);else if(S.calendarMode==='official')repairCareerSchedule(club);localStorage.setItem('ihs-save',JSON.stringify(S));const overlay=$('clubStartOverlay');if(overlay)overlay.hidden=true;render();if(S.match&&!S.match.done){openCurrentMatchView();ensureMatchTimer()}else App.open('home');toast('Карьера за '+club+' загружена')}
 function startClubRating(team){const roster=leagueRosters[team.name]||[];return roster.length?roster.reduce((sum,p)=>sum+(Number(p.ovr)||0),0)/roster.length:0}
-function renderStartClubPicker(){const grid=$('startClubGrid');const ordered=leagueClubs.slice().sort((a,b)=>startClubRating(a)-startClubRating(b)||a.name.localeCompare(b.name,'ru'));if(grid)grid.innerHTML=ordered.map(t=>{const rating=startClubRating(t);return '<button type="button" class="start-team '+(selectedStartClub===t.name?'selected':'')+'" data-start-team="'+t.name+'">'+clubBadge(t.name,42)+'<span class="start-team-name"><b>'+t.name+'</b></span><strong class="start-team-rating">'+(rating?Math.round(rating):'—')+' OVR</strong></button>'}).join('');grid?.querySelectorAll('[data-start-team]').forEach(btn=>btn.onclick=()=>{selectedStartClub=btn.dataset.startTeam;renderStartClubPicker()});const status=$('startRosterStatus');if(status){const total=Object.values(leagueRosters).reduce((n,r)=>n+r.length,0);if(leagueRosterLoadStatus==='ready')status.textContent='Заявки загружены · '+total+' хоккеистов в клубных составах';else if(leagueRosterLoadStatus==='error'){status.innerHTML='Не удалось получить заявки КХЛ. Можно повторить загрузку.';const retry=document.createElement('button');retry.type='button';retry.className='btn secondary';retry.style.marginTop='8px';retry.textContent='Повторить загрузку';retry.onclick=()=>loadLeagueRosters();status.appendChild(document.createElement('br'));status.appendChild(retry)}else status.textContent='Получаем актуальные заявки из базы КХЛ…'}const footer=$('startSelectionFooter'),hint=$('startSelectionHint'),start=$('startCareerButton'),picked=leagueClubs.find(team=>team.name===selectedStartClub),roster=picked?(leagueRosters[picked.name]||[]):[];if(footer)footer.hidden=false;if(hint)hint.textContent=picked?picked.name+' · '+(roster.length?Math.round(startClubRating(picked))+' OVR':'заявка загружается'):'Выбери клуб из списка';if(start){start.disabled=!picked||!roster.length;start.textContent=roster.length?'Продолжить':'Ожидаем заявку клуба…';start.onclick=()=>{if(picked&&roster.length)showCoachCreation(picked.name)}}const preview=$('startClubPreview');if(preview)preview.hidden=true}
+function renderStartClubPicker(){const grid=$('startClubGrid');const ordered=leagueClubs.slice().sort((a,b)=>startClubRating(b)-startClubRating(a)||a.name.localeCompare(b.name,'ru'));if(grid)grid.innerHTML=ordered.map(t=>{const rating=startClubRating(t);return '<button type="button" class="start-team '+(selectedStartClub===t.name?'selected':'')+'" data-start-team="'+t.name+'">'+clubBadge(t.name,42)+'<span class="start-team-name"><b>'+t.name+'</b></span><strong class="start-team-rating">'+(rating?Math.round(rating):'—')+' OVR</strong></button>'}).join('');grid?.querySelectorAll('[data-start-team]').forEach(btn=>btn.onclick=()=>{selectedStartClub=btn.dataset.startTeam;renderStartClubPicker()});const status=$('startRosterStatus');if(status){const total=Object.values(leagueRosters).reduce((n,r)=>n+r.length,0);if(leagueRosterLoadStatus==='ready')status.textContent='Заявки загружены · '+total+' хоккеистов в клубных составах';else if(leagueRosterLoadStatus==='error'){status.innerHTML='Не удалось получить заявки КХЛ. Можно повторить загрузку.';const retry=document.createElement('button');retry.type='button';retry.className='btn secondary';retry.style.marginTop='8px';retry.textContent='Повторить загрузку';retry.onclick=()=>loadLeagueRosters();status.appendChild(document.createElement('br'));status.appendChild(retry)}else status.textContent='Получаем актуальные заявки из базы КХЛ…'}const footer=$('startSelectionFooter'),hint=$('startSelectionHint'),start=$('startCareerButton'),picked=leagueClubs.find(team=>team.name===selectedStartClub),roster=picked?(leagueRosters[picked.name]||[]):[];if(footer)footer.hidden=false;if(hint)hint.textContent=picked?picked.name+' · '+(roster.length?Math.round(startClubRating(picked))+' OVR':'заявка загружается'):'Выбери клуб из списка';if(start){start.disabled=!picked||!roster.length;start.textContent=roster.length?'Продолжить':'Ожидаем заявку клуба…';start.onclick=()=>{if(picked&&roster.length)showCoachCreation(picked.name)}}const preview=$('startClubPreview');if(preview)preview.hidden=true}
 
 $('newCareerButton').onclick=()=>{showStartStage('newCareerScreen');renderStartClubPicker()};
 $('loadCareerButton').onclick=()=>{showStartStage('loadCareerScreen');renderSavedCareers()};
@@ -1645,4 +1645,33 @@ body:has(#phone.screen.active) #phone .coach-device{transform:translateY(10px)!i
 .club-rating-box{min-width:64px;min-height:48px;display:grid;place-items:center;padding:7px 10px;border:1px solid rgba(224,180,135,.32);border-radius:13px;background:linear-gradient(145deg,rgba(214,154,88,.17),rgba(255,255,255,.045));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px #0003}.club-rating-box b{font-size:19px;letter-spacing:-.04em}
 .contract-paper-top{position:relative;padding-top:8px}.contract-club-emblem{display:flex;justify-content:center;margin:0 auto 9px}.contract-club-emblem .club-badge{--badge-size:58px!important}
 @media(max-width:600px){.start-overlay{padding:calc(9px + env(safe-area-inset-top)) 10px calc(100px + env(safe-area-inset-bottom))!important}.menu-screen{padding:16px 13px!important;border-radius:22px!important}.menu-hero-mark{width:54px;height:54px;font-size:27px;margin-top:16px!important}.menu-screen .start-title{font-size:clamp(38px,10vw,54px)!important}.menu-actions{margin-top:18px!important}.menu-action{min-height:94px!important}.menu-foot{font-size:8px;margin-top:16px!important}.career-screen{padding-top:8px!important}.back-button{top:calc(env(safe-area-inset-top) + 5px)!important}.start-selection-footer{width:calc(100% - 18px);padding:9px}.start-selection-footer .btn{min-width:124px;padding:12px 13px}.start-team{min-height:60px!important}.start-team .club-badge{--badge-size:38px!important}}
+</style>
+<style id="interface-fixes-v377">
+/* Back buttons stay in document flow; they must never cover page headings. */
+#loadCareerScreen .back-button,
+#newCareerScreen .back-button,
+#settingsScreen .back-button{
+ position:relative!important;
+ top:auto!important;
+ z-index:1!important;
+ display:inline-flex!important;
+ width:max-content!important;
+ max-width:100%!important;
+ margin:0 0 22px!important;
+ box-shadow:none!important;
+}
+/* Continue control is a normal, in-flow footer below the club list. */
+#newCareerScreen .start-selection-footer{
+ position:static!important;
+ left:auto!important;
+ bottom:auto!important;
+ transform:none!important;
+ width:100%!important;
+ margin:18px 0 24px!important;
+ padding:12px 14px!important;
+}
+#newCareerScreen{padding-bottom:30px!important}
+@media(max-width:600px){
+ #newCareerScreen .start-selection-footer{width:100%!important;margin:16px 0 22px!important}
+}
 </style>

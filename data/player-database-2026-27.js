@@ -10126,7 +10126,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "LW/C",
-      "age": null,
+      "age": 35,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 3,
@@ -10145,7 +10145,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 8,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 16184,
@@ -10193,7 +10194,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "D",
       "role": "Защитник",
       "position": "LD",
-      "age": 30,
+      "age": 31,
       "country": "Беларусь",
       "countryFlag": "",
       "ratingGoals": 0,
@@ -10224,7 +10225,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "RW/LW",
-      "age": null,
+      "age": 34,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 10,
@@ -10243,7 +10244,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 31,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 34802,
@@ -10285,7 +10287,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "RW/C",
-      "age": null,
+      "age": 25,
       "country": "Беларусь",
       "countryFlag": "",
       "ratingGoals": 3,
@@ -10304,7 +10306,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 12,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 34811,
@@ -10315,7 +10318,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "RW/C",
-      "age": null,
+      "age": 24,
       "country": "Беларусь",
       "countryFlag": "",
       "ratingGoals": 9,
@@ -10334,7 +10337,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 20,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 34796,
@@ -10345,7 +10349,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "C/LW",
-      "age": null,
+      "age": 26,
       "country": "Беларусь",
       "countryFlag": "",
       "ratingGoals": 0,
@@ -10364,7 +10368,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 12,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 41276,
@@ -10375,7 +10380,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "C/LW",
-      "age": null,
+      "age": 23,
       "country": "Беларусь",
       "countryFlag": "",
       "ratingGoals": 7,
@@ -10394,7 +10399,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 20,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 42970,
@@ -10432,7 +10438,8 @@ window.IHS_PLAYER_DATABASE={
         "shutouts": 1
       },
       "marketSalary": 71,
-      "marketSalarySource": "Спорт-Экспресс, КХЛ 2026/27"
+      "marketSalarySource": "Спорт-Экспресс, КХЛ 2026/27",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 43033,
@@ -10443,7 +10450,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "LW",
-      "age": null,
+      "age": 33,
       "country": "США",
       "countryFlag": "",
       "ratingGoals": 11,
@@ -10462,7 +10469,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 42,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 41508,
@@ -10473,7 +10481,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "C/RW",
-      "age": null,
+      "age": 22,
       "country": "Беларусь",
       "countryFlag": "",
       "ratingGoals": 9,
@@ -10492,7 +10500,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 22,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 43855,
@@ -10503,7 +10512,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "D",
       "role": "Защитник",
       "position": "LD/RD",
-      "age": 28,
+      "age": 27,
       "country": "Канада",
       "countryFlag": "",
       "ratingGoals": 1,
@@ -10545,7 +10554,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "D",
       "role": "Защитник",
       "position": "LD",
-      "age": null,
+      "age": 27,
       "country": "Канада",
       "countryFlag": "",
       "ratingGoals": 1,
@@ -10564,7 +10573,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 17,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 19692,
@@ -10575,7 +10585,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "D",
       "role": "Защитник",
       "position": "RD",
-      "age": null,
+      "age": 33,
       "country": "Канада",
       "countryFlag": "",
       "ratingGoals": 3,
@@ -10594,7 +10604,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 28,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 42471,
@@ -10605,7 +10616,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "C/RW",
-      "age": null,
+      "age": 21,
       "country": "Беларусь",
       "countryFlag": "",
       "ratingGoals": 0,
@@ -10624,7 +10635,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 7,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 44593,
@@ -10635,7 +10647,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "RW",
-      "age": null,
+      "age": 32,
       "country": "Канада",
       "countryFlag": "",
       "ratingGoals": 5,
@@ -10654,7 +10666,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 34,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 41933,
@@ -10665,7 +10678,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "G",
       "role": "Вратарь",
       "position": "GK",
-      "age": null,
+      "age": 20,
       "country": "Беларусь",
       "countryFlag": "",
       "ratingGoals": 0,
@@ -10690,38 +10703,8 @@ window.IHS_PLAYER_DATABASE={
         "savePct": 0.899,
         "gaa": 2.76,
         "shutouts": 0
-      }
-    },
-    {
-      "id": 42411,
-      "khlId": 42411,
-      "num": 35,
-      "name": "Круповец Антон",
-      "role_key": "goaltender",
-      "pos": "G",
-      "role": "Вратарь",
-      "position": "GK",
-      "age": null,
-      "country": "Беларусь",
-      "countryFlag": "",
-      "ratingGoals": 0,
-      "ratingAssists": 0,
-      "ovr": null,
-      "atk": null,
-      "def": null,
-      "shot": null,
-      "pass": null,
-      "stamina": null,
-      "physical": null,
-      "speed": null,
-      "puck": null,
-      "potential": null,
-      "salary": 10,
-      "price": 17,
-      "discipline": 70,
-      "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "goalieRatingStats": null
+      },
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 45290,
@@ -10732,7 +10715,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "RW/C",
-      "age": null,
+      "age": 30,
       "country": "Канада",
       "countryFlag": "",
       "ratingGoals": 2,
@@ -10751,7 +10734,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 7,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 45490,
@@ -10762,7 +10746,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "D",
       "role": "Защитник",
       "position": "LD",
-      "age": null,
+      "age": 32,
       "country": "США",
       "countryFlag": "",
       "ratingGoals": 0,
@@ -10781,7 +10765,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 15,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 45401,
@@ -10824,7 +10809,8 @@ window.IHS_PLAYER_DATABASE={
         "speed": 70
       },
       "marketSalary": 75,
-      "marketSalarySource": "Спорт-Экспресс, КХЛ 2026/27"
+      "marketSalarySource": "Спорт-Экспресс, КХЛ 2026/27",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 45394,
@@ -10867,7 +10853,8 @@ window.IHS_PLAYER_DATABASE={
         "speed": 68
       },
       "marketSalary": 62,
-      "marketSalarySource": "Спорт-Экспресс, КХЛ 2026/27"
+      "marketSalarySource": "Спорт-Экспресс, КХЛ 2026/27",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 42511,
@@ -10901,36 +10888,6 @@ window.IHS_PLAYER_DATABASE={
       "ageSource": "EliteProspects 2026-27"
     },
     {
-      "id": 42321,
-      "khlId": 42321,
-      "num": 36,
-      "name": "Криштофик Даниил",
-      "role_key": "defensemen",
-      "pos": "D",
-      "role": "Защитник",
-      "position": "LD",
-      "age": null,
-      "country": "Беларусь",
-      "countryFlag": "",
-      "ratingGoals": 0,
-      "ratingAssists": 0,
-      "ovr": null,
-      "atk": null,
-      "def": null,
-      "shot": null,
-      "pass": null,
-      "stamina": null,
-      "physical": null,
-      "speed": null,
-      "puck": null,
-      "potential": null,
-      "salary": 9,
-      "price": 13,
-      "discipline": 70,
-      "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
-    },
-    {
       "id": 34766,
       "khlId": 34766,
       "num": 38,
@@ -10939,7 +10896,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "D",
       "role": "Защитник",
       "position": "LD",
-      "age": null,
+      "age": 26,
       "country": "Беларусь",
       "countryFlag": "",
       "ratingGoals": 0,
@@ -10958,7 +10915,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 12,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 37679,
@@ -10969,7 +10927,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "D",
       "role": "Защитник",
       "position": "LD",
-      "age": null,
+      "age": 23,
       "country": "Беларусь",
       "countryFlag": "",
       "ratingGoals": 0,
@@ -10988,7 +10946,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 15,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 46627,
@@ -10999,7 +10958,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "LW/RW",
-      "age": null,
+      "age": 30,
       "country": "Канада",
       "countryFlag": "",
       "ratingGoals": 8,
@@ -11018,7 +10977,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 15,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 43664,
@@ -11029,7 +10989,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "D",
       "role": "Защитник",
       "position": "RD",
-      "age": null,
+      "age": 19,
       "country": "Беларусь",
       "countryFlag": "",
       "ratingGoals": 0,
@@ -11048,7 +11008,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 8,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 43488,
@@ -11059,7 +11020,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "RW",
-      "age": 20,
+      "age": 21,
       "country": "Беларусь",
       "countryFlag": "",
       "ratingGoals": 1,
@@ -11080,6 +11041,130 @@ window.IHS_PLAYER_DATABASE={
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
       "ageSource": "EliteProspects 2026-27"
+    },
+    {
+      "id": 901045,
+      "khlId": 901045,
+      "num": 88,
+      "name": "Ковгореня Тимофей",
+      "role_key": "defensemen",
+      "pos": "D",
+      "role": "Защитник",
+      "position": "LD/RD",
+      "age": 23,
+      "ageSource": "EliteProspects 2026-27",
+      "country": "Беларусь",
+      "countryFlag": "",
+      "ratingGoals": 0,
+      "ratingAssists": 0,
+      "ovr": null,
+      "atk": null,
+      "def": null,
+      "shot": null,
+      "pass": null,
+      "stamina": null,
+      "physical": null,
+      "speed": null,
+      "puck": null,
+      "potential": null,
+      "salary": 5,
+      "price": 8,
+      "discipline": 70,
+      "contract": 1,
+      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+    },
+    {
+      "id": 901046,
+      "khlId": 901046,
+      "num": 10,
+      "name": "Мелош Николя",
+      "role_key": "defensemen",
+      "pos": "D",
+      "role": "Защитник",
+      "position": "RD",
+      "age": 29,
+      "ageSource": "EliteProspects 2026-27",
+      "country": "Канада",
+      "countryFlag": "",
+      "ratingGoals": 0,
+      "ratingAssists": 0,
+      "ovr": null,
+      "atk": null,
+      "def": null,
+      "shot": null,
+      "pass": null,
+      "stamina": null,
+      "physical": null,
+      "speed": null,
+      "puck": null,
+      "potential": null,
+      "salary": 5,
+      "price": 8,
+      "discipline": 70,
+      "contract": 1,
+      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+    },
+    {
+      "id": 901047,
+      "khlId": 901047,
+      "num": 77,
+      "name": "Да Коста Стефан",
+      "role_key": "forward",
+      "pos": "F",
+      "role": "Нападающий",
+      "position": "C/RW",
+      "age": 37,
+      "ageSource": "EliteProspects 2026-27",
+      "country": "Франция",
+      "countryFlag": "",
+      "ratingGoals": 0,
+      "ratingAssists": 0,
+      "ovr": null,
+      "atk": null,
+      "def": null,
+      "shot": null,
+      "pass": null,
+      "stamina": null,
+      "physical": null,
+      "speed": null,
+      "puck": null,
+      "potential": null,
+      "salary": 5,
+      "price": 8,
+      "discipline": 70,
+      "contract": 1,
+      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+    },
+    {
+      "id": 901048,
+      "khlId": 901048,
+      "num": 76,
+      "name": "Мальцев Максим",
+      "role_key": "forward",
+      "pos": "F",
+      "role": "Нападающий",
+      "position": "C/LW",
+      "age": 22,
+      "ageSource": "EliteProspects 2026-27",
+      "country": "Россия",
+      "countryFlag": "",
+      "ratingGoals": 0,
+      "ratingAssists": 0,
+      "ovr": null,
+      "atk": null,
+      "def": null,
+      "shot": null,
+      "pass": null,
+      "stamina": null,
+      "physical": null,
+      "speed": null,
+      "puck": null,
+      "potential": null,
+      "salary": 5,
+      "price": 8,
+      "discipline": 70,
+      "contract": 1,
+      "source": "Рейтинг не получен из видео КХЛ 2025/26"
     }
   ],
   "Лада": [

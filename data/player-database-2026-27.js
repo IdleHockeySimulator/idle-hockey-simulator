@@ -16857,7 +16857,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "D",
       "role": "Защитник",
       "position": "RD",
-      "age": null,
+      "age": 33,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 1,
@@ -16876,7 +16876,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 42,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 19676,
@@ -16887,7 +16888,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "G",
       "role": "Вратарь",
       "position": "GK",
-      "age": 30,
+      "age": 31,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 0,
@@ -16955,7 +16956,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "C",
-      "age": null,
+      "age": 31,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 5,
@@ -16974,7 +16975,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 12,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 21246,
@@ -17006,7 +17008,8 @@ window.IHS_PLAYER_DATABASE={
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
       "marketSalary": 75,
-      "marketSalarySource": "Спорт-Экспресс, КХЛ 2026/27"
+      "marketSalarySource": "Спорт-Экспресс, КХЛ 2026/27",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 21106,
@@ -17038,7 +17041,8 @@ window.IHS_PLAYER_DATABASE={
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
       "marketSalary": 65,
-      "marketSalarySource": "Спорт-Экспресс, КХЛ 2026/27"
+      "marketSalarySource": "Спорт-Экспресс, КХЛ 2026/27",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 24576,
@@ -17049,7 +17053,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "LW",
-      "age": null,
+      "age": 27,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 3,
@@ -17068,7 +17072,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 13,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 25388,
@@ -17079,7 +17084,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "D",
       "role": "Защитник",
       "position": "LD",
-      "age": null,
+      "age": 26,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 0,
@@ -17098,7 +17103,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 13,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 24381,
@@ -17109,7 +17115,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "C/RW",
-      "age": null,
+      "age": 27,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 11,
@@ -17128,7 +17134,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 41,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 30752,
@@ -17139,7 +17146,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "RW/LW",
-      "age": 26,
+      "age": 27,
       "country": "Беларусь",
       "countryFlag": "",
       "ratingGoals": 9,
@@ -17170,7 +17177,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "LW/C",
-      "age": null,
+      "age": 26,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 15,
@@ -17189,7 +17196,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 37,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 24005,
@@ -17200,7 +17208,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "D",
       "role": "Защитник",
       "position": "RD",
-      "age": null,
+      "age": 27,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 1,
@@ -17219,7 +17227,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 20,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 35221,
@@ -17267,7 +17276,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "C/LW",
-      "age": null,
+      "age": 23,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 11,
@@ -17286,7 +17295,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 39,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 39102,
@@ -17297,7 +17307,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "LW",
-      "age": null,
+      "age": 23,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 11,
@@ -17316,7 +17326,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 28,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 22154,
@@ -17327,7 +17338,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "D",
       "role": "Защитник",
       "position": "LD/RD",
-      "age": null,
+      "age": 29,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 0,
@@ -17346,7 +17357,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 19,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 42322,
@@ -17388,7 +17400,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "D",
       "role": "Защитник",
       "position": "RD",
-      "age": null,
+      "age": 20,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 0,
@@ -17407,7 +17419,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 12,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 40236,
@@ -17480,7 +17493,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "RW/C",
-      "age": null,
+      "age": 27,
       "country": "Канада",
       "countryFlag": "",
       "ratingGoals": 7,
@@ -17499,7 +17512,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 25,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 26806,
@@ -17510,7 +17524,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "D",
       "role": "Защитник",
       "position": "LD/RD",
-      "age": null,
+      "age": 26,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 1,
@@ -17529,7 +17543,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 30,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 45169,
@@ -17540,7 +17555,7 @@ window.IHS_PLAYER_DATABASE={
       "pos": "F",
       "role": "Нападающий",
       "position": "LW",
-      "age": null,
+      "age": 17,
       "country": "Россия",
       "countryFlag": "",
       "ratingGoals": 2,
@@ -17559,38 +17574,8 @@ window.IHS_PLAYER_DATABASE={
       "price": 7,
       "discipline": 70,
       "contract": 2,
-      "source": "Рейтинг не получен из видео КХЛ 2025/26"
-    },
-    {
-      "id": 45167,
-      "khlId": 45167,
-      "num": 90,
-      "name": "Мартынов Даниил",
-      "role_key": "goaltender",
-      "pos": "G",
-      "role": "Вратарь",
-      "position": "GK",
-      "age": null,
-      "country": "Россия",
-      "countryFlag": "",
-      "ratingGoals": 0,
-      "ratingAssists": 0,
-      "ovr": null,
-      "atk": null,
-      "def": null,
-      "shot": null,
-      "pass": null,
-      "stamina": null,
-      "physical": null,
-      "speed": null,
-      "puck": null,
-      "potential": null,
-      "salary": 15,
-      "price": 23,
-      "discipline": 70,
-      "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
-      "goalieRatingStats": null
+      "ageSource": "EliteProspects 2026-27"
     },
     {
       "id": 45163,
@@ -17648,6 +17633,100 @@ window.IHS_PLAYER_DATABASE={
       "price": 8,
       "marketSalary": 60,
       "marketSalarySource": "Спорт-Экспресс, КХЛ 2026/27",
+      "discipline": 70,
+      "contract": 1,
+      "source": "Рейтинг не получен из видео КХЛ 2025/26",
+      "ageSource": "EliteProspects 2026-27"
+    },
+    {
+      "id": 901041,
+      "khlId": 901041,
+      "num": 41,
+      "name": "Петухов Михаил",
+      "role_key": "goalie",
+      "pos": "G",
+      "role": "Вратарь",
+      "position": "GK",
+      "age": 18,
+      "ageSource": "EliteProspects 2026-27",
+      "country": "Россия",
+      "countryFlag": "",
+      "ratingGoals": 0,
+      "ratingAssists": 0,
+      "ovr": null,
+      "atk": null,
+      "def": null,
+      "shot": null,
+      "pass": null,
+      "stamina": null,
+      "physical": null,
+      "speed": null,
+      "puck": null,
+      "potential": null,
+      "salary": 5,
+      "price": 8,
+      "discipline": 70,
+      "contract": 1,
+      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+    },
+    {
+      "id": 901042,
+      "khlId": 901042,
+      "num": 23,
+      "name": "Грушников Артём",
+      "role_key": "defense",
+      "pos": "D",
+      "role": "Защитник",
+      "position": "LD",
+      "age": 23,
+      "ageSource": "EliteProspects 2026-27",
+      "country": "Россия",
+      "countryFlag": "",
+      "ratingGoals": 0,
+      "ratingAssists": 0,
+      "ovr": null,
+      "atk": null,
+      "def": null,
+      "shot": null,
+      "pass": null,
+      "stamina": null,
+      "physical": null,
+      "speed": null,
+      "puck": null,
+      "potential": null,
+      "salary": 5,
+      "price": 8,
+      "discipline": 70,
+      "contract": 1,
+      "source": "Рейтинг не получен из видео КХЛ 2025/26"
+    },
+    {
+      "id": 901043,
+      "khlId": 901043,
+      "num": 4,
+      "name": "Юкин Иван",
+      "role_key": "defense",
+      "pos": "D",
+      "role": "Защитник",
+      "position": "LD",
+      "age": 19,
+      "ageSource": "EliteProspects 2026-27",
+      "country": "Россия",
+      "countryFlag": "",
+      "ratingGoals": 0,
+      "ratingAssists": 0,
+      "ovr": null,
+      "atk": null,
+      "def": null,
+      "shot": null,
+      "pass": null,
+      "stamina": null,
+      "physical": null,
+      "speed": null,
+      "puck": null,
+      "potential": null,
+      "salary": 5,
+      "price": 8,
       "discipline": 70,
       "contract": 1,
       "source": "Рейтинг не получен из видео КХЛ 2025/26"

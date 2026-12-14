@@ -996,7 +996,7 @@ function migrateCareerRoster(career){
     for(const k of ['ovr','atk','def','shot','pass','stamina','physical','speed','puck']){
      const prior=Number(oldBase[k]);
      const delta=Number.isFinite(prior)?(Number(p[k]??prior)-prior):0;
-     const min=k==='ovr'?58:45;
+     const min=p.pos==='G'&&(k==='atk'||k==='shot')?8:(k==='ovr'?58:45);
      q[k]=Math.max(min,Math.min(90,Math.round(Number(ref[k])+delta)));
     }
     q.salary=ref.salary;q.price=ref.price;q.potential=ref.potential;

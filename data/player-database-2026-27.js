@@ -5488,33 +5488,6 @@ window.IHS_PLAYER_DATABASE={
       "contract": 2,
       "source": "Рейтинг не получен из видео КХЛ 2025/26",
       "ageSource": "EliteProspects 2026-27"
-    },
-    {
-      "id": 40846,
-      "khlId": 40846,
-      "eliteProspectsId": 40846,
-      "num": 88,
-      "name": "Муханов Тимур",
-      "role_key": "forward",
-      "pos": "F",
-      "role": "Нападающий",
-      "position": "LW/RW",
-      "age": 21,
-      "ageSource": "KHL 2026/27",
-      "country": "Россия",
-      "countryFlag": "",
-      "ratingGoals": 0,
-      "ratingAssists": 0,
-      "ovr": 65,
-      "previousSeasonOVR": 65,
-      "currentSeasonAdjustment": 0,
-      "style": "TWF",
-      "salary": 7,
-      "price": 11,
-      "discipline": 70,
-      "contract": 2,
-      "source": "KHL 2026/27 · Торпедо · player profile 40846",
-      "ratingSource": "User-supplied 2025/26 rating; checked against 2026/27 club and statistics"
     }
   ],
   "Авангард": [

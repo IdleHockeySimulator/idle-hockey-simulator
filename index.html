@@ -1502,7 +1502,7 @@ async function initializeLeagueData(){
   ensureEmbeddedData('./data/khl-calendar-2026-27.js','IHS_KHL_CALENDAR_2026_27')
  ]);
  if(!loadLeagueRosters())throw new Error('Заявки клубов не прошли проверку');
- try{const enriched=await enrichLeagueMetadata();const status=$('leagueRosterStatus');if(status)status.textContent='Локальная база: '+Object.values(leagueRosters).reduce((n,r)=>n+r.length,0)+' игроков · 22 клуба · рейтинги прошлого сезона скорректированы по статистике 2026/27. Профили дополнены: '+enriched+'.'}catch(error){const status=$('leagueRosterStatus');if(status)status.textContent='Фиксированная база: 577 игроков · 22 клуба · рейтинги не пересчитываются. Профили КХЛ временно недоступны.';console.warn('IHS player metadata unavailable; fixed ratings retained',error)}
+ try{const enriched=await enrichLeagueMetadata();const status=$('leagueRosterStatus');if(status)status.textContent='Локальная база: '+Object.values(leagueRosters).reduce((n,r)=>n+r.length,0)+' игроков · 22 клуба · рейтинги прошлого сезона скорректированы по статистике 2026/27. Профили дополнены: '+enriched+'.'}catch(error){const status=$('leagueRosterStatus');if(status)status.textContent='Локальная база: '+Object.values(leagueRosters).reduce((n,r)=>n+r.length,0)+' игроков · 22 клуба · рейтинги прошлого сезона скорректированы по статистике 2026/27. Профили КХЛ временно недоступны.';console.warn('IHS player metadata unavailable; fixed ratings retained',error)}
  market=makeTransferMarket();migrateCareerRoster(S);persistState();if(S.calendarMode==='official')repairCareerSchedule(myClub());
  render();
 }

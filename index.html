@@ -1027,8 +1027,42 @@ const feed=$('phoneNewsFeed');if(feed)feed.innerHTML=c.news.slice(0,6).map(n=>'<
 const profile=$('phoneProfilePane');if(profile&&!$('phoneBoardChoices')){const node=document.createElement('div');node.id='phoneBoardChoices';node.innerHTML='<div class="phone-section-title"><b>Переговоры с руководством</b></div><div class="phone-objective-card"><b>Задача сезона</b><p>Выбор цели влияет на доверие совета директоров.</p></div><button class="phone-choice" data-phone-action="board-playoff"><b>Подтвердить цель — плей-офф</b><small>Амбициозная задача.</small></button><button class="phone-choice" data-phone-action="board-safe"><b>Поставить цель — первая десятка</b><small>Более осторожное обещание.</small></button><button class="phone-choice" data-phone-action="board-support"><b>Попросить поддержать команду</b><small>Поднимет мораль игроков.</small></button>';profile.querySelector('.phone-app-content').appendChild(node)}
 document.querySelectorAll('[data-phone-open]').forEach(b=>b.onclick=()=>{const page=b.dataset.phoneOpen;App.open(page);if(page==='roster'){const target=b.dataset.phoneTask==='2'?'training':'players';document.querySelectorAll('[data-roster-tab]').forEach(x=>x.classList.toggle('active',x.dataset.rosterTab===target));document.querySelectorAll('.roster-pane').forEach(x=>x.hidden=true);const pane=$('roster'+target[0].toUpperCase()+target.slice(1)+'Pane');if(pane)pane.hidden=false}});document.querySelectorAll('[data-phone-tab]').forEach(b=>b.classList.toggle('active',b.dataset.phoneTab===activePhoneTab));const home=$('phoneHomeScreen');if(home)home.hidden=activePhoneTab!=='home';['tasks','chats','mail','news','profile','staff','calendar','settings'].forEach(t=>{const e=$('phone'+t[0].toUpperCase()+t.slice(1)+'Pane');if(e)e.hidden=t!==activePhoneTab});if(activePhoneTab==='chats')phoneRenderChats();if(activePhoneTab==='mail')phoneRenderMail();if(activePhoneTab==='settings')phoneRenderSettings()}
 document.querySelectorAll('[data-phone-tab]').forEach(b=>b.addEventListener('click',()=>{activePhoneTab=b.dataset.phoneTab;renderPhone()}));
-function renderMarket(){$('marketPlayers').innerHTML=market.filter(p=>!S.signed.map(String).includes(String(p.id))).map(p=>`<div class="card" style="margin-bottom:9px"><div class="row"><b>${countryFlag(p)} ${p.name}</b><b>${p.ovr==null?'—':p.ovr} OVR</b></div><div class="muted small">${p.position||p.role} · ${p.age} лет</div><div class="row" style="margin-top:10px"><span class="small">Подписание: ${p.price} млн ₽ · Зарплата: ${p.salary} млн ₽/год</span><button class="btn" data-buy="${p.id}">Подписать</button></div></div>`).join('')||'<div class="empty">Свободных агентов больше нет.</div>';document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>sign(b.dataset.buy))}
-function sign(id){let p=market.find(x=>String(x.id)===String(id));if(!p||S.transfer<p.price){toast('Недостаточно трансферного бюджета');return}S.transfer-=p.price;S.cash-=p.price;S.expenses+=p.price;S.players.push({...p,form:100});S.signed.push(id);toast(p.name+' подписан!');save()}
+function renderMarket(){
+ const signed=new Set((S.signed||[]).map(String)),purchased=new Map((S.purchasedPlayers||[]).map(p=>[String(p.id),p]));
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ $('marketPlayers').innerHTML=market.filter(p=>!signed.has(String(p.id))).map(p=>{
+  const bought=purchased.get(String(p.id)),owner=p.ownerClub||p.club||'Клуб не указан';
+  const actions=bought
+   ?'<div class="market-contract"><label class="small" for="market-salary-'+esc(p.id)+'">Годовая зарплата, млн ₽</label><input id="market-salary-'+esc(p.id)+'" type="number" min="1" max="100" step="1" value="'+esc(bought.offeredSalary??p.salary??10)+'" style="width:100%;margin:6px 0 9px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text)"><button class="btn wide" data-sign-contract="'+esc(p.id)+'">Предложить контракт и подписать</button></div>'
+   :'<button class="btn" data-buy="'+esc(p.id)+'">Купить у клуба</button>';
+  return '<div class="card" style="margin-bottom:9px"><div class="row"><b>'+countryFlag(p)+' '+esc(p.name)+'</b><b>'+(p.ovr==null?'—':p.ovr)+' OVR</b></div><div class="muted small">'+esc(p.position||p.role||'')+' · '+esc(p.age||'—')+' лет</div><div class="muted small" style="margin-top:5px">Текущий клуб: <b>'+esc(owner)+'</b></div><div class="row" style="margin-top:10px;align-items:flex-start"><span class="small">'+(bought?'Права на игрока приобретены · осталось оформить личный контракт':'Трансферная стоимость: '+esc(p.price)+' млн ₽')+'</span></div>'+actions+'</div>';
+ }).join('')||'<div class="empty">Доступных игроков на рынке сейчас нет.</div>';
+ document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buyMarketPlayer(b.dataset.buy));
+ document.querySelectorAll('[data-sign-contract]').forEach(b=>b.onclick=()=>signMarketPlayer(b.dataset.signContract));
+}
+function buyMarketPlayer(id){
+ const p=market.find(x=>String(x.id)===String(id));if(!p)return;
+ S.purchasedPlayers=Array.isArray(S.purchasedPlayers)?S.purchasedPlayers:[];
+ if(S.purchasedPlayers.some(x=>String(x.id)===String(id))){toast('Права на игрока уже приобретены');return}
+ if(Number(S.transfer)<Number(p.price)){toast('Недостаточно трансферного бюджета для покупки');return}
+ S.transfer-=Number(p.price);S.cash-=Number(p.price);S.expenses=(Number(S.expenses)||0)+Number(p.price);
+ S.purchasedPlayers.push({...p,purchaseFeePaid:true,offeredSalary:p.salary||10});
+ toast('Права на '+p.name+' приобретены у клуба «'+(p.ownerClub||p.club||'неизвестно')+'». Теперь предложи зарплату.');
+ save();
+}
+function signMarketPlayer(id){
+ const p=market.find(x=>String(x.id)===String(id));if(!p)return;
+ S.purchasedPlayers=Array.isArray(S.purchasedPlayers)?S.purchasedPlayers:[];
+ const bought=S.purchasedPlayers.find(x=>String(x.id)===String(id));
+ if(!bought){toast('Сначала приобрети права на игрока у его клуба');return}
+ const input=$('market-salary-'+id),salary=Math.round(Number(input?.value));
+ if(!Number.isFinite(salary)||salary<1||salary>100){toast('Укажи зарплату от 1 до 100 млн ₽ в год');return}
+ const player={...p,salary,contract:2,contractStatus:'signed',contractClub:myClub(),form:100};
+ if(S.players.some(x=>String(x.id)===String(id))){toast('Игрок уже находится в составе');return}
+ S.players.push(player);S.signed=Array.isArray(S.signed)?S.signed:[];S.signed.push(id);
+ S.purchasedPlayers=S.purchasedPlayers.filter(x=>String(x.id)!==String(id));
+ toast(p.name+' подписан в клуб на зарплату '+salary+' млн ₽ в год');save();
+}
 function renderHomeFixture(){let f=nextFixture();if(!f){$('nextDate').textContent='Сезон завершён';$('homeFixtureTeams').innerHTML='<div>СЕЗОН</div><div class="muted">ЗАВЕРШЁН</div>';return}let d=f.date.split('-');$('nextDate').textContent=d[2]+'.'+d[1];let home=f.home?myClub():f.opponent,away=f.home?f.opponent:myClub();$('homeFixtureTeams').innerHTML='<div class="fixture-team">'+clubBadge(home,58)+'<b>'+home.toUpperCase()+'</b></div><div class="fixture-vs">VS</div><div class="fixture-team">'+clubBadge(away,58)+'<b>'+away.toUpperCase()+'</b></div>';$('homeFixtureMeta').textContent=f.home?'Домашний матч':'Выездной матч'}
 let selectedLeagueTeam='Металлург';
 let leagueRosters={};let leagueRosterLoadStatus='loading';
@@ -1070,8 +1104,7 @@ async function enrichLeagueMetadata(){
  return enriched;
 }
 function makeFreeAgents(){return [
- {id:'fa-video-sam-anas',num:7,name:'Сэм Анас',pos:'F',role:'Нападающий',position:'RW',age:33,ovr:83,atk:null,def:null,shot:null,pass:null,stamina:null,physical:null,speed:null,puck:null,potential:null,discipline:70,contract:1,country:'США',countryFlag:'',club:'Свободный агент',form:100,goals:0,assists:0,shots:0,minutesPlayed:0,price:48,salary:25,source:'Видео КХЛ 2025/26; профиль Elite Prospects'},
- {id:'fa-video-vitali-pinchuk',num:51,name:'Виталий Пинчук',pos:'F',role:'Нападающий',position:'C',age:24,ovr:80,atk:null,def:null,shot:null,pass:null,stamina:null,physical:null,speed:null,puck:null,potential:null,discipline:70,contract:1,country:'Беларусь',countryFlag:'',club:'Свободный агент',form:100,goals:0,assists:0,shots:0,minutesPlayed:0,price:55,salary:25,source:'Видео КХЛ 2025/26; профиль Elite Prospects'}
+ {id:'market-vitali-pinchuk-2026',num:51,name:'Виталий Пинчук',pos:'F',role:'Нападающий',position:'C',age:24,ovr:80,atk:null,def:null,shot:null,pass:null,stamina:null,physical:null,speed:null,puck:null,potential:null,discipline:70,contract:1,country:'Беларусь',countryFlag:'',club:'Nashville Predators',ownerClub:'Nashville Predators',form:100,goals:1,assists:1,shots:14,minutesPlayed:0,price:65,salary:25,source:'Nashville Predators: контракт на сезон 2026/27; статистика НХЛ на 08.12.2026'}
 ]}
 function countryFlag(p){if(p.countryFlag){let src=String(p.countryFlag).replace(/"/g,'');if(src.startsWith('//'))src='https:'+src;else if(src.startsWith('/'))src='https://khl.api.webcaster.pro'+src;return'<img src="'+src+'" alt="" style="width:18px;height:13px;object-fit:cover;border-radius:2px;vertical-align:-2px">'}const map={'Россия':'🇷🇺','Russia':'🇷🇺','Беларусь':'🇧🇾','Belarus':'🇧🇾','Канада':'🇨🇦','Canada':'🇨🇦','США':'🇺🇸','United States':'🇺🇸','Словакия':'🇸🇰','Slovakia':'🇸🇰','Швеция':'🇸🇪','Sweden':'🇸🇪','Казахстан':'🇰🇿','Kazakhstan':'🇰🇿','Нидерланды':'🇳🇱','Netherlands':'🇳🇱','Хорватия':'🇭🇷','Croatia':'🇭🇷','Норвегия':'🇳🇴','Norway':'🇳🇴'};return map[p.country]||'🏳️'}
 function migrateCareerRoster(career){

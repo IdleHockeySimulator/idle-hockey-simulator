@@ -1134,7 +1134,7 @@ function migrateCareerRoster(career){
   return{...p,...(old?{id:old.id,goals:old.goals??p.goals,assists:old.assists??p.assists,shots:old.shots??0,minutesPlayed:old.minutesPlayed??0,form:old.form??100,fatigue:old.fatigue??0}:{}),club:career.clubName};
  });
  const signed=new Set((career.signed||[]).map(String));
- const extras=previous.filter(p=>!used.has(p)&&(signed.has(String(p.id))||!Number.isFinite(Number(p.id))||Number(p.id)>1000));
+ const extras=previous.filter(p=>!used.has(p)&&signed.has(String(p.id)));
  career.players=[...roster,...extras];
  career.players.forEach(p=>{
   if(p.pos!=='G'&&(Number(p.gamesPlayed)||0)===0&&(Number(p.shots)||0)===0&&(Number(p.minutesPlayed)||0)===0){p.goals=0;p.assists=0}

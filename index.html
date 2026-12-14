@@ -1095,6 +1095,8 @@ function migrateCareerRoster(career){
    q.ratingAssists=ref.ratingAssists??old?.ratingAssists;
    q.marketSalary=ref.marketSalary??null;
    q.marketSalarySource=ref.marketSalarySource||null;
+   for(const k of ['ovr','atk','def','shot','pass','stamina','physical','speed','puck','potential'])q[k]=ref[k]??null;
+   q.source=ref.source||old?.source||null;
    if(old&&version<27){
     let oldBase;
     if(version<26) oldBase=legacyPlayerRatingBaseline(old);
@@ -1118,7 +1120,7 @@ function migrateCareerRoster(career){
   const signed=new Set((career.signed||[]).map(String));
   const extras=previous.filter(p=>!used.has(p)&&signed.has(String(p.id)));
   career.players=[...roster,...extras];
-  career.rosterVersion=30;
+  career.rosterVersion=31;
   if(career.lineup){
    const valid=new Set(career.players.map(p=>p.id));
    career.lineup.forwards=(career.lineup.forwards||[]).filter(id=>valid.has(id));

@@ -12593,7 +12593,8 @@ window.IHS_PLAYER_DATABASE={
       "previousSeasonOVR": 83,
       "currentSeasonAdjustment": 1,
       "style": "SNP",
-      "ratingSource": "User-supplied 2025/26 rating; checked against 2026/27 season statistics"
+      "ratingSource": "User-supplied 2025/26 rating; checked against 2026/27 season statistics",
+      "eliteProspectsId": 121857
     },
     {
       "id": 46627,

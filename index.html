@@ -547,6 +547,51 @@ body.match-mode #matches>.matches-date-top{display:none!important}
 #phone .ios-wallpaper-choice b{font-size:9px;color:#e5e5ea}
 #phone .ios-settings-footnote{padding:0 3px;color:#85868e;font-size:9px;line-height:1.5}
 @media(max-width:420px){#phone .coach-device{padding-top:5px}#phone .coach-device-screen{height:min(740px,calc(100svh - 135px));min-height:590px}#phone .phone-dock{gap:6px;padding:9px 7px}#phone .phone-dock-icon{width:45px;height:45px}}
+</style><style id="phone-static-telegram-fix">
+body:has(#phone.screen.active){overflow:hidden!important;height:100svh!important;overscroll-behavior:none!important;padding:0!important}
+body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:none!important}
+#phone.screen.active{position:fixed!important;inset:0!important;z-index:50!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100vw!important;height:100svh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#08090b}
+#phone .coach-device{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;max-height:100svh!important;padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+#phone .coach-device-frame{width:min(100vw,430px)!important;height:100svh!important;max-height:100svh!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#050609!important}
+#phone .coach-device-screen{width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border-radius:0!important;overflow:hidden!important}
+#phone .phone-app-view{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;padding:0 0 calc(20px + env(safe-area-inset-bottom))!important;border-radius:0!important}
+#phone .phone-app-content,#phone .telegram-content{flex:1;min-height:0;overflow-y:auto!important;overscroll-behavior:contain}
+#phone .telegram-view{display:flex;flex-direction:column;background:#101114!important;color:#f5f5f7!important}
+#phone .telegram-topbar{position:relative!important;flex:0 0 auto;padding:calc(52px + env(safe-area-inset-top)) 18px 14px!important;background:#101114!important;border:0!important}
+#phone .telegram-topbar h3{font-size:25px!important;font-weight:800;letter-spacing:-.04em}
+#phone .telegram-search{display:flex;align-items:center;gap:8px;margin:2px 14px 10px!important;padding:10px 13px!important;border:1px solid #303138;border-radius:13px!important;background:#222329!important;color:#9b9ca4!important;text-align:left!important}
+#phone .telegram-search>span{font-size:20px;line-height:1;color:#9b9ca4}
+#phone .telegram-search input{width:100%;min-width:0;border:0!important;outline:0;background:transparent!important;color:#f5f5f7!important;font-size:14px!important}
+#phone .telegram-search input::placeholder{color:#999aa2}
+#phone .telegram-content{padding:0 14px 15px!important}
+#phone .phone-chat-row{width:100%;display:flex;align-items:center;gap:12px;padding:12px 2px!important;border:0!important;border-bottom:1px solid #292a30!important;border-radius:0!important;background:transparent!important;text-align:left}
+#phone .phone-chat-avatar{width:52px!important;height:52px!important;flex:0 0 52px!important;border-radius:50%!important;overflow:hidden;display:grid;place-items:center;background:#33343b!important;font-size:24px!important}
+#phone .phone-chat-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+#phone .phone-chat-copy .phone-chat-top{display:flex;align-items:center;gap:8px}
+#phone .phone-chat-copy .phone-chat-top b{flex:1;min-width:0;font-size:14px!important;font-weight:700}
+#phone .phone-chat-copy .phone-chat-top time{font-size:10px!important;color:#85868e!important;white-space:nowrap}
+#phone .phone-chat-copy p{margin:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a1a2a9!important;font-size:12px!important}
+#phone .phone-chat-copy small{display:none!important}
+#phone .phone-unread-count{min-width:19px;height:19px;padding:0 5px;border-radius:12px;background:#2697e8;color:#fff!important;font-size:10px;font-style:normal;display:grid;place-items:center}
+#phone #phoneChatThread{position:absolute;inset:0;display:flex;flex-direction:column;background:#101114}
+#phone #phoneChatThread[hidden]{display:none!important}
+#phone .phone-thread-head{flex:0 0 auto;min-height:100px;padding:calc(51px + env(safe-area-inset-top)) 15px 12px!important;justify-content:flex-start!important;background:#17181c!important;border-bottom:1px solid #2d2e34!important}
+#phone .phone-thread-head button{width:34px;height:34px;border:0;border-radius:50%;background:#292a30!important;color:#65baff!important;font-size:24px!important}
+#phone .phone-thread-head b{flex:1;text-align:center;font-size:15px!important;color:#f5f5f7!important}
+#phone .phone-thread-messages{flex:1;min-height:0;height:auto!important;overflow-y:auto!important;display:flex;flex-direction:column;gap:7px;padding:12px 12px 16px!important;background:#101114!important}
+#phone .phone-chat-date{display:flex;justify-content:center;margin:8px 0}
+#phone .phone-chat-date span{padding:5px 10px;border-radius:10px;background:#292a30;color:#c5c6cc;font-size:10px}
+#phone .phone-bubble{max-width:84%;padding:8px 11px;border-radius:15px;box-shadow:none!important}
+#phone .phone-bubble.incoming{align-self:flex-start;background:#292a30!important;color:#f5f5f7!important;border-bottom-left-radius:5px}
+#phone .phone-bubble.outgoing{align-self:flex-end;background:#1769a8!important;color:#fff!important;border-bottom-right-radius:5px}
+#phone .phone-bubble p{margin:0!important;font-size:13px!important;line-height:1.35}
+#phone .phone-bubble time{display:block;margin-top:4px;text-align:right;font-size:9px;color:#c4cbd2!important}
+#phone .phone-chat-choices{flex:0 0 auto;display:grid;gap:7px;padding:10px 12px calc(13px + env(safe-area-inset-bottom));border-top:1px solid #2c2d33;background:#17181c}
+#phone .phone-chat-choice{width:100%;padding:10px 12px;border:1px solid #3b3d45;border-radius:12px;background:#25262c;color:#e8e9ed;text-align:left;font-size:12px;line-height:1.35}
+#phone .phone-chat-choice:active{background:#30323a}
+#phone .phone-chat-empty{padding:30px 12px;text-align:center;color:#8e9098;font-size:12px}
+#phone .phone-home-indicator{bottom:7px}
+@media(min-width:431px){#phone .coach-device-frame{height:min(900px,100svh)!important;width:min(430px,100vw)!important;border-radius:38px!important;padding:8px!important;box-shadow:0 0 0 1px #50535a,0 20px 70px #000b!important}#phone .coach-device-screen{border-radius:31px!important}}
 </style></head>
 <body><div class="app">
 <header class="top"><div class="clubline"><div class="club-title-row"><span id="mainClubBadge"><span class="club-badge" style="--badge-size:42px"></span></span><h1 id="mainClubName">Металлург</h1></div><div class="club-header-meta"><div><small>РЕЙТИНГ КЛУБА</small><b id="ovr">84 OVR</b></div><div><small>ДАТА</small><b id="date">13.12.2026</b></div></div></div></header>
@@ -618,7 +663,7 @@ body.match-mode #matches>.matches-date-top{display:none!important}
     </div>
    </div>
    <div class="phone-app-view" id="phoneTasksPane" hidden><div class="phone-app-header"><button class="phone-back-home" data-phone-tab="home">‹</button><div><small>ПЛАНИРОВЩИК</small><h3>Задачи</h3></div><span class="phone-app-header-icon app-tasks">✓</span></div><div class="phone-app-content"><div class="phone-section-title"><b>Рабочий день</b><span class="phone-date-pill" id="phoneDayLabel">День 1</span></div><div id="phoneTasksList"></div></div></div>
-   <div class="phone-app-view telegram-view" id="phoneChatsPane" hidden><div class="telegram-topbar"><button class="phone-back-home" data-phone-tab="home">‹</button><h3>Telegram</h3><span>⌕</span></div><div class="telegram-search"><input id="phoneChatSearch" placeholder="Поиск чатов" aria-label="Поиск чатов"></div><div class="telegram-folder-row"><b id="phoneChatListTitle">Все чаты</b><span>Личные · Группы</span></div><div class="phone-app-content telegram-content" id="phoneChatList"></div><section id="phoneChatThread" hidden><div class="phone-thread-head"><button id="phoneChatBack">‹ Чаты</button><b id="phoneChatTitle">Диалог</b></div><div id="phoneChatMessages" class="phone-thread-messages"></div><form id="phoneChatComposer" class="phone-composer"><input id="phoneChatInput" placeholder="Сообщение" maxlength="500" autocomplete="off"><button type="submit" aria-label="Отправить">➤</button></form></section></div></div>
+   <div class="phone-app-view telegram-view" id="phoneChatsPane" hidden><div class="telegram-topbar"><button class="phone-back-home" data-phone-tab="home">‹</button><h3>Сообщения</h3></div><div class="telegram-search"><span>⌕</span><input id="phoneChatSearch" placeholder="Поиск" aria-label="Поиск чатов"></div><div class="phone-app-content telegram-content" id="phoneChatList"></div><section id="phoneChatThread" hidden><div class="phone-thread-head"><button id="phoneChatBack">‹</button><b id="phoneChatTitle">Диалог</b></div><div id="phoneChatMessages" class="phone-thread-messages"></div><div id="phoneChatChoices" class="phone-chat-choices"></div></section></div>
    <div class="phone-app-view ios-settings-view" id="phoneSettingsPane" hidden>
     <div class="ios-settings-top"><button class="phone-back-home" data-phone-tab="home">‹</button><div><small>APPLE ID</small><h3>Настройки</h3></div></div>
     <div class="ios-settings-profile"><span>🏒</span><div><b id="settingsCoachName">Главный тренер</b><small>Аккаунт тренера</small></div><i>›</i></div>
@@ -842,11 +887,49 @@ else if(a.startsWith('press-')){const confident=a==='press-confident',defend=a==
 c.careerLog.unshift({action:a,date:day});if(c.careerLog.length>20)c.careerLog.length=20;persistState();renderPhone();toast('Решение принято — последствия отражены в карьере')}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-phone-action]');if(b)handlePhoneAction(b)});
 let phoneOpenChat=null,phoneOpenMail=null;
-function phoneChatDefinitions(){return [{id:'director',name:'Спортивный директор',avatar:'👔',sub:'Руководство клуба'},{id:'team',name:'Штаб команды',avatar:'🏒',sub:'Внутренний чат'},{id:'press',name:'Пресс-служба',avatar:'📣',sub:'Клубные коммуникации'},{id:'medical',name:'Медицинский штаб',avatar:'🩺',sub:'Здоровье и восстановление'},{id:'club',name:'Клуб',avatar:'🏟️',sub:'Общие сообщения'}]}
+function phoneChatDefinitions(){return [
+ {id:'director',name:'Спортивный директор',avatar:'👔',choices:[['Принял. Буду работать над результатом.','Договорились. Жду от команды прогресса.'],['Нам нужна поддержка руководства.','Обсудим ресурсы и поможем команде.'],['Предлагаю обсудить цели на сезон.','Хорошо, подготовлю варианты к встрече.']]},
+ {id:'team',name:'Штаб команды',avatar:'🏒',choices:[['Подготовьте план на ближайший матч.','Принято. Штаб подготовит план и доложит.'],['Проверьте физическое состояние игроков.','Проведём оценку нагрузки и восстановления.'],['Нужно поработать над большинством.','Разберём розыгрыш большинства на тренировке.']]},
+ {id:'press',name:'Пресс-служба',avatar:'📣',choices:[['Подготовьте комментарий к следующему матчу.','Хорошо, подготовим вопросы и тезисы.'],['Пока без комментариев.','Поняли, дождёмся вашего сигнала.'],['Расскажите болельщикам о планах команды.','Подготовим публикацию от имени клуба.']]},
+ {id:'medical',name:'Медицинский штаб',avatar:'🩺',choices:[['Доложите о состоянии травмированных.','Подготовим медицинский отчёт.'],['Уделите внимание восстановлению состава.','Скорректируем восстановительные процедуры.'],['Есть ли игроки с повышенной нагрузкой?','Проверим показатели и сообщим отдельно.']]},
+ {id:'club',name:'Клуб',avatar:'🏟️',choices:[['Спасибо, принял к сведению.','Всегда рады помочь.'],['Передайте информацию болельщикам.','Передадим информацию клубным каналам.'],['Мне нужна дополнительная информация.','Уточним детали и вернёмся с ответом.']]}
+]}
 function phoneMessagesForChat(id){return S.careerSystem.messages.filter(m=>(m.chatId||phoneChatKey(m.from))===id).slice().reverse()}
-function phoneRenderChats(){const list=$('phoneChatList'),thread=$('phoneChatThread');if(!list||!thread)return;const defs=phoneChatDefinitions(),search=($('phoneChatSearch')?.value||'').toLowerCase();if(phoneOpenChat){const d=defs.find(x=>x.id===phoneOpenChat)||defs[0],rows=phoneMessagesForChat(d.id);list.hidden=true;thread.hidden=false;$('phoneChatTitle').textContent=d.name;$('phoneChatMessages').innerHTML=rows.map(m=>'<article class="phone-bubble '+(m.outgoing?'outgoing':'incoming')+'"><small>'+phoneEscape(m.from||d.name)+'</small><p>'+phoneEscape(m.message||m.title)+'</p><time>'+phoneEscape(m.date||'')+'</time></article>').join('')||'<p class="phone-feature-note">История диалога пока пуста. Напиши первым.</p>';const box=$('phoneChatMessages');box.scrollTop=box.scrollHeight}else{thread.hidden=true;list.hidden=false;list.innerHTML=defs.filter(d=>d.name.toLowerCase().includes(search)).map(d=>{const rows=phoneMessagesForChat(d.id),last=rows[rows.length-1],unread=rows.filter(m=>!m.read&&!m.outgoing).length;return '<button class="phone-chat phone-chat-row" data-open-chat="'+d.id+'"><span class="phone-chat-avatar">'+d.avatar+'</span><span class="phone-chat-copy"><span class="phone-chat-top"><b>'+d.name+'</b><time>'+(last?phoneEscape(last.date):'')+'</time></span><p>'+phoneEscape(last?(last.message||last.title):d.sub)+'</p><small>'+d.sub+'</small></span>'+(unread?'<i class="phone-unread-count">'+unread+'</i>':'')+'</button>'}).join('')}}
+function phoneMessageTime(m){return m.time||'09:41'}
+function phoneRenderChats(){
+ const list=$('phoneChatList'),thread=$('phoneChatThread');if(!list||!thread)return;
+ const defs=phoneChatDefinitions(),search=($('phoneChatSearch')?.value||'').trim().toLocaleLowerCase('ru');
+ if(phoneOpenChat){
+  const d=defs.find(x=>x.id===phoneOpenChat)||defs[0],rows=phoneMessagesForChat(d.id);
+  list.hidden=true;thread.hidden=false;$('phoneChatTitle').textContent=d.name;
+  let previousDate=null;
+  $('phoneChatMessages').innerHTML=rows.map(m=>{const date=String(m.date||phoneDayStamp()),separator=date!==previousDate?(previousDate=date,'<div class="phone-chat-date"><span>'+phoneEscape(date)+'</span></div>'):'';
+   return separator+'<article class="phone-bubble '+(m.outgoing?'outgoing':'incoming')+'"><p>'+phoneEscape(m.message||m.title)+'</p><time>'+phoneEscape(phoneMessageTime(m))+'</time></article>'
+  }).join('')||'<div class="phone-chat-empty">Начало переписки</div>';
+  const choices=$('phoneChatChoices');if(choices)choices.innerHTML=d.choices.map((x,i)=>'<button class="phone-chat-choice" data-chat-choice="'+i+'">'+phoneEscape(x[0])+'</button>').join('');
+  const box=$('phoneChatMessages');box.scrollTop=box.scrollHeight;
+ }else{
+  thread.hidden=true;list.hidden=false;
+  list.innerHTML=defs.filter(d=>d.name.toLocaleLowerCase('ru').includes(search)).map(d=>{
+   const rows=phoneMessagesForChat(d.id),last=rows[rows.length-1],unread=rows.filter(m=>!m.read&&!m.outgoing).length;
+   return '<button class="phone-chat phone-chat-row" data-open-chat="'+d.id+'"><span class="phone-chat-avatar">'+d.avatar+'</span><span class="phone-chat-copy"><span class="phone-chat-top"><b>'+d.name+'</b><time>'+(last?phoneEscape(last.date):'')+'</time></span><p>'+phoneEscape(last?(last.message||last.title):'Нет сообщений')+'</p></span>'+(unread?'<i class="phone-unread-count">'+unread+'</i>':'')+'</button>'
+  }).join('')||'<div class="phone-chat-empty">Чаты не найдены</div>';
+ }
+}
 function phoneOpenChatThread(id){phoneOpenChat=id;S.careerSystem.messages.forEach(m=>{if((m.chatId||phoneChatKey(m.from))===id)m.read=true});persistState();phoneRenderChats();phoneRenderBadges()}
-function phoneSendChat(v){const msg=String(v||'').trim();if(!msg||!phoneOpenChat)return;S.careerSystem.messages.push({id:phoneId('msg'),title:'Ответ тренера',message:msg,from:S.coach?.name||'Главный тренер',date:phoneDayStamp(),read:true,outgoing:true,chatId:phoneOpenChat});if(S.careerSystem.messages.length>60)S.careerSystem.messages.shift();if(phoneOpenChat==='director')S.careerSystem.reputation=Math.min(100,S.careerSystem.reputation+1);if(phoneOpenChat==='team')S.careerSystem.morale=Math.min(100,S.careerSystem.morale+1);S.careerSystem.careerLog.unshift({action:'phone-reply-'+phoneOpenChat,date:phoneDayStamp(),text:msg});persistState();phoneRenderChats();phoneRenderBadges();toast('Сообщение отправлено')}
+function phoneSendChat(choiceIndex){
+ if(!phoneOpenChat)return;
+ const d=phoneChatDefinitions().find(x=>x.id===phoneOpenChat),choice=d?.choices[choiceIndex];if(!choice)return;
+ const stamp=phoneDayStamp(),time=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+ const outgoing={id:phoneId('msg'),title:'Ответ тренера',message:choice[0],from:S.coach?.name||'Главный тренер',date:stamp,time,read:true,outgoing:true,chatId:phoneOpenChat};
+ const incoming={id:phoneId('msg'),title:'Ответ',message:choice[1],from:d.name,date:stamp,time,read:true,outgoing:false,chatId:phoneOpenChat};
+ S.careerSystem.messages.unshift(incoming);S.careerSystem.messages.unshift(outgoing);
+ if(S.careerSystem.messages.length>60)S.careerSystem.messages.length=60;
+ if(phoneOpenChat==='director')S.careerSystem.reputation=Math.min(100,S.careerSystem.reputation+1);
+ if(phoneOpenChat==='team')S.careerSystem.morale=Math.min(100,S.careerSystem.morale+1);
+ S.careerSystem.careerLog.unshift({action:'phone-reply-'+phoneOpenChat,date:stamp,text:choice[0]});
+ persistState();phoneRenderChats();phoneRenderBadges();toast('Ответ отправлен');
+}
 function phoneRenderMail(){const c=S.careerSystem,list=$('phoneMailList'),detail=$('phoneMailDetail'),composer=$('phoneMailComposer');if(!list||!detail||!composer)return;if(phoneOpenMail){const m=c.mail.find(x=>x.id===phoneOpenMail);if(!m){phoneOpenMail=null;return phoneRenderMail()}list.hidden=true;detail.hidden=false;composer.hidden=true;$('phoneMailHeading').textContent='Письмо';$('phoneMailBody').innerHTML='<div class="mail-detail-from"><b>'+phoneEscape(m.from)+'</b><time>'+phoneEscape(m.date)+'</time></div><h3>'+phoneEscape(m.title)+'</h3><p>'+phoneEscape(m.message)+'</p>';$('phoneMailActionArea').innerHTML=m.action&&!m.actionDone?'<button class="phone-choice" data-mail-action="'+phoneEscape(m.action)+'" data-mail-id="'+phoneEscape(m.id)+'"><b>'+phoneEscape(m.actionLabel||'Принять решение')+'</b><small>Это действие повлияет на карьеру.</small></button>':'<p class="phone-feature-note">'+(m.actionDone?'Решение по письму уже принято.':'На это письмо не требуется отдельное решение.')+'</p>';return}detail.hidden=true;composer.hidden=true;list.hidden=false;$('phoneMailHeading').textContent='Входящие';$('phoneMailCount').textContent=c.mail.length+' писем';list.innerHTML=c.mail.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(m=>'<button class="mail-item '+(!m.read?'unread':'')+'" data-open-mail="'+phoneEscape(m.id)+'"><span class="mail-sender-avatar">✉️</span><span class="mail-item-copy"><span class="mail-item-top"><b>'+phoneEscape(m.from)+'</b><time>'+phoneEscape(m.date)+'</time></span><strong>'+phoneEscape(m.title)+'</strong><p>'+phoneEscape(m.message)+'</p></span></button>').join('')||'<p class="phone-feature-note">Входящих писем пока нет. Они будут приходить по мере развития карьеры.</p>'}
 function phoneOpenMailDetail(id){const m=S.careerSystem.mail.find(x=>x.id===id);if(!m)return;m.read=true;phoneOpenMail=id;persistState();phoneRenderMail();phoneRenderBadges()}
 function phoneRenderBadges(){const c=S.careerSystem,counts={chats:c.messages.filter(m=>!m.read&&!m.outgoing).length,mail:c.mail.filter(m=>!m.read).length};Object.entries(counts).forEach(([tab,n])=>document.querySelectorAll('[data-phone-tab="'+tab+'"]').forEach(b=>{let badge=b.querySelector('.phone-app-badge');if(n){if(!badge){badge=document.createElement('i');badge.className='phone-app-badge';b.appendChild(badge)}badge.textContent=n>99?'99+':String(n)}else if(badge)badge.remove()}))}
@@ -855,7 +938,7 @@ function phoneHandleMailAction(id,action){const m=S.careerSystem.mail.find(x=>x.
 document.addEventListener('click',e=>{const ch=e.target.closest('[data-open-chat]');if(ch){phoneOpenChatThread(ch.dataset.openChat);return}const ml=e.target.closest('[data-open-mail]');if(ml){phoneOpenMailDetail(ml.dataset.openMail);return}const ac=e.target.closest('[data-mail-action]');if(ac)phoneHandleMailAction(ac.dataset.mailId,ac.dataset.mailAction)});
 $('phoneChatBack')?.addEventListener('click',()=>{phoneOpenChat=null;phoneRenderChats()});
 $('phoneChatSearch')?.addEventListener('input',phoneRenderChats);
-$('phoneChatComposer')?.addEventListener('submit',e=>{e.preventDefault();const i=$('phoneChatInput'),v=i.value;i.value='';phoneSendChat(v)});
+$('phoneChatChoices')?.addEventListener('click',e=>{const b=e.target.closest('[data-chat-choice]');if(b)phoneSendChat(Number(b.dataset.chatChoice))});
 $('phoneMailBack')?.addEventListener('click',()=>{phoneOpenMail=null;phoneRenderMail()});
 $('phoneMailCompose')?.addEventListener('click',()=>{phoneOpenMail=null;$('phoneMailList').hidden=true;$('phoneMailDetail').hidden=true;$('phoneMailComposer').hidden=false});
 $('phoneMailCancel')?.addEventListener('click',()=>phoneRenderMail());

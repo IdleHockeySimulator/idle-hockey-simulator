@@ -1077,31 +1077,51 @@ function migrateCareerRoster(career){
  const previous=Array.isArray(career.players)?career.players:[];
  const version=Number(career.rosterVersion)||0;
  if(version>=25){
-  const profiles=new Map(base.map(p=>[String(p.khlId),p]));
-  career.players=previous.map(p=>{
-   const ref=profiles.get(String(p.khlId));
-   let q=ref?{...p,age:ref.age??p.age,position:ref.position||p.position,country:ref.country||p.country,countryFlag:ref.countryFlag||p.countryFlag,ratingGoals:ref.ratingGoals,ratingAssists:ref.ratingAssists}:p;
-   if(ref&&version<27){
+  const used=new Set();
+  const byKhl=new Map(previous.filter(p=>p.khlId).map(p=>[String(p.khlId),p]));
+  const byNameNum=new Map(previous.map(p=>[String(p.num||'')+'|'+String(p.name||'').toLowerCase(),p]));
+  const roster=base.map(ref=>{
+   const old=byKhl.get(String(ref.khlId))||byNameNum.get(String(ref.num||'')+'|'+String(ref.name||'').toLowerCase());
+   if(old)used.add(old);
+   let q={...ref,...(old||{})};
+   q.age=ref.age??old?.age;
+   q.position=ref.position||old?.position;
+   q.country=ref.country||old?.country;
+   q.countryFlag=ref.countryFlag||old?.countryFlag;
+   q.ratingGoals=ref.ratingGoals??old?.ratingGoals;
+   q.ratingAssists=ref.ratingAssists??old?.ratingAssists;
+   q.marketSalary=ref.marketSalary??null;
+   q.marketSalarySource=ref.marketSalarySource||null;
+   if(old&&version<27){
     let oldBase;
-    if(version<26) oldBase=legacyPlayerRatingBaseline(p);
-    else if(p.pos==='G'){
-     const clubPower=Number(leagueClubs.find(c=>c.name===p.club)?.rating)||80;
-     const g=Math.max(66,Math.min(78,Math.round(70+(clubPower-82)*.55+Math.min(3,(Number(p.seasonsCount)||0)/6))));
+    if(version<26) oldBase=legacyPlayerRatingBaseline(old);
+    else if(old.pos==='G'){
+     const clubPower=Number(leagueClubs.find(c=>c.name===old.club)?.rating)||80;
+     const g=Math.max(66,Math.min(78,Math.round(70+(clubPower-82)*.55+Math.min(3,(Number(old.seasonsCount)||0)/6))));
      oldBase={ovr:g,atk:8,shot:8,def:g+2,pass:g-2,stamina:g+1,physical:g,speed:g-1,puck:g-2};
     } else oldBase=ref.legacy||{};
     for(const k of ['ovr','atk','def','shot','pass','stamina','physical','speed','puck']){
      const prior=Number(oldBase[k]);
-     const delta=Number.isFinite(prior)?(Number(p[k]??prior)-prior):0;
-     const min=p.pos==='G'&&(k==='atk'||k==='shot')?8:(k==='ovr'?58:45);
+     const delta=Number.isFinite(prior)?(Number(old[k]??prior)-prior):0;
+     const min=old.pos==='G'&&(k==='atk'||k==='shot')?8:(k==='ovr'?58:45);
      q[k]=Math.max(min,Math.min(90,Math.round(Number(ref[k])+delta)));
     }
-    q.salary=ref.salary;q.price=ref.price;q.potential=ref.potential;
+    q.salary=old.salary??ref.salary;q.price=old.price??ref.price;q.potential=old.potential??ref.potential;
    }
    if((Number(q.gamesPlayed)||0)===0&&(Number(q.shots)||0)===0&&(Number(q.minutesPlayed)||0)===0&&((Number(q.goals)||0)>0||(Number(q.assists)||0)>0)){q.goals=0;q.assists=0}
    for(const k of ['goalieGames','goalieWins','goalieLosses','goalieGoalsAgainst','goalieShotsAgainst','goalieSaves','goalieShutouts'])q[k]=Number(q[k])||0;
    return q;
   });
-  career.rosterVersion=27;
+  const signed=new Set((career.signed||[]).map(String));
+  const extras=previous.filter(p=>!used.has(p)&&(signed.has(String(p.id))||String(p.id).startsWith('fa-')));
+  career.players=[...roster,...extras];
+  career.rosterVersion=28;
+  if(career.lineup){
+   const valid=new Set(career.players.map(p=>p.id));
+   career.lineup.forwards=(career.lineup.forwards||[]).filter(id=>valid.has(id));
+   career.lineup.defense=(career.lineup.defense||[]).filter(id=>valid.has(id));
+   if(!valid.has(career.lineup.goalie))career.lineup.goalie=null;
+  }
   return;
  }
  const used=new Set(),byKhl=new Map(previous.filter(p=>p.khlId).map(p=>[String(p.khlId),p])),byNameNum=new Map(previous.map(p=>[String(p.num||'')+'|'+String(p.name||'').toLowerCase(),p]));
@@ -1117,7 +1137,7 @@ function migrateCareerRoster(career){
   if(p.pos!=='G'&&(Number(p.gamesPlayed)||0)===0&&(Number(p.shots)||0)===0&&(Number(p.minutesPlayed)||0)===0){p.goals=0;p.assists=0}
   for(const k of ['goalieGames','goalieWins','goalieLosses','goalieGoalsAgainst','goalieShotsAgainst','goalieSaves','goalieShutouts'])p[k]=Number(p[k])||0;
  });
- career.rosterVersion=27;
+ career.rosterVersion=28;
  if(career.lineup){
   const valid=new Set(career.players.map(p=>p.id));
   career.lineup.forwards=(career.lineup.forwards||[]).filter(id=>valid.has(id));

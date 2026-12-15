@@ -25,25 +25,40 @@ jobs:
           ref: ${{ github.event.deployment.sha }}
           fetch-depth: 1
 
-      # Remember the last version that OneSignal actually accepted.
-      # The cache key includes the deployment SHA to make repeated events idempotent.
-      - name: Restore notification state
-        uses: actions/cache/restore@v4
-        with:
-          path: .notify-state
-          key: onesignal-notified-${{ github.event.deployment.sha }}
-          restore-keys: |
-            onesignal-notified-
+      # Read the last successfully announced version from a repository Actions variable.
+      - name: Read notification state
+        id: state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          api_url="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/variables/LAST_NOTIFIED_GAME_VERSION"
+          response_file="$(mktemp)"
+          status="$(curl --silent --show-error --output "$response_file" --write-out "%{http_code}" \
+            --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header "Accept: application/vnd.github+json" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            "$api_url")"
+          if [ "$status" = "200" ]; then
+            previous="$(jq -r '.value // empty' "$response_file")"
+          elif [ "$status" = "404" ]; then
+            previous=""
+          else
+            cat "$response_file"
+            echo "Could not read notification state (HTTP $status)."
+            exit 1
+          fi
+          echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          echo "Last notified version: ${previous:-none}"
 
       - name: Detect a new game version
         id: version
+        env:
+          PREVIOUS_VERSION: ${{ steps.state.outputs.previous }}
         shell: bash
         run: |
           current="$(grep -oE 'ВЕРСИЯ [0-9]+([.][0-9]+)+' index.html | head -n1 | sed 's/ВЕРСИЯ //')"
-          previous=""
-          if [ -f .notify-state/version ]; then
-            previous="$(cat .notify-state/version)"
-          fi
+          previous="$PREVIOUS_VERSION"
           echo "Deployed version: $current"
           echo "Last notified version: ${previous:-none}"
           echo "current=$current" >> "$GITHUB_OUTPUT"
@@ -96,17 +111,36 @@ jobs:
           echo "sent=true" >> "$GITHUB_OUTPUT"
           echo "OneSignal accepted notification $notification_id"
 
-      - name: Prepare notification state
-        if: steps.version.outputs.changed == 'true' && steps.send.outputs.sent == 'true'
-        env:
-          GAME_VERSION: ${{ steps.version.outputs.current }}
-        run: |
-          mkdir -p .notify-state
-          printf '%s' "$GAME_VERSION" > .notify-state/version
-
       - name: Save notification state
         if: steps.version.outputs.changed == 'true' && steps.send.outputs.sent == 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: .notify-state
-          key: onesignal-notified-${{ github.event.deployment.sha }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GAME_VERSION: ${{ steps.version.outputs.current }}
+        shell: bash
+        run: |
+          api_url="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/variables/LAST_NOTIFIED_GAME_VERSION"
+          collection_url="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/variables"
+          payload="$(jq -n --arg value "$GAME_VERSION" '{name:"LAST_NOTIFIED_GAME_VERSION",value:$value}')"
+          response_file="$(mktemp)"
+          status="$(curl --silent --show-error --output "$response_file" --write-out "%{http_code}" \
+            --request PATCH "$api_url" \
+            --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header "Accept: application/vnd.github+json" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --header "Content-Type: application/json" \
+            --data "$(jq -n --arg value "$GAME_VERSION" '{value:$value}')")"
+          if [ "$status" = "404" ]; then
+            status="$(curl --silent --show-error --output "$response_file" --write-out "%{http_code}" \
+              --request POST "$collection_url" \
+              --header "Authorization: Bearer ${GH_TOKEN}" \
+              --header "Accept: application/vnd.github+json" \
+              --header "X-GitHub-Api-Version: 2022-11-28" \
+              --header "Content-Type: application/json" \
+              --data "$payload")"
+          fi
+          if [ "$status" != "204" ] && [ "$status" != "201" ]; then
+            cat "$response_file"
+            echo "Could not save notification state (HTTP $status)."
+            exit 1
+          fi
+          echo "Saved last notified version: $GAME_VERSION"

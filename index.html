@@ -754,10 +754,10 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
 @keyframes ihsGoalGlow{0%{box-shadow:0 16px 42px rgba(0,0,0,.22),0 0 0 rgba(224,180,135,0)}30%{box-shadow:0 16px 42px rgba(0,0,0,.22),0 0 42px rgba(224,180,135,.32)}100%{box-shadow:0 16px 42px rgba(0,0,0,.22),0 0 0 rgba(224,180,135,0)}}
 @keyframes ihsSheen{0%{transform:translateX(-130%) skewX(-18deg);opacity:0}25%{opacity:.55}100%{transform:translateX(130%) skewX(-18deg);opacity:0}}
 @media(prefers-reduced-motion:no-preference){
- body:not(.ihs-reduced-motion) .screen.active{animation:ihsScreenReveal .38s cubic-bezier(.2,.75,.25,1) both}
- body:not(.ihs-reduced-motion) .screen.active .sectionhead{animation:ihsCardReveal .42s cubic-bezier(.2,.75,.25,1) both}
- body:not(.ihs-reduced-motion) .screen.active .card,body:not(.ihs-reduced-motion) .screen.active .quick{animation:ihsCardReveal .48s cubic-bezier(.2,.75,.25,1) both}
- body:not(.ihs-reduced-motion) .screen.active .card:nth-of-type(2n),body:not(.ihs-reduced-motion) .screen.active .quick:nth-of-type(2n){animation-delay:.045s}
+ body:not(.ihs-reduced-motion) .screen.active:not(#phone){animation:ihsScreenReveal .38s cubic-bezier(.2,.75,.25,1) both}
+ body:not(.ihs-reduced-motion) .screen.active:not(#phone) .sectionhead{animation:ihsCardReveal .42s cubic-bezier(.2,.75,.25,1) both}
+ body:not(.ihs-reduced-motion) .screen.active:not(#phone) .card,body:not(.ihs-reduced-motion) .screen.active:not(#phone) .quick{animation:ihsCardReveal .48s cubic-bezier(.2,.75,.25,1) both}
+ body:not(.ihs-reduced-motion) .screen.active:not(#phone) .card:nth-of-type(2n),body:not(.ihs-reduced-motion) .screen.active:not(#phone) .quick:nth-of-type(2n){animation-delay:.045s}
  body:not(.ihs-reduced-motion) button,body:not(.ihs-reduced-motion) .quick{transition:transform .18s cubic-bezier(.2,.75,.25,1),filter .18s ease,box-shadow .22s ease}
  body:not(.ihs-reduced-motion) button:active,body:not(.ihs-reduced-motion) .quick:active{transform:scale(.975);filter:brightness(1.12)}
  body:not(.ihs-reduced-motion) .ihs-match-hero{position:relative;isolation:isolate;overflow:hidden}
@@ -1623,7 +1623,7 @@ const periods=$('matchPeriods');if(periods)periods.innerHTML='<span class="'+(do
 }
 let ihsAudioContext=null;
 function ihsPlaySound(kind){
- if(localStorage.getItem('ihs-sounds')==='false')return;
+ try{if(localStorage.getItem('ihs-sounds')==='false')return}catch(error){}
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
  if(!AudioContextClass)return;
  try{
@@ -1643,8 +1643,11 @@ function ihsPlaySound(kind){
   else if(kind==='period'||kind==='final'){tone(1046,0,.20,'sine',.026);tone(784,.22,.28,'sine',.025);if(kind==='final')tone(1046,.54,.35,'sine',.026)}
  }catch(error){/* Audio is optional; never interrupt gameplay. */}
 }
-function ihsAnimateGoal(){
+function ihsAnimateGoal(event){
  const hero=document.querySelector('.ihs-match-hero');
+ const match=S?.match,homeGoal=!!(match&&event?.text?.includes('ГОЛ '+String(match.homeName||'').toUpperCase()));
+ const score=document.getElementById(homeGoal?'scoreHome':'scoreAway');
+ if(score&&!document.documentElement.classList.contains('ihs-reduced-motion')){score.style.animation='none';void score.offsetWidth;score.style.animation='ihsScorePulse .65s ease'}
  if(!hero||document.documentElement.classList.contains('ihs-reduced-motion'))return;
  hero.classList.remove('ihs-goal-celebration');void hero.offsetWidth;hero.classList.add('ihs-goal-celebration');
  window.setTimeout(()=>hero.classList.remove('ihs-goal-celebration'),950);
@@ -1653,7 +1656,7 @@ document.addEventListener('click',event=>{
  const control=event.target?.closest?.('button,.quick,.nav button,.tabs button');
  if(control&&!control.disabled)ihsPlaySound('tap');
 },true);
-function log(m,t){m.log.push(t);m.events=m.events||[];const event={text:String(t),kind:matchEventKind(t),period:m.period||1,minute:m.minute||0};m.events.push(event);m.lastEvent=event;if(m===S?.match){ihsPlaySound(event.kind);if(event.kind==='goal')ihsAnimateGoal()}}
+function log(m,t){m.log.push(t);m.events=m.events||[];const event={text:String(t),kind:matchEventKind(t),period:m.period||1,minute:m.minute||0};m.events.push(event);m.lastEvent=event;if(m===S?.match){ihsPlaySound(event.kind);if(event.kind==='goal')ihsAnimateGoal(event)}}
 function clubProfile(club){
  if(club===myClub()){ensureLineup();ensureCareerSystems();const f=S.players.filter(p=>S.lineup.forwards.includes(p.id)),d=S.players.filter(p=>S.lineup.defense.includes(p.id)),g=S.players.find(p=>p.id===S.lineup.goalie);const avg=(a,k,v)=>a.length?a.reduce((n,p)=>n+(Number(p[k])||0),0)/a.length:v;const active=[...f,...d,...(g?[g]:[])],form=avg(active,'form',100),fatigue=avg(active,'fatigue',0),mood=active.length?active.reduce((n,p)=>n+(Number(S.careerSystem.playerMood[String(p.id)]??70)),0)/active.length:70,spirit=(.9+(S.careerSystem.morale/100)*.2)*(.96+mood*.0004)*(1-fatigue*.0012);return{attack:(avg(f,'atk',70)*.45+avg(f,'shot',70)*.35+avg(f,'pass',70)*.2)*spirit,defense:(avg(d,'def',70)*.72+(Number(g?.ovr)||70)*.28)*spirit,goalie:Number(g?.ovr)||70,form}}
  const r=leagueRosters[club]||[],f=r.filter(p=>p.pos==='F'),d=r.filter(p=>p.pos==='D'),g=r.find(p=>p.pos==='G'),fallback=Number(leagueClubs.find(c=>c.name===club)?.rating)||70;const avg=(a,k,v)=>a.length?a.reduce((n,p)=>n+(Number(p[k])||v),0)/a.length:v;return{attack:avg(f,'atk',fallback)*.45+avg(f,'shot',fallback)*.35+avg(f,'pass',fallback)*.2,defense:avg(d,'def',fallback)*.72+(Number(g?.ovr)||fallback)*.28,goalie:Number(g?.ovr)||fallback,form:100}

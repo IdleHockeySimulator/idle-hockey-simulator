@@ -541,7 +541,7 @@ body.match-mode #matches>.matches-date-top{display:none!important}
  .first-cup-trophy img{width:48px!important;height:64px!important;object-fit:contain!important}
  .first-cup-header h2{font-size:19px!important;line-height:1.05!important}
  .first-cup-header p{font-size:10px!important;line-height:1.25!important}
- .first-cup-table{min-width:680px!important;font-size:9px!important}
+ .first-cup-scroll{overflow-x:hidden!important}.first-cup-table{width:100%!important;min-width:0!important;table-layout:fixed!important;font-size:8px!important}.first-cup-table th,.first-cup-table td{padding:6px 2px!important;overflow:hidden}.first-cup-table th:nth-child(1),.first-cup-table td:nth-child(1){width:22px}.first-cup-table th:nth-child(2),.first-cup-table td:nth-child(2){width:92px}.first-cup-table th:nth-child(n+3):nth-child(-n+8),.first-cup-table td:nth-child(n+3):nth-child(-n+8){width:25px}.first-cup-table th:nth-child(n+9),.first-cup-table td:nth-child(n+9){width:22px}.cup-club{gap:3px!important}.cup-club .club-badge{--badge-size:18px!important;width:18px!important;height:18px!important}.cup-club b{display:block;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px!important}
  .first-cup-table th,.first-cup-table td{padding:7px 4px!important}
  .cup-club b{text-transform:uppercase;font-size:9px!important;white-space:nowrap}
  .first-cup-footer{display:none!important}
@@ -750,7 +750,7 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
 <p class="notice small">Турнирное положение рассчитывается по результатам матчей твоей игровой карьеры.</p>
 </div><div id="matchCupPane" class="match-pane" hidden>
  <section class="first-cup-shell">
-  <header class="first-cup-header"><div class="first-cup-mark"><img src="./assets/club-logos/kubok-pervykh-logo.png" alt="Кубок Первых" onerror="this.remove()"><span>80 <small>ЛЕТ</small></span></div><div><div class="first-cup-kicker">СЕЗОННЫЙ ТУРНИР · 2026/27</div><h2>КУБОК ПЕРВЫХ</h2><p>ТУРНИРНАЯ ТАБЛИЦА — <b id="firstCupProgress">0/30 ИГР</b></p></div><div class="first-cup-trophy"><img src="./assets/club-logos/kubok-pervykh.png" alt="Кубок" onerror="this.style.display='none'">🏆</div></header>
+  <header class="first-cup-header"><div class="first-cup-mark"><img src="./assets/club-logos/kubok-pervykh-logo.png" alt="Кубок Первых" onerror="this.remove()"><span>80 <small>ЛЕТ</small></span></div><div><div class="first-cup-kicker">СЕЗОННЫЙ ТУРНИР · 2026/27</div><h2>КУБОК ПЕРВЫХ</h2><p>ТУРНИРНАЯ ТАБЛИЦА — <b id="firstCupProgress">0/30 ИГР</b></p></div><div class="first-cup-trophy"><img src="./assets/club-logos/kubok-pervykh.png" alt="Кубок" onerror="this.style.display='none'"></div></header>
   <div class="first-cup-scroll"><table class="first-cup-table"><thead><tr><th>№</th><th>Клуб</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>И</th><th>В</th><th>П</th><th>ОТ</th><th>ОЧКИ</th></tr></thead><tbody id="firstCupRows"></tbody></table></div>
   <footer class="first-cup-footer">В зачёт идут первые домашняя и гостевая встречи каждой пары. Победа — 2 очка, поражение в ОТ/Б — 1 очко.</footer>
  </section>
@@ -1487,7 +1487,7 @@ function renderFirstCup(){
  fixtures.forEach(g=>{const r=S.leagueResults?.[g.id];if(!r)return;const a=stats[g.home],b=stats[g.away];if(!a||!b)return;a.gp++;b.gp++;if(r.homeScore>r.awayScore){if(r.ot){a.w++;a.pts+=2;b.otl++;b.pts++}else{a.w++;a.pts+=2;b.l++}}else{if(r.ot){b.w++;b.pts+=2;a.otl++;a.pts++}else{b.w++;b.pts+=2;a.l++}}});
  const order=FIRST_CUP_TEAMS.slice().sort((a,b)=>stats[b].pts-stats[a].pts||stats[b].w-stats[a].w||a.localeCompare(b,'ru'));
  const cell=(a,b)=>{if(a===b)return '<div class="first-cup-cell">×</div>';const games=fixtures.filter(g=>(g.home===a&&g.away===b)||(g.home===b&&g.away===a));if(!games.length)return '<div class="first-cup-cell">—</div>';return '<div class="first-cup-cell">'+games.map(g=>{const r=S.leagueResults?.[g.id],date=String(g.date||'').slice(5).replace('-','/');return r?'<span class="cup-result">'+r.homeScore+':'+r.awayScore+(r.ot?' ОТ':'')+'</span>':'<span class="cup-result">—</span><small>'+date+'</small>'}).join('')+'</div>'};
- root.innerHTML=order.map((name,i)=>{const t=stats[name];return '<tr><td>'+(i+1)+'</td><td><span class="cup-club">'+clubBadge(name,27,'cup-table')+'<b>'+name+'</b></span></td>'+FIRST_CUP_TEAMS.map(other=>'<td>'+cell(name,other)+'</td>').join('')+'<td class="first-cup-stats">'+t.gp+'</td><td class="first-cup-stats">'+t.w+'</td><td class="first-cup-stats">'+t.l+'</td><td class="first-cup-stats">'+t.otl+'</td><td class="first-cup-points">'+t.pts+'</td></tr>'}).join('');
+ root.innerHTML=order.map((name,i)=>{const t=stats[name];return '<tr><td>'+(i+1)+'</td><td><span class="cup-club">'+clubBadge(name,27,'cup-table')+'<b>'+name.toLocaleUpperCase('ru')+'</b></span></td>'+FIRST_CUP_TEAMS.map(other=>'<td>'+cell(name,other)+'</td>').join('')+'<td class="first-cup-stats">'+t.gp+'</td><td class="first-cup-stats">'+t.w+'</td><td class="first-cup-stats">'+t.l+'</td><td class="first-cup-stats">'+t.otl+'</td><td class="first-cup-points">'+t.pts+'</td></tr>'}).join('');
 }
 function renderStandings(view='west'){
  const order=(a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||(b.w+b.otw)-(a.w+a.otw)||a.name.localeCompare(b.name,'ru');

@@ -4,8 +4,7 @@ on:
   deployment_status:
 
 permissions:
-  contents: read
-  actions: write
+  contents: write
 
 # Serialize release checks so two status events cannot send the same version twice.
 concurrency:
@@ -25,14 +24,14 @@ jobs:
           ref: ${{ github.event.deployment.sha }}
           fetch-depth: 1
 
-      # Read the last successfully announced version from a repository Actions variable.
+      # Store the state in a small file on main; the Actions variables API is not writable by this token.
       - name: Read notification state
         id: state
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          api_url="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/variables/LAST_NOTIFIED_GAME_VERSION"
+          api_url="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/contents/.github/onesignal-notified-version?ref=main"
           response_file="$(mktemp)"
           status="$(curl --silent --show-error --output "$response_file" --write-out "%{http_code}" \
             --header "Authorization: Bearer ${GH_TOKEN}" \
@@ -40,7 +39,7 @@ jobs:
             --header "X-GitHub-Api-Version: 2022-11-28" \
             "$api_url")"
           if [ "$status" = "200" ]; then
-            previous="$(jq -r '.value // empty' "$response_file")"
+            previous="$(jq -r '.content' "$response_file" | tr -d '\n' | base64 --decode | tr -d '\r\n')"
           elif [ "$status" = "404" ]; then
             previous=""
           else
@@ -118,27 +117,31 @@ jobs:
           GAME_VERSION: ${{ steps.version.outputs.current }}
         shell: bash
         run: |
-          api_url="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/variables/LAST_NOTIFIED_GAME_VERSION"
-          collection_url="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/variables"
-          payload="$(jq -n --arg value "$GAME_VERSION" '{name:"LAST_NOTIFIED_GAME_VERSION",value:$value}')"
+          api_url="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/contents/.github/onesignal-notified-version"
           response_file="$(mktemp)"
           status="$(curl --silent --show-error --output "$response_file" --write-out "%{http_code}" \
-            --request PATCH "$api_url" \
+            --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header "Accept: application/vnd.github+json" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            "$api_url?ref=main")"
+          sha=""
+          if [ "$status" = "200" ]; then
+            sha="$(jq -r '.sha' "$response_file")"
+          elif [ "$status" != "404" ]; then
+            cat "$response_file"
+            echo "Could not inspect notification state file (HTTP $status)."
+            exit 1
+          fi
+          encoded="$(printf '%s' "$GAME_VERSION" | base64 | tr -d '\n')"
+          payload="$(jq -n --arg message "Record announced game version $GAME_VERSION" --arg content "$encoded" --arg sha "$sha" '{message:$message,content:$content,branch:"main"} + (if $sha == "" then {} else {sha:$sha} end)')"
+          status="$(curl --silent --show-error --output "$response_file" --write-out "%{http_code}" \
+            --request PUT "$api_url" \
             --header "Authorization: Bearer ${GH_TOKEN}" \
             --header "Accept: application/vnd.github+json" \
             --header "X-GitHub-Api-Version: 2022-11-28" \
             --header "Content-Type: application/json" \
-            --data "$(jq -n --arg value "$GAME_VERSION" '{value:$value}')")"
-          if [ "$status" = "404" ]; then
-            status="$(curl --silent --show-error --output "$response_file" --write-out "%{http_code}" \
-              --request POST "$collection_url" \
-              --header "Authorization: Bearer ${GH_TOKEN}" \
-              --header "Accept: application/vnd.github+json" \
-              --header "X-GitHub-Api-Version: 2022-11-28" \
-              --header "Content-Type: application/json" \
-              --data "$payload")"
-          fi
-          if [ "$status" != "204" ] && [ "$status" != "201" ]; then
+            --data "$payload")"
+          if [ "$status" != "201" ] && [ "$status" != "200" ]; then
             cat "$response_file"
             echo "Could not save notification state (HTTP $status)."
             exit 1

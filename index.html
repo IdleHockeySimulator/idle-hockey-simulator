@@ -754,20 +754,20 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
 @keyframes ihsGoalGlow{0%{box-shadow:0 16px 42px rgba(0,0,0,.22),0 0 0 rgba(224,180,135,0)}30%{box-shadow:0 16px 42px rgba(0,0,0,.22),0 0 42px rgba(224,180,135,.32)}100%{box-shadow:0 16px 42px rgba(0,0,0,.22),0 0 0 rgba(224,180,135,0)}}
 @keyframes ihsSheen{0%{transform:translateX(-130%) skewX(-18deg);opacity:0}25%{opacity:.55}100%{transform:translateX(130%) skewX(-18deg);opacity:0}}
 @media(prefers-reduced-motion:no-preference){
- body:not(.ihs-reduced-motion) .screen.active:not(#phone){animation:ihsScreenReveal .38s cubic-bezier(.2,.75,.25,1) both}
- body:not(.ihs-reduced-motion) .screen.active:not(#phone) .sectionhead{animation:ihsCardReveal .42s cubic-bezier(.2,.75,.25,1) both}
- body:not(.ihs-reduced-motion) .screen.active:not(#phone) .card,body:not(.ihs-reduced-motion) .screen.active:not(#phone) .quick{animation:ihsCardReveal .48s cubic-bezier(.2,.75,.25,1) both}
- body:not(.ihs-reduced-motion) .screen.active:not(#phone) .card:nth-of-type(2n),body:not(.ihs-reduced-motion) .screen.active:not(#phone) .quick:nth-of-type(2n){animation-delay:.045s}
- body:not(.ihs-reduced-motion) button,body:not(.ihs-reduced-motion) .quick{transition:transform .18s cubic-bezier(.2,.75,.25,1),filter .18s ease,box-shadow .22s ease}
- body:not(.ihs-reduced-motion) button:active,body:not(.ihs-reduced-motion) .quick:active{transform:scale(.975);filter:brightness(1.12)}
- body:not(.ihs-reduced-motion) .ihs-match-hero{position:relative;isolation:isolate;overflow:hidden}
- body:not(.ihs-reduced-motion) .ihs-match-hero:after{content:"";position:absolute;z-index:0;top:0;bottom:0;left:0;width:38%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);transform:translateX(-130%) skewX(-18deg);animation:ihsSheen 7s ease-in-out infinite}
- body:not(.ihs-reduced-motion) .ihs-match-hero>*{position:relative;z-index:1}
- body:not(.ihs-reduced-motion) .ihs-match-hero.ihs-goal-celebration{animation:ihsGoalGlow .9s ease-out}
- body:not(.ihs-reduced-motion) .ihs-event.goal{animation:ihsEventIn .32s ease,ihsGoalGlow .9s ease-out}
- body:not(.ihs-reduced-motion) .ihs-match-score b{display:inline-block}
- body:not(.ihs-reduced-motion) .ihs-event{transition:transform .2s ease,border-color .2s ease,background .2s ease}
- body:not(.ihs-reduced-motion) .ihs-event:active{transform:scale(.99)}
+ html:not(.ihs-reduced-motion) .screen.active:not(#phone){animation:ihsScreenReveal .38s cubic-bezier(.2,.75,.25,1) both}
+ html:not(.ihs-reduced-motion) .screen.active:not(#phone) .sectionhead{animation:ihsCardReveal .42s cubic-bezier(.2,.75,.25,1) both}
+ html:not(.ihs-reduced-motion) .screen.active:not(#phone) .card,html:not(.ihs-reduced-motion) .screen.active:not(#phone) .quick{animation:ihsCardReveal .48s cubic-bezier(.2,.75,.25,1) both}
+ html:not(.ihs-reduced-motion) .screen.active:not(#phone) .card:nth-of-type(2n),html:not(.ihs-reduced-motion) .screen.active:not(#phone) .quick:nth-of-type(2n){animation-delay:.045s}
+ html:not(.ihs-reduced-motion) button,html:not(.ihs-reduced-motion) .quick{transition:transform .18s cubic-bezier(.2,.75,.25,1),filter .18s ease,box-shadow .22s ease}
+ html:not(.ihs-reduced-motion) button:active,html:not(.ihs-reduced-motion) .quick:active{transform:scale(.975);filter:brightness(1.12)}
+ html:not(.ihs-reduced-motion) .ihs-match-hero{position:relative;isolation:isolate;overflow:hidden}
+ html:not(.ihs-reduced-motion) .ihs-match-hero:after{content:"";position:absolute;z-index:0;top:0;bottom:0;left:0;width:38%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);transform:translateX(-130%) skewX(-18deg);animation:ihsSheen 7s ease-in-out infinite}
+ html:not(.ihs-reduced-motion) .ihs-match-hero>*{position:relative;z-index:1}
+ html:not(.ihs-reduced-motion) .ihs-match-hero.ihs-goal-celebration{animation:ihsGoalGlow .9s ease-out}
+ html:not(.ihs-reduced-motion) .ihs-event.goal{animation:ihsEventIn .32s ease,ihsGoalGlow .9s ease-out}
+ html:not(.ihs-reduced-motion) .ihs-match-score b{display:inline-block}
+ html:not(.ihs-reduced-motion) .ihs-event{transition:transform .2s ease,border-color .2s ease,background .2s ease}
+ html:not(.ihs-reduced-motion) .ihs-event:active{transform:scale(.99)}
 }
 .ihs-reduced-motion .ihs-match-hero:after{display:none!important}
 </style>

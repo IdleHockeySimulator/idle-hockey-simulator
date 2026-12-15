@@ -1640,6 +1640,19 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
     // Explicit update check prevents stale app shells after simply reopening the game.
     reg.update().then(activateWaiting).catch(()=>{});
   }).catch(()=>{});
+  // iOS PWA may resume an already-open standalone window without reloading it.
+  // Re-check the worker whenever the app returns to the foreground.
+  const checkPwaUpdate=()=>{
+    if(document.visibilityState==='hidden')return;
+    navigator.serviceWorker.getRegistration('./').then(reg=>{
+      if(!reg)return;
+      reg.update().then(()=>{
+        if(reg.waiting&&navigator.serviceWorker.controller)reg.waiting.postMessage('SKIP_WAITING');
+      }).catch(()=>{});
+    }).catch(()=>{});
+  };
+  window.addEventListener('pageshow',checkPwaUpdate);
+  document.addEventListener('visibilitychange',checkPwaUpdate);
 }
 async function ensureEmbeddedData(path,name){
  const valid=name==='IHS_KHL_CALENDAR_2026_27'

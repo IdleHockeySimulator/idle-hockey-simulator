@@ -22,10 +22,10 @@ jobs:
         id: version
         shell: bash
         run: |
-          current="$(grep -oE 'ВЕРСИЯ [0-9]+(\\.[0-9]+)+' index.html | head -n1 | sed 's/ВЕРСИЯ //')"
+          current="$(grep -oE 'ВЕРСИЯ [0-9]+([.][0-9]+)+' index.html | head -n1 | sed 's/ВЕРСИЯ //')"
           previous=""
           if git cat-file -e "${GITHUB_SHA}^:index.html" 2>/dev/null; then
-            previous="$(git show "${GITHUB_SHA}^:index.html" | grep -oE 'ВЕРСИЯ [0-9]+(\\.[0-9]+)+' | head -n1 | sed 's/ВЕРСИЯ //')"
+            previous="$(git show "${GITHUB_SHA}^:index.html" | grep -oE 'ВЕРСИЯ [0-9]+([.][0-9]+)+' | head -n1 | sed 's/ВЕРСИЯ //')"
           fi
           echo "current=$current"
           echo "current=$current" >> "$GITHUB_OUTPUT"

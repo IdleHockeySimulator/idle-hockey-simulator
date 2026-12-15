@@ -10,8 +10,8 @@ window.OneSignalDeferred.push(async function(OneSignal) {
     await OneSignal.init({
       appId: "c1025663-2691-4cd1-8ce0-e56a450fe145",
       safari_web_id: "web.onesignal.auto.0f5ba526-5606-4a7b-90fa-69fc66b30a70",
-      serviceWorkerPath: "sw.js",
-      serviceWorkerParam: { scope: "/idle-hockey-simulator/" }
+      serviceWorkerPath: "push/onesignal/OneSignalSDKWorker.js",
+      serviceWorkerParam: { scope: "/idle-hockey-simulator/push/onesignal/" }
     });
     window.IHSOneSignal = OneSignal;
     window.IHSOneSignalReady = true;
@@ -840,7 +840,7 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.93</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.94</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
       <section id="ihsDebugPanel" class="menu-debug-panel" style="display:none" aria-label="Диагностика игры"><div class="menu-debug-head"><b>Диагностика игры</b><div><button id="ihsDebugCopy" type="button">Скопировать отчёт</button><button id="ihsDebugClear" type="button">Очистить</button></div></div><div id="ihsDebugMeta">Сбор ошибок включён.</div><div id="ihsDebugList"><div>Ошибок пока нет.</div></div></section>
       <h1 class="start-title">Твой клуб.<br>Твоя история.</h1>
       <p class="start-subtitle">Управляй командой КХЛ, принимай решения и веди свой клуб к Кубку Гагарина.</p>

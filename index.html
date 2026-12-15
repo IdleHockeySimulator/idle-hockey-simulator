@@ -182,8 +182,7 @@ body{min-height:100svh;background:radial-gradient(ellipse at 50% -18%,rgba(255,2
 /* Кубок Первых */
 .first-cup-shell{overflow:hidden;border:1px solid rgba(211,174,113,.65);border-radius:18px;background:radial-gradient(ellipse at 92% 20%,rgba(164,117,54,.22),transparent 35%),linear-gradient(145deg,#171513,#050505 70%);color:#f5f2eb;box-shadow:0 18px 42px rgba(0,0,0,.32)}
 .first-cup-header{display:flex;align-items:center;gap:14px;padding:18px 16px;border-bottom:1px solid rgba(211,174,113,.3)}
-.first-cup-mark{width:62px;height:62px;flex:0 0 62px;border:2px solid #cba56a;border-radius:17px;display:grid;place-content:center;text-align:center;font-size:25px;font-weight:950;color:#e5c58d;line-height:1}
-.first-cup-mark small{font-size:8px;letter-spacing:.18em}.first-cup-mark img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.first-cup-mark{position:relative}.first-cup-mark span{position:relative;z-index:1}.first-cup-trophy img{width:76px;height:92px;object-fit:contain;vertical-align:middle;filter:drop-shadow(0 5px 12px #000)}
+.first-cup-mark{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;position:relative}.first-cup-mark img{width:100%;height:100%;object-fit:contain;display:block}.first-cup-trophy img{width:76px;height:92px;object-fit:contain;vertical-align:middle;filter:drop-shadow(0 5px 12px #000)}
 .first-cup-kicker{font-size:8px;letter-spacing:.17em;color:#c5a36d;font-weight:800}
 .first-cup-header h2{margin:2px 0;font-size:clamp(20px,4vw,32px);font-weight:950;letter-spacing:.025em}
 .first-cup-header p{margin:0;color:#b9b1a3;font-size:11px}
@@ -199,7 +198,7 @@ body{min-height:100svh;background:radial-gradient(ellipse at 50% -18%,rgba(255,2
 .first-cup-cell{min-width:52px;color:#d9bd87;font-weight:800;line-height:1.35}
 .first-cup-cell small{display:block;color:#a8a095;font-size:9px;font-weight:500}
 .first-cup-stats{font-weight:800}.first-cup-points{font-size:17px;color:#fff;font-weight:950}
-.first-cup-footer{padding:10px 13px;color:#b9b1a3;font-size:10px;line-height:1.45}
+.first-cup-games{padding:12px 12px 4px;border-top:1px solid rgba(211,174,113,.24)}.first-cup-games h3{margin:0 0 8px;color:#c6a36a;font-size:10px;letter-spacing:.14em}.first-cup-game{display:grid;grid-template-columns:48px minmax(0,1fr) 48px minmax(0,1fr);align-items:center;gap:5px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.09);font-size:10px}.first-cup-game-date{color:#a8a095;font-variant-numeric:tabular-nums}.first-cup-game-team{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap}.first-cup-game-team b{overflow:hidden;text-overflow:ellipsis;font-size:9px}.first-cup-game-team.away{justify-content:flex-end;text-align:right}.first-cup-game-team .club-badge{--badge-size:19px!important;flex:0 0 19px}.first-cup-game-score{text-align:center;font-weight:950;font-size:12px;color:#f5f2eb;font-variant-numeric:tabular-nums}.first-cup-game-score.pending{color:#8f877a;font-weight:650}.first-cup-games-empty{padding:12px 0;color:#a8a095;font-size:11px}.first-cup-footer{padding:10px 13px;color:#b9b1a3;font-size:10px;line-height:1.45}
 :root[data-theme="light"] .first-cup-shell{color:#f5f2eb}
 @media(max-width:600px){.first-cup-header{padding:14px 12px;gap:10px}.first-cup-mark{width:52px;height:52px;flex-basis:52px;font-size:22px}.first-cup-trophy{font-size:32px}.first-cup-table{font-size:10px}}
 /* Match centre: three compact destinations */
@@ -536,7 +535,7 @@ body.match-mode #matches>.matches-date-top{display:none!important}
  .roster-contract-left{display:block;margin-top:3px;color:var(--muted);font-size:10px}
  .match-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;margin:8px 0 12px!important;padding:4px!important}
  .match-tabs button{min-width:0;padding:9px 2px!important;font-size:10px!important;line-height:1.15}
- .match-tabs button span{font-size:15px!important;margin-bottom:2px!important}
+ .match-tabs button span{font-size:15px!important;margin-bottom:2px!important}.match-tabs button.match-cup-tab{display:flex;align-items:center;justify-content:center;min-height:42px}.match-tabs button.match-cup-tab img{width:30px;height:30px;object-fit:contain;display:block}
  .sv-day-games{grid-template-columns:1fr!important;gap:0!important}
  .sv-day-match{border-radius:0!important;border:0!important;border-bottom:1px solid #333!important;background:transparent!important;box-shadow:none!important;padding:12px 4px!important}
  .sv-day-teams{grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr)!important}
@@ -545,7 +544,7 @@ body.match-mode #matches>.matches-date-top{display:none!important}
  .first-cup-trophy img{width:48px!important;height:64px!important;object-fit:contain!important}
  .first-cup-header h2{font-size:19px!important;line-height:1.05!important}
  .first-cup-header p{font-size:10px!important;line-height:1.25!important}
- .first-cup-scroll{overflow-x:hidden!important}.first-cup-table{width:100%!important;min-width:0!important;table-layout:fixed!important;font-size:8px!important}.first-cup-table th,.first-cup-table td{padding:6px 2px!important;overflow:hidden}.first-cup-table th:nth-child(1),.first-cup-table td:nth-child(1){width:22px}.first-cup-table th:nth-child(2),.first-cup-table td:nth-child(2){width:92px}.first-cup-table th:nth-child(n+3):nth-child(-n+8),.first-cup-table td:nth-child(n+3):nth-child(-n+8){width:25px}.first-cup-table th:nth-child(n+9),.first-cup-table td:nth-child(n+9){width:22px}.cup-club{gap:3px!important}.cup-club .club-badge{--badge-size:18px!important;width:18px!important;height:18px!important}.cup-club b{display:block;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px!important}
+ .first-cup-scroll{overflow-x:hidden!important}.first-cup-table{width:100%!important;min-width:0!important;table-layout:fixed!important;font-size:10px!important}.first-cup-table th,.first-cup-table td{padding:7px 3px!important;overflow:hidden}.first-cup-table th:nth-child(1),.first-cup-table td:nth-child(1){width:25px}.first-cup-table th:nth-child(2),.first-cup-table td:nth-child(2){width:25px}.first-cup-table th:nth-child(3),.first-cup-table td:nth-child(3){width:auto}.first-cup-table th:nth-child(n+4),.first-cup-table td:nth-child(n+4){width:34px}.cup-club{gap:3px!important}.cup-club .club-badge{--badge-size:20px!important;width:20px!important;height:20px!important}.cup-club b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px!important}
  .first-cup-table th,.first-cup-table td{padding:7px 4px!important}
  .cup-club b{text-transform:uppercase;font-size:9px!important;white-space:nowrap}
  .first-cup-footer{display:none!important}
@@ -723,7 +722,7 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
 <div id="rosterMarketPane" class="roster-pane" hidden><div class="sectionhead"><div><h2>Трансферный рынок</h2><small>Скаутинг и усиление команды</small></div></div><div class="card metric"><small>Доступный трансферный бюджет</small><strong id="transferCash">120 млн ₽</strong></div><p class="notice" style="margin-top:10px">Проверенные игроки сезона 2026/27. При покупке приобретаются права у указанного клуба; после этого можно предложить игроку личный контракт. Вымышленные профили отключены.</p><div id="marketPlayers" style="margin-top:10px"></div></div>
 </section>
 <section id="matches" class="screen"><div class="matches-date-top"><time id="dayDate">—</time></div>
-<div class="match-tabs"><button class="active" data-match-tab="day"><span>📅</span> Расписание на день</button><button data-match-tab="table"><span>🏆</span> Таблица</button><button data-match-tab="cup"><span>🏆</span> Кубок Первых</button></div>
+<div class="match-tabs"><button class="active" data-match-tab="day"><span>📅</span> Расписание на день</button><button data-match-tab="table"><span>🏆</span> Таблица</button><button class="match-cup-tab" data-match-tab="cup" aria-label="Кубок Первых" title="Кубок Первых"><img src="./assets/club-logos/kubok-pervykh-logo.png" alt=""></button></div>
 <div id="matchCurrentPane" class="match-pane ihs-live-match" hidden>
   
   <section class="ihs-match-hero">
@@ -753,8 +752,9 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
 
 </div><div id="matchCupPane" class="match-pane" hidden>
  <section class="first-cup-shell">
-  <header class="first-cup-header"><div class="first-cup-mark"><img src="./assets/club-logos/kubok-pervykh-logo.png" alt="Кубок Первых" onerror="this.remove()"><span>80 <small>ЛЕТ</small></span></div><div><div class="first-cup-kicker">СЕЗОННЫЙ ТУРНИР · 2026/27</div><h2>КУБОК ПЕРВЫХ</h2><p>ТУРНИРНАЯ ТАБЛИЦА — <b id="firstCupProgress">0/30 ИГР</b></p></div><div class="first-cup-trophy"><img src="./assets/club-logos/kubok-pervykh.png" alt="Кубок" onerror="this.style.display='none'"></div></header>
-  <div class="first-cup-scroll"><table class="first-cup-table"><thead><tr><th>№</th><th>Клуб</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>И</th><th>В</th><th>П</th><th>ОТ</th><th>ОЧКИ</th></tr></thead><tbody id="firstCupRows"></tbody></table></div>
+  <header class="first-cup-header"><div class="first-cup-mark"><img src="./assets/club-logos/kubok-pervykh-logo.png" alt="Логотип Кубка Первых" onerror="this.style.display='none'"></div><div><div class="first-cup-kicker">СЕЗОННЫЙ ТУРНИР · 2026/2027</div><h2>КУБОК ПЕРВЫХ</h2><p>ТУРНИРНАЯ ТАБЛИЦА — <b id="firstCupProgress">0/30 ИГР</b></p></div><div class="first-cup-trophy"><img src="./assets/club-logos/kubok-pervykh.png" alt="Кубок" onerror="this.style.display='none'"></div></header>
+  <div class="first-cup-scroll"><table class="first-cup-table"><thead><tr><th>№</th><th colspan="2">Клуб</th><th>И</th><th>В</th><th>П</th><th>ОТ</th><th>О</th></tr></thead><tbody id="firstCupRows"></tbody></table></div>
+  <section class="first-cup-games"><h3>МАТЧИ ТУРНИРА</h3><div id="firstCupGames"></div></section>
   <footer class="first-cup-footer">В зачёт идут первые домашняя и гостевая встречи каждой пары. Победа — 2 очка, поражение в ОТ/Б — 1 очко.</footer>
  </section>
 </div>
@@ -1486,8 +1486,8 @@ function renderFirstCup(){
  const stats=Object.fromEntries(FIRST_CUP_TEAMS.map(n=>[n,{gp:0,w:0,l:0,otl:0,pts:0}]));const played=fixtures.filter(g=>S.leagueResults?.[g.id]).length,progress=$('firstCupProgress');if(progress)progress.textContent=played+'/30 ИГР';
  fixtures.forEach(g=>{const r=S.leagueResults?.[g.id];if(!r)return;const a=stats[g.home],b=stats[g.away];if(!a||!b)return;a.gp++;b.gp++;if(r.homeScore>r.awayScore){if(r.ot){a.w++;a.pts+=2;b.otl++;b.pts++}else{a.w++;a.pts+=2;b.l++}}else{if(r.ot){b.w++;b.pts+=2;a.otl++;a.pts++}else{b.w++;b.pts+=2;a.l++}}});
  const order=FIRST_CUP_TEAMS.slice().sort((a,b)=>stats[b].pts-stats[a].pts||stats[b].w-stats[a].w||a.localeCompare(b,'ru'));
- const cell=(a,b)=>{if(a===b)return '<div class="first-cup-cell">×</div>';const games=fixtures.filter(g=>(g.home===a&&g.away===b)||(g.home===b&&g.away===a));if(!games.length)return '<div class="first-cup-cell">—</div>';return '<div class="first-cup-cell">'+games.map(g=>{const r=S.leagueResults?.[g.id],date=String(g.date||'').slice(5).replace('-','/');return r?'<span class="cup-result">'+r.homeScore+':'+r.awayScore+(r.ot?' ОТ':'')+'</span>':'<span class="cup-result">—</span><small>'+date+'</small>'}).join('')+'</div>'};
- root.innerHTML=order.map((name,i)=>{const t=stats[name];return '<tr><td>'+(i+1)+'</td><td><span class="cup-club">'+clubBadge(name,27,'cup-table')+'<b>'+name.toLocaleUpperCase('ru')+'</b></span></td>'+FIRST_CUP_TEAMS.map(other=>'<td>'+cell(name,other)+'</td>').join('')+'<td class="first-cup-stats">'+t.gp+'</td><td class="first-cup-stats">'+t.w+'</td><td class="first-cup-stats">'+t.l+'</td><td class="first-cup-stats">'+t.otl+'</td><td class="first-cup-points">'+t.pts+'</td></tr>'}).join('');
+ root.innerHTML=order.map((name,i)=>{const t=stats[name];return '<tr><td>'+(i+1)+'</td><td>'+clubBadge(name,22,'cup-table')+'</td><td><span class="cup-club"><b>'+name.toLocaleUpperCase('ru')+'</b></span></td><td class="first-cup-stats">'+t.gp+'</td><td class="first-cup-stats">'+t.w+'</td><td class="first-cup-stats">'+t.l+'</td><td class="first-cup-stats">'+t.otl+'</td><td class="first-cup-points">'+t.pts+'</td></tr>'}).join('');
+ const gamesHost=$('firstCupGames');if(gamesHost){gamesHost.innerHTML=fixtures.map(g=>{const r=S.leagueResults?.[g.id],date=String(g.date||'').split('-').reverse().slice(0,2).join('.'),score=r?(r.homeScore+':'+r.awayScore+(r.ot?' ОТ':'')):'—';return '<div class="first-cup-game"><span class="first-cup-game-date">'+date+'</span><span class="first-cup-game-team">'+clubBadge(g.home,19,'cup-table')+'<b>'+displayClubName(g.home)+'</b></span><span class="first-cup-game-score '+(r?'':'pending')+'">'+score+'</span><span class="first-cup-game-team away"><b>'+displayClubName(g.away)+'</b>'+clubBadge(g.away,19,'cup-table')+'</span></div>'}).join('')||'<div class="first-cup-games-empty">Матчи турнира не найдены.</div>'}
 }
 function renderStandings(view='west'){
  const order=(a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||(b.w+b.otw)-(a.w+a.otw)||a.name.localeCompare(b.name,'ru');

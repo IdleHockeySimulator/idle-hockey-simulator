@@ -11,7 +11,6 @@ jobs:
     if: >-
       github.event.deployment_status.state == 'success' &&
       github.event.deployment.environment == 'github-pages' &&
-      github.event.deployment.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Check out the deployed version
@@ -29,6 +28,7 @@ jobs:
             previous="$(git show "${GITHUB_SHA}^:index.html" | grep -oE 'ВЕРСИЯ [0-9]+(\\.[0-9]+)+' | head -n1 | sed 's/ВЕРСИЯ //')"
           fi
           echo "current=$current"
+          echo "current=$current" >> "$GITHUB_OUTPUT"
           echo "previous=$previous"
           if [ -z "$current" ] || [ "$current" = "$previous" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -38,12 +38,16 @@ jobs:
           fi
 
       - name: Send release notification to subscribed players
-        if: steps.version.outputs.changed == 'true' && secrets.ONESIGNAL_REST_API_KEY != ''
+        if: steps.version.outputs.changed == 'true'
         env:
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
           GAME_VERSION: ${{ steps.version.outputs.current }}
         shell: bash
         run: |
+          if [ -z "$ONESIGNAL_REST_API_KEY" ]; then
+            echo "Release deployed, but push was skipped: ONESIGNAL_REST_API_KEY is not configured."
+            exit 0
+          fi
           payload="$(jq -n \
             --arg app_id "c1025663-2691-4cd1-8ce0-e56a450fe145" \
             --arg version "$GAME_VERSION" \
@@ -68,6 +72,3 @@ jobs:
             exit 1
           fi
 
-      - name: Explain missing OneSignal secret
-        if: steps.version.outputs.changed == 'true' && secrets.ONESIGNAL_REST_API_KEY == ''
-        run: echo "Release deployed, but push was not sent because ONESIGNAL_REST_API_KEY is not configured."

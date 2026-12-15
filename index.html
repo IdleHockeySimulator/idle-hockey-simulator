@@ -1268,7 +1268,7 @@ function migrateCareerRoster(career){
    q.marketSalarySource=ref.marketSalarySource||null;
    for(const k of ['ovr','atk','def','shot','pass','stamina','physical','speed','puck','potential'])q[k]=ref[k]??null;
    q.source=ref.source||old?.source||null;
-   if(old&&version<27){
+   if(old&&version<27&&!isIhsPlayerRatingAllowed(ref)){
     let oldBase;
     if(version<26) oldBase=legacyPlayerRatingBaseline(old);
     else if(old.pos==='G'){

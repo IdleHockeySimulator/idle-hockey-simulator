@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 # Serialize release checks so two status events cannot send the same version twice.
 concurrency:

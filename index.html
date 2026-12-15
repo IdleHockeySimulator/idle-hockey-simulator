@@ -1149,6 +1149,11 @@ function migrateCareerRoster(career){
    if(old)used.add(old);
    let q={...ref,...(old||{})};
    q.age=ref.age??old?.age;
+   q.birthDate=ref.birthDate||old?.birthDate||null;
+   q.salary=ref.salary??old?.salary;
+   q.contractInfo=ref.contractInfo||old?.contractInfo||null;
+   q.nhlDraft=ref.nhlDraft||old?.nhlDraft||null;
+   q.nhlRights=ref.nhlRights||old?.nhlRights||null;
    q.position=ref.position||old?.position;
    q.club=ref.club||career.clubName;
    q.style=ref.style||old?.style||null;

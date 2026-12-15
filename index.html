@@ -1193,6 +1193,9 @@ function migrateCareerRoster(career){
    q.age=ref.age??old?.age;
    q.birthDate=ref.birthDate||old?.birthDate||null;
    q.salary=ref.salary??old?.salary;
+   q.salaryBySeason=ref.salaryBySeason||old?.salaryBySeason||null;
+   q.photo=ref.photo||old?.photo||null;
+   q.contract=ref.contract??old?.contract;
    q.contractInfo=ref.contractInfo||old?.contractInfo||null;
    q.nhlDraft=ref.nhlDraft||old?.nhlDraft||null;
    q.nhlRights=ref.nhlRights||old?.nhlRights||null;

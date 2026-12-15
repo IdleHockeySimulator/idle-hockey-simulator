@@ -10,7 +10,7 @@ jobs:
   notify:
     if: >-
       github.event.deployment_status.state == 'success' &&
-      github.event.deployment.environment == 'github-pages' &&
+      github.event.deployment.environment == 'github-pages'
     runs-on: ubuntu-latest
     steps:
       - name: Check out the deployed version

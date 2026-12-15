@@ -78,7 +78,7 @@ jobs:
               target_channel: "push",
               included_segments: ["Subscribed Users"],
               headings: {ru: "Новая версия Idle Hockey Simulator"},
-              contents: {ru: ("Вышла версия " + $version + ". Открой игру, чтобы установить обновление.")},
+              contents: {ru: ("Вышла версия " + $version + ". Открой игру, чтобы установить обновление."), en: ("Idle Hockey Simulator " + $version + " is available. Open the game to update.")},
               url: $url
             }')"
           response="$(curl --fail-with-body --silent --show-error \

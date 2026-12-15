@@ -2,6 +2,19 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090a0c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Idle Hockey"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><meta name="description" content="Idle Hockey Simulator — мобильный хоккейный менеджер"><link rel="manifest" href="manifest.webmanifest"><title>Idle Hockey Simulator</title>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+window.OneSignalDeferred.push(async function(OneSignal) {
+  await OneSignal.init({
+    appId: "c1025663-2691-4cd1-8ce0-e56a450fe145",
+    safari_web_id: "web.onesignal.auto.0f5ba526-5606-4a7b-90fa-69fc66b30a70",
+    serviceWorkerPath: "sw.js",
+    serviceWorkerParam: { scope: "/idle-hockey-simulator/" }
+  });
+  window.IHSOneSignalReady = true;
+});
+</script>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#131f31;--panel2:#1a2940;--line:#263852;--text:#edf4ff;--muted:#91a4bd;--accent:#2f91e8;--green:#39c58a;--red:#f06b73;--gold:#e7b64c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}button,select{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1040px;margin:auto;min-height:100vh}.top{padding:18px 16px 12px;background:linear-gradient(135deg,#102b49,#142139 65%,#0b1220);border-bottom:1px solid var(--line)}.brand{font-weight:900;letter-spacing:.07em;font-size:19px}.brand span{color:#55adff}.sub{color:var(--muted);font-size:11px;letter-spacing:.12em}.clubline{display:flex;justify-content:space-between;align-items:end;margin-top:17px}.clubline h1{font-size:22px;margin:3px 0}.pill{font-size:10px;padding:5px 8px;border:1px solid #47739e;border-radius:20px;color:#b8dcff}.wrap{padding:18px}.screen.active{max-width:900px;margin:0 auto}.top{max-width:1040px;margin:auto}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px}.metric small,.muted{color:var(--muted)}.metric small{font-size:11px}.metric strong{display:block;font-size:21px;margin-top:3px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:19px 2px 9px}.sectionhead h2{font-size:16px;margin:0}.sectionhead small{color:var(--muted)}.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--accent);font-weight:700;color:white}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.danger{background:#71313b}.btn:disabled{opacity:.45;cursor:not-allowed}.wide{width:100%}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.line-slots{display:grid;grid-template-columns:1fr;gap:4px}.quick{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;min-height:72px}.quick b{display:block}.quick small{color:var(--muted)}.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#101a2af2;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:auto}.nav button{background:none;border:0;color:var(--muted);font-size:10px;padding:5px 1px}.nav button span{display:block;font-size:19px;margin-bottom:2px}.nav button.active{color:#69b5ff}.screen{display:none}.screen.active{display:block}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.player{display:grid;grid-template-columns:38px 1fr auto;gap:9px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.avatar{width:36px;height:36px;border-radius:10px;background:#203653;display:grid;place-items:center;font-weight:800;color:#9bd1ff}.player:last-child{border:0}.ovr{font-weight:900;font-size:17px}.tag{font-size:10px;color:var(--muted)}.bar{height:5px;background:#27364c;border-radius:8px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--green)}.tabs{display:flex;gap:6px;overflow:auto;padding-bottom:8px}.tabs button{white-space:nowrap;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:12px}.tabs button.active{border-color:var(--accent);color:#9ed1ff}.scoreboard{background:linear-gradient(145deg,#173654,#111d30);border:1px solid #315274;border-radius:15px;padding:16px;text-align:center}.score{font-size:43px;font-weight:900;letter-spacing:.06em}.teamnames{display:flex;justify-content:space-around;align-items:center;font-weight:800}.log{max-height:300px;overflow:auto}.log p{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.log p:last-child{border:0}.formrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.formrow select{flex:1;min-width:130px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px}.notice{border-left:3px solid var(--gold);padding:9px 11px;background:#332b1b;border-radius:5px;color:#f5d99b;font-size:12px}.empty{color:var(--muted);font-size:13px;padding:12px 0}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:600}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#263b55;border:1px solid #4b6c91;border-radius:12px;padding:10px 15px;font-size:12px;z-index:9;display:none;max-width:90%;text-align:center}.small{font-size:11px}.positive{color:var(--green)}.negative{color:var(--red)}
 
@@ -411,6 +424,15 @@ body.match-mode .ihs-match-hero{padding-top:16px}.ihs-match-teams{grid-template-
 .ihs-final-result{margin:12px 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}.ihs-final-return{margin:0;min-height:45px}.ihs-final-kicker,.ihs-final-title,.ihs-final-score,.ihs-final-sub,.ihs-final-stats{display:none!important}
 .menu-settings-button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;max-width:650px;min-height:48px;margin:12px 0 0;padding:10px 14px;border:1px solid rgba(255,255,255,.15);border-radius:14px;background:rgba(255,255,255,.045);color:#cbd8e8;font-weight:750;font-size:13px}.menu-settings-button span{font-size:17px}
 .settings-option{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:25px;padding:17px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:rgba(255,255,255,.055)}.settings-option>div{display:grid;gap:4px}.settings-option b{font-size:14px}.settings-option small{font-size:11px;color:#aab3c1}.settings-theme-button{padding:10px 13px;border:1px solid rgba(150,190,230,.3);border-radius:11px;background:rgba(100,155,210,.13);color:#d8eaff;font-weight:750;font-size:11px;white-space:nowrap}
+.ihs-push-switch{position:relative;display:inline-flex;flex:0 0 46px;width:46px;height:27px;align-items:center}
+.ihs-push-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.ihs-push-switch span{width:46px;height:27px;border-radius:20px;background:#555;transition:background .2s;position:relative}
+.ihs-push-switch span:after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .2s}
+.ihs-push-switch input:checked+span{background:#3a9d70}
+.ihs-push-switch input:checked+span:after{transform:translateX(19px)}
+.ihs-push-switch input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+#settingsPushPermissionRow[hidden]{display:none!important}
+#settingsPushPermission{white-space:nowrap}
 @media(max-width:390px){.club-header-meta{gap:10px}.clubline h1{font-size:18px}.club-header-meta b{font-size:12px}.ihs-match-score{font-size:43px;gap:6px}.ihs-team-side .club-badge{--badge-size:56px!important;width:56px;height:56px}}
 
 body.match-mode .ihs-live-match.match-finished .ihs-match-moment,body.match-mode .ihs-live-match.match-finished .ihs-match-management{display:none!important}
@@ -811,7 +833,7 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.82</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.83</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
       <section id="ihsDebugPanel" class="menu-debug-panel" style="display:none" aria-label="Диагностика игры"><div class="menu-debug-head"><b>Диагностика игры</b><div><button id="ihsDebugCopy" type="button">Скопировать отчёт</button><button id="ihsDebugClear" type="button">Очистить</button></div></div><div id="ihsDebugMeta">Сбор ошибок включён.</div><div id="ihsDebugList"><div>Ошибок пока нет.</div></div></section>
       <h1 class="start-title">Твой клуб.<br>Твоя история.</h1>
       <p class="start-subtitle">Управляй командой КХЛ, принимай решения и веди свой клуб к Кубку Гагарина.</p>
@@ -825,6 +847,8 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
       <button class="back-button" id="settingsBackButton">← Главное меню</button>
       <div class="start-brand">IDLE HOCKEY SIMULATOR</div><h1 class="start-title">Настройки</h1>
       <div class="settings-option"><div><b>Оформление</b><small>Светлая или тёмная тема интерфейса</small></div><button class="settings-theme-button" id="settingsThemeToggle" type="button">Светлая тема</button></div>
+      <div class="settings-option"><div><b>Уведомления о новых версиях</b><small id="settingsPushStatus">Включены. Разреши push-уведомления, чтобы получать сообщения о новых версиях.</small></div><label class="ihs-push-switch"><input id="settingsPushEnabled" type="checkbox" checked aria-label="Получать уведомления о новых версиях"><span></span></label></div>
+      <div class="settings-option" id="settingsPushPermissionRow"><div><b>Разрешение на уведомления</b><small>Нужно один раз разрешить уведомления на устройстве.</small></div><button class="settings-theme-button" id="settingsPushPermission" type="button">Разрешить</button></div>
     </section>
     <section id="loadCareerScreen" class="career-screen" hidden>
       <button class="back-button" id="loadBackButton">← Главное меню</button>
@@ -1623,7 +1647,55 @@ document.querySelectorAll('[data-match-tab]').forEach(b=>b.onclick=()=>{try{docu
 $('matchDayPane').hidden=false;$('matchCurrentPane').hidden=true;$('matchTablePane').hidden=true;$('matchCupPane').hidden=true;
 const debugToggle=$('ihsDebugToggle'),debugPanel=$('ihsDebugPanel'),debugCopy=$('ihsDebugCopy'),debugClear=$('ihsDebugClear');
 ihsDebugUpdate();
-const themeToggle=$('settingsThemeToggle');function applyTheme(theme){document.documentElement.dataset.theme=theme;if(themeToggle)themeToggle.textContent=theme==='light'?'Включить тёмную тему':'Включить светлую тему';try{localStorage.setItem('ihs-theme',theme)}catch(e){}}let savedTheme='dark';try{savedTheme=localStorage.getItem('ihs-theme')||'dark'}catch(e){}applyTheme(savedTheme);if(themeToggle)themeToggle.onclick=()=>applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');function updateMoscowClock(){const el=$('moscowClock');if(!el)return;el.textContent=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date())+' МСК'}updateMoscowClock();setInterval(updateMoscowClock,1000);
+const themeToggle=$('settingsThemeToggle');function applyTheme(theme){document.documentElement.dataset.theme=theme;if(themeToggle)themeToggle.textContent=theme==='light'?'Включить тёмную тему':'Включить светлую тему';try{localStorage.setItem('ihs-theme',theme)}catch(e){}}let savedTheme='dark';try{savedTheme=localStorage.getItem('ihs-theme')||'dark'}catch(e){}applyTheme(savedTheme);if(themeToggle)themeToggle.onclick=()=>applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
+(function initIhsPushSettings(){
+ const prefKey='ihs-push-enabled';
+ const toggle=document.getElementById('settingsPushEnabled');
+ const status=document.getElementById('settingsPushStatus');
+ const permissionButton=document.getElementById('settingsPushPermission');
+ const permissionRow=document.getElementById('settingsPushPermissionRow');
+ if(!toggle||!status||!permissionButton)return;
+ let enabled=true;
+ try{enabled=localStorage.getItem(prefKey)!=='false'}catch(e){}
+ toggle.checked=enabled;
+ const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ const isStandalone=window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
+ function paint(){
+  const permission=('Notification' in window)?Notification.permission:'unsupported';
+  if(!enabled){status.textContent='Уведомления отключены в настройках игры.'}
+  else if(permission==='granted'){status.textContent='Уведомления разрешены на этом устройстве.'}
+  else if(permission==='denied'){status.textContent='Уведомления запрещены в настройках браузера или устройства.'}
+  else if(isIos&&!isStandalone){status.textContent='На iPhone сначала добавь игру на экран «Домой», затем открой её оттуда.'}
+  else if(permission==='unsupported'){status.textContent='Этот браузер не поддерживает push-уведомления.'}
+  else{status.textContent='Включены. Нажми «Разрешить», чтобы подтвердить системное разрешение.'}
+  if(permissionRow)permissionRow.hidden=!enabled||permission==='granted'||permission==='unsupported'||permission==='denied';
+  permissionButton.textContent=permission==='default'?'Разрешить':'Открыть настройки';
+ }
+ toggle.addEventListener('change',()=>{
+  enabled=toggle.checked;
+  try{localStorage.setItem(prefKey,String(enabled))}catch(e){}
+  window.OneSignalDeferred=window.OneSignalDeferred||[];
+  window.OneSignalDeferred.push(async function(OneSignal){
+   try{if(enabled){if(Notification.permission==='granted')await OneSignal.User.PushSubscription.optIn()}else{await OneSignal.User.PushSubscription.optOut()}}catch(e){console.warn('IHS push preference:',e)}
+  });
+  paint();
+ });
+ permissionButton.addEventListener('click',()=>{
+  if(isIos&&!isStandalone){status.textContent='Открой игру с иконки на экране «Домой» и повтори действие.';return}
+  if(Notification.permission==='denied'){status.textContent='Разреши уведомления для сайта в настройках iPhone или браузера.';return}
+  permissionButton.disabled=true;
+  window.OneSignalDeferred=window.OneSignalDeferred||[];
+  window.OneSignalDeferred.push(async function(OneSignal){
+   try{
+    await OneSignal.Notifications.requestPermission();
+    if(Notification.permission==='granted'&&enabled)await OneSignal.User.PushSubscription.optIn();
+   }catch(e){console.warn('IHS push permission:',e)}
+   permissionButton.disabled=false;
+   paint();
+  });
+ });
+ paint();
+})();function updateMoscowClock(){const el=$('moscowClock');if(!el)return;el.textContent=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date())+' МСК'}updateMoscowClock();setInterval(updateMoscowClock,1000);
 // Cross-device PWA updates: check the worker on every app launch and activate updates automatically.
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   let refreshing=false;

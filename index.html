@@ -15,10 +15,26 @@ window.OneSignalDeferred.push(async function(OneSignal) {
     });
     window.IHSOneSignal = OneSignal;
     window.IHSOneSignalReady = true;
+    OneSignal.User.PushSubscription.addEventListener('change', () => {
+      window.dispatchEvent(new Event('ihs-onesignal-subscription-change'));
+    });
     window.dispatchEvent(new Event('ihs-onesignal-ready'));
+    let pushEnabled = true;
+    try { pushEnabled = localStorage.getItem('ihs-push-enabled') !== 'false'; } catch(e) {}
+    if (pushEnabled && ('Notification' in window) && Notification.permission === 'granted') {
+      try {
+        await OneSignal.User.PushSubscription.optIn();
+        window.IHSPushOptInError = null;
+      } catch (error) {
+        window.IHSPushOptInError = error;
+        console.error('IHS OneSignal subscription failed:', error);
+      }
+      window.dispatchEvent(new Event('ihs-onesignal-subscription-change'));
+    }
   } catch (error) {
     window.IHSOneSignalError = error;
     console.error('IHS OneSignal initialization failed:', error);
+    window.dispatchEvent(new Event('ihs-onesignal-error'));
   }
 });
 </script>
@@ -840,7 +856,7 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.95</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.96</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
       <section id="ihsDebugPanel" class="menu-debug-panel" style="display:none" aria-label="Диагностика игры"><div class="menu-debug-head"><b>Диагностика игры</b><div><button id="ihsDebugCopy" type="button">Скопировать отчёт</button><button id="ihsDebugClear" type="button">Очистить</button></div></div><div id="ihsDebugMeta">Сбор ошибок включён.</div><div id="ihsDebugList"><div>Ошибок пока нет.</div></div></section>
       <h1 class="start-title">Твой клуб.<br>Твоя история.</h1>
       <p class="start-subtitle">Управляй командой КХЛ, принимай решения и веди свой клуб к Кубку Гагарина.</p>
@@ -1667,24 +1683,40 @@ const themeToggle=$('settingsThemeToggle');function applyTheme(theme){document.d
  toggle.checked=enabled;
  const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent);
  const isStandalone=window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
+ function errorText(error){return error?(error.message||String(error)):'неизвестная ошибка'}
  function paint(){
   const permission=('Notification' in window)?Notification.permission:'unsupported';
-  if(!enabled){status.textContent='Уведомления отключены в настройках игры.'}
-  else if(permission==='granted'){status.textContent='Уведомления разрешены на этом устройстве.'}
-  else if(permission==='denied'){status.textContent='Уведомления запрещены в настройках браузера или устройства.'}
-  else if(isIos&&!isStandalone){status.textContent='На iPhone сначала добавь игру на экран «Домой», затем открой её оттуда.'}
-  else if(permission==='unsupported'){status.textContent='Этот браузер не поддерживает push-уведомления.'}
-  else{status.textContent='Включены. Нажми «Разрешить», чтобы подтвердить системное разрешение.'}
+  const OneSignal=window.IHSOneSignal;
+  const subscription=OneSignal?.User?.PushSubscription;
+  if(!enabled)status.textContent='Уведомления отключены в настройках игры.';
+  else if(permission==='denied')status.textContent='Уведомления запрещены в настройках браузера или устройства.';
+  else if(permission==='unsupported')status.textContent='Этот браузер не поддерживает push-уведомления.';
+  else if(window.IHSOneSignalError)status.textContent='Ошибка подключения OneSignal: '+errorText(window.IHSOneSignalError);
+  else if(permission==='granted'&&window.IHSOneSignalReady&&subscription?.optedIn===true&&subscription?.id)status.textContent='Подписка OneSignal активна. Это устройство будет получать уведомления о новых версиях.';
+  else if(permission==='granted'&&window.IHSPushOptInError)status.textContent='Не удалось создать подписку OneSignal: '+errorText(window.IHSPushOptInError);
+  else if(permission==='granted'&&window.IHSOneSignalReady)status.textContent='Разрешение iPhone есть. Подключаем подписку OneSignal…';
+  else if(permission==='granted')status.textContent='Разрешение iPhone есть. Подключаем сервис OneSignal…';
+  else if(isIos&&!isStandalone)status.textContent='На iPhone сначала добавь игру на экран «Домой», затем открой её оттуда.';
+  else status.textContent='Включены. Нажми «Разрешить», чтобы подтвердить системное разрешение.';
   if(permissionRow)permissionRow.hidden=!enabled||permission==='granted'||permission==='unsupported';
   permissionButton.textContent=permission==='default'?'Разрешить':'Открыть настройки';
  }
- toggle.addEventListener('change',()=>{
+ window.addEventListener('ihs-onesignal-ready',paint);
+ window.addEventListener('ihs-onesignal-error',paint);
+ window.addEventListener('ihs-onesignal-subscription-change',paint);
+ toggle.addEventListener('change',async()=>{
   enabled=toggle.checked;
   try{localStorage.setItem(prefKey,String(enabled))}catch(e){}
-  window.OneSignalDeferred=window.OneSignalDeferred||[];
-  window.OneSignalDeferred.push(async function(OneSignal){
-   try{if(enabled){if(('Notification' in window)&&Notification.permission==='granted')await OneSignal.User.PushSubscription.optIn()}else{await OneSignal.User.PushSubscription.optOut()}}catch(e){console.warn('IHS push preference:',e)}
-  });
+  paint();
+  const OneSignal=window.IHSOneSignal;
+  if(!OneSignal)return;
+  try{
+   if(enabled){
+    if(('Notification' in window)&&Notification.permission==='granted')await OneSignal.User.PushSubscription.optIn();
+   }else await OneSignal.User.PushSubscription.optOut();
+   window.IHSPushOptInError=null;
+  }catch(e){window.IHSPushOptInError=e;console.warn('IHS push preference:',e)}
+  window.dispatchEvent(new Event('ihs-onesignal-subscription-change'));
   paint();
  });
  permissionButton.addEventListener('click',()=>{
@@ -1693,20 +1725,21 @@ const themeToggle=$('settingsThemeToggle');function applyTheme(theme){document.d
   if(Notification.permission==='denied'){status.textContent='Уведомления запрещены системой. Разреши их в настройках устройства.';return}
   const OneSignal=window.IHSOneSignal;
   if(!window.IHSOneSignalReady||!OneSignal){
-   status.textContent=window.IHSOneSignalError?'Ошибка OneSignal: '+(window.IHSOneSignalError.message||String(window.IHSOneSignalError)):'Сервис уведомлений ещё загружается. Подожди пару секунд и нажми снова.';
+   status.textContent=window.IHSOneSignalError?'Ошибка подключения OneSignal: '+errorText(window.IHSOneSignalError):'Сервис уведомлений ещё загружается. Подожди пару секунд и нажми снова.';
    return;
   }
   permissionButton.disabled=true;
-  // Call requestPermission from the actual click handler so iOS retains user activation.
   (async()=>{
    try{
     if(Notification.permission!=='granted')await OneSignal.Notifications.requestPermission();
-    if(Notification.permission==='granted'&&enabled)await OneSignal.User.PushSubscription.optIn();
-   }catch(e){
-    console.error('IHS push permission failed:',e);
-    status.textContent='Не удалось включить уведомления: '+(e?.message||'ошибка сервиса');
-   }finally{
+    if(Notification.permission==='granted'&&enabled){
+     await OneSignal.User.PushSubscription.optIn();
+     window.IHSPushOptInError=null;
+    }
+   }catch(e){window.IHSPushOptInError=e;console.error('IHS push permission failed:',e)}
+   finally{
     permissionButton.disabled=false;
+    window.dispatchEvent(new Event('ihs-onesignal-subscription-change'));
     paint();
    }
   })();

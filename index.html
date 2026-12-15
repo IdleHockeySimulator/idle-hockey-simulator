@@ -759,7 +759,7 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.79</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.80</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
       <section id="ihsDebugPanel" class="menu-debug-panel" style="display:none" aria-label="Диагностика игры"><div class="menu-debug-head"><b>Диагностика игры</b><div><button id="ihsDebugCopy" type="button">Скопировать отчёт</button><button id="ihsDebugClear" type="button">Очистить</button></div></div><div id="ihsDebugMeta">Сбор ошибок включён.</div><div id="ihsDebugList"><div>Ошибок пока нет.</div></div></section>
       <div class="menu-hero-mark">🏒</div>
       <div class="menu-eyebrow">ХОККЕЙНЫЙ МЕНЕДЖЕР · СЕЗОН 2026/27</div>
@@ -770,7 +770,7 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
         <button class="menu-action" id="loadCareerButton"><span>↻</span><b>Продолжить карьеру</b><small>Вернуться к сохранённому клубу</small></button>
       </div>
       <button class="menu-settings-button" id="settingsButton"><span>⚙</span> Настройки</button>
-      <div class="menu-foot"><span>22 КЛУБА КХЛ</span><i></i><span>АВТОСОХРАНЕНИЕ</span><i></i><span>SIMULATOR 3.79</span></div>
+      <div class="menu-foot"><span>22 КЛУБА КХЛ</span><i></i><span>АВТОСОХРАНЕНИЕ</span><i></i><span>SIMULATOR 3.80</span></div>
     </section>
     <section id="settingsScreen" class="career-screen settings-screen" hidden>
       <button class="back-button" id="settingsBackButton">← Главное меню</button>
@@ -845,7 +845,7 @@ const leagueClubs=[
 const clubLogoIds={'Металлург':37,'Авангард':34,'Автомобилист':190,'Адмирал':418,'Ак Барс':53,'Амур':54,'Барыс':198,'Нефтехимик':71,'Салават Юлаев':38,'Сибирь':29,'Трактор':25,'ЦСКА':2,'Динамо Москва':719,'Динамо Минск':207,'Лада':66,'Локомотив':1,'Северсталь':56,'СКА':24,'Сочи':451,'Спартак':7,'Торпедо':26,'Шанхай Дрэгонс':568};
 const importedClubLogos={'Адмирал':'admiral-vladivostok-logo.png','ЦСКА':'cska-moskva-logo.png','Ак Барс':'ak-bars-kazan.png','Амур':'amur-khabarovsk-logo.png','Авангард':'avangard-omsk-logo.png','Автомобилист':'avtomobilist-yekatinburg-logo.png','Барыс':'barys-astana-logo.png','Динамо Минск':'dinamo-minsk-logo.png','Динамо Москва':'dinamo-moskva-logo.png','Лада':'lada-togliatti-logo.png','Локомотив':'lokomotiv-yaroslavl-logo.png','Металлург':'metallurg-magnitogorsk-logo.png','Нефтехимик':'neftekhimik-nizhnekamsk-logo.png','Салават Юлаев':'salavat-yulayev-ufa-logo.png','Северсталь':'severstal-cherepovets-logo.png','Шанхай Дрэгонс':'shankhaiskiye-drakony-logo.png','Сибирь':'sibir-novosibirsk-logo.png','СКА':'ska-sankt-peterburg-logo.png','Спартак':'spartak-moskva-logo.png','Торпедо':'torpedo-nizhniy-novgorod-logo.png','Трактор':'traktor-chelyabinsk-logo.png','Сочи':'hc-sochi-logo.png'};
 const firstCupLogoFiles={'Автомобилист':'avtomobilist-yekatinburg-kubok-pervykh-logo.png','ЦСКА':'cska-moskva-kubok-pervykh-logo.png','Торпедо':'torpedo-nizhniy-novgorod-kubok-pervykh-logo.png','Спартак':'spartak-moskva-kubok-pervykh-logo.png','СКА':'ska-sankt-peterburg-kubok-pervykh-logo.png','Динамо Москва':'dinamo-moskva-kubok-pervykh-logo.png'};
-const firstCupMatchLogoFiles={'Автомобилист':'avtomobilist-yekatinburg-kubok-pervykh-logo.png','ЦСКА':'cska-moskva-kubok-pervykh-2-logo.png','Торпедо':'torpedo-nizhniy-novgorod-kubok-pervykh-2-logo.png','Спартак':'spartak-moskva-kubok-pervykh-2-logo.png','СКА':'ska-sankt-peterburg-kubok-pervykh-2-logo.png','Динамо Москва':'dinamo-moskva-kubok-pervykh-2-logo.png'};
+const firstCupMatchLogoFiles={'Автомобилист':'avtomobilist-yekatinburg-logo.png','ЦСКА':'cska-moskva-kubok-pervykh-2-logo.png','Торпедо':'torpedo-nizhniy-novgorod-kubok-pervykh-2-logo.png','Спартак':'spartak-moskva-kubok-pervykh-2-logo.png','СКА':'ska-sankt-peterburg-kubok-pervykh-2-logo.png','Динамо Москва':'dinamo-moskva-kubok-pervykh-2-logo.png'};
 function clubBadge(name,size=48,variant='regular'){
  const id=clubLogoIds[name],normal=importedClubLogos[name];
  const special=variant==='cup-table'?firstCupLogoFiles[name]:variant==='match'?firstCupMatchLogoFiles[name]:null;

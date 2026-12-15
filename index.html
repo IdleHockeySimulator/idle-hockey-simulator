@@ -840,7 +840,7 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.94</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.95</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
       <section id="ihsDebugPanel" class="menu-debug-panel" style="display:none" aria-label="Диагностика игры"><div class="menu-debug-head"><b>Диагностика игры</b><div><button id="ihsDebugCopy" type="button">Скопировать отчёт</button><button id="ihsDebugClear" type="button">Очистить</button></div></div><div id="ihsDebugMeta">Сбор ошибок включён.</div><div id="ihsDebugList"><div>Ошибок пока нет.</div></div></section>
       <h1 class="start-title">Твой клуб.<br>Твоя история.</h1>
       <p class="start-subtitle">Управляй командой КХЛ, принимай решения и веди свой клуб к Кубку Гагарина.</p>
@@ -1693,7 +1693,7 @@ const themeToggle=$('settingsThemeToggle');function applyTheme(theme){document.d
   if(Notification.permission==='denied'){status.textContent='Уведомления запрещены системой. Разреши их в настройках устройства.';return}
   const OneSignal=window.IHSOneSignal;
   if(!window.IHSOneSignalReady||!OneSignal){
-   status.textContent=window.IHSOneSignalError?'Не удалось подключиться к сервису уведомлений. Перезагрузи игру.':'Сервис уведомлений ещё загружается. Подожди пару секунд и нажми снова.';
+   status.textContent=window.IHSOneSignalError?'Ошибка OneSignal: '+(window.IHSOneSignalError.message||String(window.IHSOneSignalError)):'Сервис уведомлений ещё загружается. Подожди пару секунд и нажми снова.';
    return;
   }
   permissionButton.disabled=true;

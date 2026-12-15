@@ -1,0 +1,73 @@
+name: Notify players after successful Pages release
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'github-pages' &&
+      github.event.deployment.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the deployed version
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+
+      - name: Detect a new game version
+        id: version
+        shell: bash
+        run: |
+          current="$(grep -oE 'ВЕРСИЯ [0-9]+(\\.[0-9]+)+' index.html | head -n1 | sed 's/ВЕРСИЯ //')"
+          previous=""
+          if git cat-file -e "${GITHUB_SHA}^:index.html" 2>/dev/null; then
+            previous="$(git show "${GITHUB_SHA}^:index.html" | grep -oE 'ВЕРСИЯ [0-9]+(\\.[0-9]+)+' | head -n1 | sed 's/ВЕРСИЯ //')"
+          fi
+          echo "current=$current"
+          echo "previous=$previous"
+          if [ -z "$current" ] || [ "$current" = "$previous" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No new app version; notification skipped."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Send release notification to subscribed players
+        if: steps.version.outputs.changed == 'true' && secrets.ONESIGNAL_REST_API_KEY != ''
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+          GAME_VERSION: ${{ steps.version.outputs.current }}
+        shell: bash
+        run: |
+          payload="$(jq -n \
+            --arg app_id "c1025663-2691-4cd1-8ce0-e56a450fe145" \
+            --arg version "$GAME_VERSION" \
+            --arg url "https://idlehockeysimulator.github.io/idle-hockey-simulator/" \
+            '{
+              app_id: $app_id,
+              target_channel: "push",
+              included_segments: ["Subscribed Users"],
+              headings: {ru: "Новая версия Idle Hockey Simulator"},
+              contents: {ru: ("Вышла версия " + $version + ". Открой игру, чтобы установить обновление.")},
+              url: $url
+            }')"
+          response="$(curl --fail-with-body --silent --show-error \
+            --request POST "https://api.onesignal.com/notifications" \
+            --header "Authorization: Key ${ONESIGNAL_REST_API_KEY}" \
+            --header "Content-Type: application/json" \
+            --data "$payload")"
+          echo "$response" | jq .
+          notification_id="$(echo "$response" | jq -r '.id // empty')"
+          if [ -z "$notification_id" ]; then
+            echo "OneSignal did not create a notification."
+            exit 1
+          fi
+
+      - name: Explain missing OneSignal secret
+        if: steps.version.outputs.changed == 'true' && secrets.ONESIGNAL_REST_API_KEY == ''
+        run: echo "Release deployed, but push was not sent because ONESIGNAL_REST_API_KEY is not configured."

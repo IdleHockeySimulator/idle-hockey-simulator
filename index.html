@@ -833,7 +833,7 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.83</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.84</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
       <section id="ihsDebugPanel" class="menu-debug-panel" style="display:none" aria-label="Диагностика игры"><div class="menu-debug-head"><b>Диагностика игры</b><div><button id="ihsDebugCopy" type="button">Скопировать отчёт</button><button id="ihsDebugClear" type="button">Очистить</button></div></div><div id="ihsDebugMeta">Сбор ошибок включён.</div><div id="ihsDebugList"><div>Ошибок пока нет.</div></div></section>
       <h1 class="start-title">Твой клуб.<br>Твоя история.</h1>
       <p class="start-subtitle">Управляй командой КХЛ, принимай решения и веди свой клуб к Кубку Гагарина.</p>
@@ -1668,7 +1668,7 @@ const themeToggle=$('settingsThemeToggle');function applyTheme(theme){document.d
   else if(isIos&&!isStandalone){status.textContent='На iPhone сначала добавь игру на экран «Домой», затем открой её оттуда.'}
   else if(permission==='unsupported'){status.textContent='Этот браузер не поддерживает push-уведомления.'}
   else{status.textContent='Включены. Нажми «Разрешить», чтобы подтвердить системное разрешение.'}
-  if(permissionRow)permissionRow.hidden=!enabled||permission==='granted'||permission==='unsupported'||permission==='denied';
+  if(permissionRow)permissionRow.hidden=!enabled||permission==='granted'||permission==='unsupported';
   permissionButton.textContent=permission==='default'?'Разрешить':'Открыть настройки';
  }
  toggle.addEventListener('change',()=>{
@@ -1676,12 +1676,13 @@ const themeToggle=$('settingsThemeToggle');function applyTheme(theme){document.d
   try{localStorage.setItem(prefKey,String(enabled))}catch(e){}
   window.OneSignalDeferred=window.OneSignalDeferred||[];
   window.OneSignalDeferred.push(async function(OneSignal){
-   try{if(enabled){if(Notification.permission==='granted')await OneSignal.User.PushSubscription.optIn()}else{await OneSignal.User.PushSubscription.optOut()}}catch(e){console.warn('IHS push preference:',e)}
+   try{if(enabled){if(('Notification' in window)&&Notification.permission==='granted')await OneSignal.User.PushSubscription.optIn()}else{await OneSignal.User.PushSubscription.optOut()}}catch(e){console.warn('IHS push preference:',e)}
   });
   paint();
  });
  permissionButton.addEventListener('click',()=>{
   if(isIos&&!isStandalone){status.textContent='Открой игру с иконки на экране «Домой» и повтори действие.';return}
+  if(!('Notification' in window)){status.textContent='Этот браузер не поддерживает push-уведомления.';return}
   if(Notification.permission==='denied'){status.textContent='Разреши уведомления для сайта в настройках iPhone или браузера.';return}
   permissionButton.disabled=true;
   window.OneSignalDeferred=window.OneSignalDeferred||[];

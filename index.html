@@ -843,7 +843,18 @@ const leagueClubs=[
 
 // Offline club marks bundled with the game.
 const clubLogoIds={'Металлург':37,'Авангард':34,'Автомобилист':190,'Адмирал':418,'Ак Барс':53,'Амур':54,'Барыс':198,'Нефтехимик':71,'Салават Юлаев':38,'Сибирь':29,'Трактор':25,'ЦСКА':2,'Динамо Москва':719,'Динамо Минск':207,'Лада':66,'Локомотив':1,'Северсталь':56,'СКА':24,'Сочи':451,'Спартак':7,'Торпедо':26,'Шанхай Дрэгонс':568};
-function clubBadge(name,size=48){const id=clubLogoIds[name];if(!id)return '<span class="club-badge club-badge-fallback" style="--badge-size:'+size+'px" role="img" aria-label="'+name+'">КХЛ</span>';const ext=name==='Амур'?'png':'webp',src='./assets/clubs/'+id+'.'+ext;return '<span class="club-badge" style="--badge-size:'+size+'px" role="img" aria-label="Официальная эмблема клуба '+name+'"><img src="'+src+'" alt="'+name+'" loading="eager" decoding="auto" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'club-badge-fallback\');this.parentElement.textContent=\'КХЛ\'"></span>'}
+const importedClubLogos={'Адмирал':'admiral-vladivostok-logo.png','Ак Барс':'ak-bars-kazan.png','Амур':'amur-khabarovsk-logo.png','Авангард':'avangard-omsk-logo.png','Автомобилист':'avtomobilist-yekatinburg-logo.png','Барыс':'barys-astana-logo.png','Динамо Минск':'dinamo-minsk-logo.png','Динамо Москва':'dinamo-moskva-logo.png','Лада':'lada-togliatti-logo.png','Локомотив':'lokomotiv-yaroslavl-logo.png','Металлург':'metallurg-magnitogorsk-logo.png','Нефтехимик':'neftekhimik-nizhnekamsk-logo.png','Салават Юлаев':'salavat-yulayev-ufa-logo.png','Северсталь':'severstal-cherepovets-logo.png','Шанхай Дрэгонс':'shankhaiskiye-drakony-logo.png','Сибирь':'sibir-novosibirsk-logo.png','СКА':'ska-sankt-peterburg-logo.png','Спартак':'spartak-moskva-logo.png','Торпедо':'torpedo-nizhniy-novgorod-logo.png','Трактор':'traktor-chelyabinsk-logo.png','Сочи':'hc-sochi-logo.png'};
+const firstCupLogoFiles={'Автомобилист':'avtomobilist-yekatinburg-kubok-pervykh-logo.png','ЦСКА':'cska-moskva-kubok-pervykh-logo.png','Торпедо':'torpedo-nizhniy-novgorod-kubok-pervykh-logo.png','Спартак':'spartak-moskva-kubok-pervykh-logo.png','СКА':'ska-sankt-peterburg-kubok-pervykh-logo.png','Динамо Москва':'dinamo-moskva-kubok-pervykh-logo.png'};
+const firstCupMatchLogoFiles={'Автомобилист':'avtomobilist-yekatinburg-kubok-pervykh-logo.png','ЦСКА':'cska-moskva-kubok-pervykh-2-logo.png','Торпедо':'torpedo-nizhniy-novgorod-kubok-pervykh-2-logo.png','Спартак':'spartak-moskva-kubok-pervykh-2-logo.png','СКА':'ska-sankt-peterburg-kubok-pervykh-2-logo.png','Динамо Москва':'dinamo-moskva-kubok-pervykh-2-logo.png'};
+function clubBadge(name,size=48,variant='regular'){
+ const id=clubLogoIds[name],normal=importedClubLogos[name];
+ const special=variant==='cup-table'?firstCupLogoFiles[name]:variant==='match'?firstCupMatchLogoFiles[name]:null;
+ const preferred=special?'./assets/club-logos/'+special:normal?'./assets/club-logos/'+normal:null;
+ const fallback=id?'./assets/clubs/'+id+(name==='Амур'?'.png':'.webp'):null;
+ if(!preferred&&!fallback)return '<span class="club-badge club-badge-fallback" style="--badge-size:'+size+'px" role="img" aria-label="'+name+'">КХЛ</span>';
+ const src=preferred||fallback,err=fallback&&preferred?"this.onerror=null;this.src='"+fallback+"'":"this.style.display='none';this.parentElement.classList.add('club-badge-fallback');this.parentElement.textContent='КХЛ'";
+ return '<span class="club-badge" style="--badge-size:'+size+'px" role="img" aria-label="Официальная эмблема клуба '+name+'"><img src="'+src+'" alt="'+name+'" loading="eager" decoding="auto" onerror="'+err+'"></span>';
+}
 
 const makeStandings=()=>leagueClubs.map(c=>({...c,gp:0,w:0,otw:0,otl:0,l:0,pts:0,gf:0,ga:0}));
 function repairCareerSchedule(club){const expected=makeSchedule(club),actual=S.seasonSchedule||[],matches=actual.length===expected.length&&expected.every(e=>{const a=actual.find(x=>Number(x.id)===Number(e.id));return a&&a.opponent===e.opponent&&!!a.home===!!e.home&&a.date===e.date});if(matches)return false;rebuildSchedulePreservingProgress(club);return true}
@@ -1265,7 +1276,7 @@ function applyUserPlayerUpdates(rosters){
   const [num,posText,country,ovr,name,birthDate,contractInfo,nhlDraft,nhlRights,style,salaryText]=row;
   const number=String(num||'').replace(/\D/g,'').padStart(2,'0');
   const pos=/^GK$/i.test(posText)?'G':/D/i.test(posText)?'D':'F';
-  const existing=base.find(p=>norm(p.name)===norm(name)||String(p.num??'').padStart(2,'0')===number);
+  const existing=base.find(p=>norm(p.name)===norm(name))||base.find(p=>String(p.num??'').padStart(2,'0')===number);
   const old=existing||{},rating=Number(ovr);
   const salaryMatch=String(salaryText||'').match(/[\d.]+/),salary=salaryMatch?Number(salaryMatch[0]):old.salary;
   const years=Number((String(contractInfo||'').match(/(\d+)\s*г/i)||[])[1])||old.contract||1;
@@ -1424,7 +1435,7 @@ function renderFirstCup(){
  fixtures.forEach(g=>{const r=S.leagueResults?.[g.id];if(!r)return;const a=stats[g.home],b=stats[g.away];if(!a||!b)return;a.gp++;b.gp++;if(r.homeScore>r.awayScore){if(r.ot){a.w++;a.pts+=2;b.otl++;b.pts++}else{a.w++;a.pts+=2;b.l++}}else{if(r.ot){b.w++;b.pts+=2;a.otl++;a.pts++}else{b.w++;b.pts+=2;a.l++}}});
  const order=FIRST_CUP_TEAMS.slice().sort((a,b)=>stats[b].pts-stats[a].pts||stats[b].w-stats[a].w||a.localeCompare(b,'ru'));
  const cell=(a,b)=>{if(a===b)return '<div class="first-cup-cell">×</div>';const games=fixtures.filter(g=>(g.home===a&&g.away===b)||(g.home===b&&g.away===a));if(!games.length)return '<div class="first-cup-cell">—</div>';return '<div class="first-cup-cell">'+games.map(g=>{const r=S.leagueResults?.[g.id],date=String(g.date||'').slice(5).replace('-','/');return r?'<span class="cup-result">'+r.homeScore+':'+r.awayScore+(r.ot?' ОТ':'')+'</span>':'<span class="cup-result">—</span><small>'+date+'</small>'}).join('')+'</div>'};
- root.innerHTML=order.map((name,i)=>{const t=stats[name];return '<tr><td>'+(i+1)+'</td><td><span class="cup-club">'+clubBadge(name,27)+'<b>'+name+'</b></span></td>'+FIRST_CUP_TEAMS.map(other=>'<td>'+cell(name,other)+'</td>').join('')+'<td class="first-cup-stats">'+t.gp+'</td><td class="first-cup-stats">'+t.w+'</td><td class="first-cup-stats">'+t.l+'</td><td class="first-cup-stats">'+t.otl+'</td><td class="first-cup-points">'+t.pts+'</td></tr>'}).join('');
+ root.innerHTML=order.map((name,i)=>{const t=stats[name];return '<tr><td>'+(i+1)+'</td><td><span class="cup-club">'+clubBadge(name,27,'cup-table')+'<b>'+name+'</b></span></td>'+FIRST_CUP_TEAMS.map(other=>'<td>'+cell(name,other)+'</td>').join('')+'<td class="first-cup-stats">'+t.gp+'</td><td class="first-cup-stats">'+t.w+'</td><td class="first-cup-stats">'+t.l+'</td><td class="first-cup-stats">'+t.otl+'</td><td class="first-cup-points">'+t.pts+'</td></tr>'}).join('');
 }
 function renderStandings(view='west'){
  const order=(a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||(b.w+b.otw)-(a.w+a.otw)||a.name.localeCompare(b.name,'ru');
@@ -1442,7 +1453,7 @@ function renderMatch(){
  const done=!!(m&&m.done),active=!!(m&&!done),pane=$('matchCurrentPane');if(pane)pane.classList.toggle('match-finished',done);document.body.classList.toggle('match-mode',!!(pane&&!pane.hidden));
  const f=active?{home:m.homeName===myClub(),opponent:m.opponent}:today||(S.calendarMode==='legacy'?nextFixture():null);
  const homeName=m?m.homeName:(f?(f.home?myClub():f.opponent):myClub()),awayName=m?m.awayName:(f?(f.home?f.opponent:myClub()):'Соперник');
- $('matchTeamNames').innerHTML='<div class="ihs-team-side">'+clubBadge(homeName,68)+'<b>'+displayClubName(homeName).toUpperCase()+'</b><small>ХОЗЯЕВА</small></div><div class="ihs-match-score"><b id="scoreHome">'+(m?m.home:'—')+'</b><span>:</span><b id="scoreAway">'+(m?m.away:'—')+'</b></div><div class="ihs-team-side">'+clubBadge(awayName,68)+'<b>'+displayClubName(awayName).toUpperCase()+'</b><small>ГОСТИ</small></div>';
+ $('matchTeamNames').innerHTML='<div class="ihs-team-side">'+clubBadge(homeName,68,'match')+'<b>'+displayClubName(homeName).toUpperCase()+'</b><small>ХОЗЯЕВА</small></div><div class="ihs-match-score"><b id="scoreHome">'+(m?m.home:'—')+'</b><span>:</span><b id="scoreAway">'+(m?m.away:'—')+'</b></div><div class="ihs-team-side">'+clubBadge(awayName,68,'match')+'<b>'+displayClubName(awayName).toUpperCase()+'</b><small>ГОСТИ</small></div>';
 
  for(const [id,value] of [['shotsHomeLabel',homeName],['shotsAwayLabel',awayName],['penHomeLabel',homeName],['penAwayLabel',awayName]]){const el=$(id);if(el)el.textContent=value}
  $('shotsHome').textContent=m?.shotsH||0;$('shotsAway').textContent=m?.shotsA||0;$('penHome').textContent=m?.penH||0;$('penAway').textContent=m?.penA||0;$('hitsHome').textContent=m?.hitsH||0;$('hitsAway').textContent=m?.hitsA||0;$('blocksHome').textContent=m?.blocksH||0;$('blocksAway').textContent=m?.blocksA||0;$('faceoffsHome').textContent=m?.faceoffsH||0;$('faceoffsAway').textContent=m?.faceoffsA||0;$('ppGoalsHome').textContent=m?.ppGoalsH||0;$('ppGoalsAway').textContent=m?.ppGoalsA||0;

@@ -1769,16 +1769,16 @@ function processDevelopmentMonth(){
   const age=careerPlayerAge(p);if(age==null)return;
   const attributes=p.pos==='G'?['def','pass','stamina','physical','speed','puck']:['atk','def','shot','pass','stamina','physical','speed','puck'];
   if(age<=24&&Number(p.potential)>Number(p.ovr)){
-   const chance=coach ? .03+stars*.055 : .025;
+   const chance=coach ? .02+stars*.028 : .015;
    if(Math.random()<chance){
     const eligible=attributes.filter(key=>Number.isFinite(Number(p[key]))&&Number(p[key])<99);
     if(eligible.length){const key=eligible[Math.floor(Math.random()*eligible.length)];p[key]=Math.min(99,Number(p[key])+1);p.ovr=Math.min(Number(p.potential),Number(p.ovr)+1);p.lastDevelopment='growth'}
    }
   }else if(age>=33){
-   const declineChance=coach?Math.max(.04,.34-stars*.055):.38;
+   const declineChance=coach?Math.max(.025,.12-stars*.018):.14;
    if(Math.random()<declineChance){const key=attributes.filter(k=>Number.isFinite(Number(p[k]))&&Number(p[k])>45).sort((a,b)=>Number(p[a])-Number(p[b]))[0];if(key)p[key]=Math.max(45,Number(p[key])-1);p.ovr=Math.max(45,Number(p.ovr)-1);p.lastDevelopment='decline'}
   }else if(age>=30&&age<=32){
-   const declineChance=coach?Math.max(.01,.08-stars*.014):.1;
+   const declineChance=coach?Math.max(.005,.025-stars*.004):.03;
    if(Math.random()<declineChance){const key=attributes.filter(k=>Number.isFinite(Number(p[k]))&&Number(p[k])>45).sort((a,b)=>Number(p[a])-Number(p[b]))[0];if(key)p[key]=Math.max(45,Number(p[key])-1);p.ovr=Math.max(45,Number(p.ovr)-1);p.lastDevelopment='decline'}
   }
  });

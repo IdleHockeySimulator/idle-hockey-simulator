@@ -946,7 +946,7 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.123</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.124</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
       <section id="ihsDebugPanel" class="menu-debug-panel" style="display:none" aria-label="Диагностика игры"><div class="menu-debug-head"><b>Диагностика игры</b><div><button id="ihsDebugCopy" type="button">Скопировать отчёт</button><button id="ihsDebugClear" type="button">Очистить</button></div></div><div id="ihsDebugMeta">Сбор ошибок включён.</div><div id="ihsDebugList"><div>Ошибок пока нет.</div></div></section>
       <h1 class="start-title">Твой клуб.<br>Твоя история.</h1>
       <p class="start-subtitle">Управляй командой КХЛ, принимай решения и веди свой клуб к Кубку Гагарина.</p>
@@ -2146,7 +2146,13 @@ try{render()}catch(error){console.error('IHS initial render failed',error)}
  indicator.addEventListener('click',()=>{});
 })();
 </script>
-</body></html>
+<style id="roster-safe-area-spacing-fix">
+/* The top club header already consumes the iPhone safe area. Do not count it twice on roster. */
+@media(max-width:700px){
+ #roster.screen.active{margin-top:calc(-1 * env(safe-area-inset-top))!important}
+ #roster.screen.active>.sectionhead:first-child{margin-top:2px!important}
+}
+</style></body></html>
 <style>
 .sv-day-compact-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 2px 13px;margin-bottom:12px;border-bottom:1px solid #353535}.sv-day-club{display:flex;align-items:center;gap:9px;min-width:0}.sv-day-club>span{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;border-radius:50%;background:#242424;border:1px solid #555;overflow:hidden}.sv-day-club .club-badge{--badge-size:27px!important;width:27px;height:27px}.sv-day-club b{font-size:15px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv-day-compact-head time{font-size:15px;font-weight:850;font-variant-numeric:tabular-nums;color:#ddd}
 .sv-day-games{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.sv-day-match{padding:8px 9px;border-radius:12px}.sv-day-match-top{display:none}.sv-day-teams{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);gap:3px}.sv-day-team{gap:4px}.sv-day-team b{font-size:9px;line-height:1.15}.sv-day-logo{width:34px;height:34px;flex:0 0 34px;border-radius:50%}.sv-day-logo .club-badge{--badge-size:29px!important;width:29px;height:29px}.sv-day-time{font-size:11px}.sv-day-score{font-size:17px}.sv-day-center{gap:0}.sv-day-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.sv-day-actions .btn{min-height:44px;padding:8px 10px;font-size:11px}.sv-day-summary{margin:10px 2px 0;font-size:10px}

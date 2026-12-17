@@ -56,7 +56,7 @@ jobs:
           PREVIOUS_VERSION: ${{ steps.state.outputs.previous }}
         shell: bash
         run: |
-          current="$(grep -oE 'ВЕРСИЯ [0-9]+([.][0-9]+)+' index.html | head -n1 | sed 's/ВЕРСИЯ //')"
+          current="$(grep -oE 'class="settings-version">[0-9]+([.][0-9]+)+' index.html | head -n1 | sed -E 's/.*>([0-9]+([.][0-9]+)+)/\1/')"
           previous="$PREVIOUS_VERSION"
           echo "Deployed version: $current"
           echo "Last notified version: ${previous:-none}"

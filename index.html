@@ -633,6 +633,7 @@ body.match-mode #matches>.matches-date-top{display:none!important}
 .twemoji-flag{display:inline-block;width:18px;height:18px;object-fit:contain;vertical-align:-4px;margin:0 4px;flex:none}
 
 /* Coaching staff: player development department */
+.staff-actions select{flex:0 0 94px;min-width:0;padding:10px 7px;border:1px solid var(--line);border-radius:11px;background:#172536;color:var(--text);font-size:12px!important}.staff-candidate .staff-actions button{flex:1}
 .staff-hero{position:relative;overflow:hidden;padding:20px;border:1px solid rgba(151,183,213,.2);border-radius:21px;background:radial-gradient(circle at 90% 15%,rgba(87,145,185,.22),transparent 40%),linear-gradient(145deg,#172b3e,#101a27);margin-bottom:14px}
 .staff-hero h2{font-size:22px;letter-spacing:-.04em;margin:8px 0 5px;color:#f4f7fb}.staff-hero p{font-size:12px;line-height:1.5;color:#aab9c9;max-width:290px;margin:0}.staff-hero-icon{float:right;font-size:30px;padding:12px;border-radius:16px;background:rgba(122,169,205,.13)}
 .staff-current-card,.staff-candidate{padding:15px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));margin-bottom:10px}
@@ -1768,7 +1769,7 @@ function processDevelopmentMonth(){
   const age=careerPlayerAge(p);if(age==null)return;
   const attributes=p.pos==='G'?['def','pass','stamina','physical','speed','puck']:['atk','def','shot','pass','stamina','physical','speed','puck'];
   if(age<=24&&Number(p.potential)>Number(p.ovr)){
-   const chance=coach?.08+stars*.105:.025;
+   const chance=coach?.03+stars*.055:.025;
    if(Math.random()<chance){
     const eligible=attributes.filter(key=>Number.isFinite(Number(p[key]))&&Number(p[key])<99);
     if(eligible.length){const key=eligible[Math.floor(Math.random()*eligible.length)];p[key]=Math.min(99,Number(p[key])+1);p.ovr=Math.min(Number(p.potential),Number(p.ovr)+1);p.lastDevelopment='growth'}
@@ -1788,13 +1789,11 @@ function advanceStaffToDate(from,to){
  let cursor=fy*12+fm-1,target=ty*12+tm-1;
  while(cursor<target){
   cursor++;
+  if(cursor%12===0)S.players.forEach(p=>{if(!p.birthDate&&Number.isFinite(Number(p.age)))p.age=Number(p.age)+1});
   const coach=S.developmentCoach;
-  if(!coach)continue;
-  const payroll=(Number(coach.salary)||0)/12;
-  S.cash=Number(S.cash||0)-payroll;S.expenses=(Number(S.expenses)||0)+payroll;
+  if(coach){const payroll=(Number(coach.salary)||0)/12;S.cash=Number(S.cash||0)-payroll;S.expenses=(Number(S.expenses)||0)+payroll}
   processDevelopmentMonth();
-  coach.contractMonths=Math.max(0,(Number(coach.contractMonths)||0)-1);
-  if(coach.contractMonths===0){S.developmentCoach=null;S.results=S.results||[];S.results.unshift({text:'Завершился контракт тренера по развитию '+coach.name+'. Клубу необходимо найти нового специалиста.',date:to})}
+  if(coach){coach.contractMonths=Math.max(0,(Number(coach.contractMonths)||0)-1);if(coach.contractMonths===0){S.developmentCoach=null;S.results=S.results||[];S.results.unshift({text:'Завершился контракт тренера по развитию '+coach.name+'. Клубу необходимо найти нового специалиста.',date:to})}}
  }
 }
 

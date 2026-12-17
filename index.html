@@ -1180,7 +1180,7 @@ body.staff-modal-open{overflow:hidden}
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.140</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.141</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
       <section id="ihsDebugPanel" class="menu-debug-panel" style="display:none" aria-label="Диагностика игры"><div class="menu-debug-head"><b>Диагностика игры</b><div><button id="ihsDebugCopy" type="button">Скопировать отчёт</button><button id="ihsDebugClear" type="button">Очистить</button></div></div><div id="ihsDebugMeta">Сбор ошибок включён.</div><div id="ihsDebugList"><div>Ошибок пока нет.</div></div></section>
       <h1 class="start-title">Твой клуб.<br>Твоя история.</h1>
       <p class="start-subtitle">Управляй командой КХЛ, принимай решения и веди свой клуб к Кубку Гагарина.</p>
@@ -1211,7 +1211,7 @@ body.staff-modal-open{overflow:hidden}
       <div class="settings-option"><div><b>Резервная копия</b><small>Скачать все карьеры и настройки в файл</small></div><button class="settings-theme-button" id="settingsBackupExport">Экспорт</button></div>
       <div class="settings-option"><div><b>Восстановить копию</b><small>Импортировать ранее созданный файл</small></div><button class="settings-theme-button" id="settingsBackupImport">Импорт</button></div><input id="settingsBackupFile" type="file" accept="application/json,.json" hidden></div>
       <div class="settings-group"><div class="settings-group-title">О ПРИЛОЖЕНИИ</div>
-      <div class="settings-option"><div><b>Idle Hockey Simulator</b><small>Текущая версия приложения</small></div><span class="settings-version">3.140</span></div>
+      <div class="settings-option"><div><b>Idle Hockey Simulator</b><small>Текущая версия приложения</small></div><span class="settings-version">3.141</span></div>
       <div class="settings-option"><div><b>Проверить обновления</b><small>Проверить наличие новой версии игры</small></div><button class="settings-theme-button" id="settingsCheckUpdate">Проверить</button></div>
       <div class="settings-option"><div><b>Журнал изменений</b><small>Что нового в этой версии</small></div><button class="settings-theme-button" id="settingsChangelog">Открыть</button></div>
       <div class="settings-option"><div><b>Диагностика</b><small>Посмотреть ошибки игры</small></div><button class="settings-theme-button" id="settingsDiagnostics">Открыть</button></div>
@@ -2276,7 +2276,7 @@ document.querySelectorAll('[data-match-tab]').forEach(b=>b.onclick=()=>{try{docu
 $('matchDayPane').hidden=false;$('matchCurrentPane').hidden=true;$('matchTablePane').hidden=true;$('matchCupPane').hidden=true;
 const debugToggle=$('ihsDebugToggle'),debugPanel=$('ihsDebugPanel'),debugCopy=$('ihsDebugCopy'),debugClear=$('ihsDebugClear');
 ihsDebugUpdate();
-(function initExtendedSettings(){const root=document.documentElement,$=id=>document.getElementById(id),read=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},write=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};const theme=$('settingsThemeSelect'),compact=$('settingsCompact'),motion=$('settingsReducedMotion'),speed=$('settingsMatchSpeed'),vibration=$('settingsVibration'),sound=$('settingsSounds');const clockFormat=$('settingsClockFormat');if(clockFormat){clockFormat.value=read('ihs-clock-format','24');clockFormat.addEventListener('change',()=>{write('ihs-clock-format',clockFormat.value);updateMoscowClock()})}function applyTheme(choice,store=true){root.dataset.theme=choice==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):choice;if(theme)theme.value=choice;if(store)write('ihs-theme',choice)}applyTheme(read('ihs-theme','dark'),false);theme?.addEventListener('change',()=>applyTheme(theme.value));window.matchMedia?.('(prefers-color-scheme: light)').addEventListener?.('change',()=>{if(read('ihs-theme','dark')==='auto')applyTheme('auto',false)});function flag(el,key,cls,def){const v=read(key,def?'true':'false')==='true';if(el)el.checked=v;root.classList.toggle(cls,v);el?.addEventListener('change',()=>{write(key,el.checked);root.classList.toggle(cls,el.checked)})}flag(compact,'ihs-compact-ui','ihs-compact-ui',false);flag(motion,'ihs-reduced-motion','ihs-reduced-motion',false);if(speed){speed.value=read('ihs-match-speed','1');speed.addEventListener('change',()=>{write('ihs-match-speed',speed.value);if(typeof S!=='undefined'&&S.match&&!S.match.done)ensureMatchTimer();toast('Скорость симуляции изменена')})}if(vibration){vibration.checked=read('ihs-vibration','true')!=='false';vibration.addEventListener('change',()=>write('ihs-vibration',vibration.checked))}if(sound){sound.checked=read('ihs-sounds','true')!=='false';sound.addEventListener('change',()=>{write('ihs-sounds',sound.checked);if(sound.checked){ihsAudio();ihsPlaySound('tap')}})}const ex=$('settingsBackupExport'),im=$('settingsBackupImport'),file=$('settingsBackupFile');ex?.addEventListener('click',()=>{try{const keys=['ihs-theme','ihs-push-enabled','ihs-compact-ui','ihs-reduced-motion','ihs-match-speed','ihs-vibration','ihs-clock-format','ihs-phone-wallpaper','ihs-sounds'],settings={};keys.forEach(k=>settings[k]=read(k,null));const payload={format:'idle-hockey-backup',version:1,createdAt:new Date().toISOString(),save:localStorage.getItem('ihs-save'),careers:localStorage.getItem('ihs-careers'),settings};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='idle-hockey-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Резервная копия подготовлена')}catch(e){toast('Не удалось создать копию')}});im?.addEventListener('click',()=>file?.click());file?.addEventListener('change',async()=>{const f=file.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.format!=='idle-hockey-backup'||d.version!==1||(!d.save&&!d.careers))throw Error();if(!confirm('Восстановить копию? Текущие сохранения будут заменены. Сначала рекомендуется скачать резервную копию текущей игры.'))return;if(d.save)localStorage.setItem('ihs-save',d.save);if(d.careers)localStorage.setItem('ihs-careers',d.careers);Object.entries(d.settings||{}).forEach(([k,v])=>{if(k.startsWith('ihs-')&&v!==null)localStorage.setItem(k,String(v))});toast('Копия восстановлена. Перезапускаю игру…');setTimeout(()=>location.reload(),500)}catch(e){toast('Файл не распознан или повреждён')}finally{file.value=''}});$('settingsCheckUpdate')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Проверяю…';try{const reg=await navigator.serviceWorker?.getRegistration('./');if(reg)await reg.update();toast('Проверка завершена. Обновление установится автоматически, если доступно.')}catch(e){toast('Не удалось проверить обновления')}finally{b.disabled=false;b.textContent='Проверить'}});$('settingsChangelog')?.addEventListener('click',()=>alert('Версия 3.140\\n\\n• Исправлена ошибка JavaScript, блокировавшая запуск интерфейса и обработчики кнопок.\\n• Восстановлена обработка нажатий в стартовом меню и загрузка сохранённой карьеры.\\n• Исправлена прокрутка писем скаута: список игроков полностью доступен на экране телефона.\\n• Добавлен скаут молодёжной академии: поиск игроков 14–20 лет и ежемесячные отчёты с решениями о подписании.\\n• Отключены все звуки матча. Оставлен только более громкий щелчок интерфейса.\\n• Автоматическая, светлая и тёмная тема.\\n• Компактный интерфейс и уменьшение анимаций.\\n• Формат часов и скорость симуляции матча.\\n• Вибрация после завершения матча.\\n• Резервное копирование и восстановление карьер.\\n• Проверка обновлений и диагностика.'));$('settingsDiagnostics')?.addEventListener('click',()=>{$('settingsBackButton')?.click();const p=$('ihsDebugPanel'),t=$('ihsDebugToggle');if(p){p.style.display='block';t?.setAttribute('aria-expanded','true');const l=t?.querySelector('[data-debug-label]');if(l)l.textContent='Скрыть';p.scrollIntoView({behavior:'smooth',block:'center'})}});$('settingsReset')?.addEventListener('click',()=>{if(!confirm('Сбросить настройки интерфейса и игрового процесса? Карьеры останутся.'))return;['ihs-theme','ihs-compact-ui','ihs-reduced-motion','ihs-match-speed','ihs-vibration','ihs-clock-format','ihs-sounds'].forEach(k=>localStorage.removeItem(k));applyTheme('dark');if(compact){compact.checked=false;root.classList.remove('ihs-compact-ui')}if(motion){motion.checked=false;root.classList.remove('ihs-reduced-motion')}if(speed)speed.value='1';if(clockFormat){clockFormat.value='24';write('ihs-clock-format','24');updateMoscowClock()}if(vibration)vibration.checked=true;write('ihs-vibration','true');if(sound)sound.checked=true;write('ihs-sounds','true');toast('Настройки сброшены')})})();
+(function initExtendedSettings(){const root=document.documentElement,$=id=>document.getElementById(id),read=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},write=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};const theme=$('settingsThemeSelect'),compact=$('settingsCompact'),motion=$('settingsReducedMotion'),speed=$('settingsMatchSpeed'),vibration=$('settingsVibration'),sound=$('settingsSounds');const clockFormat=$('settingsClockFormat');if(clockFormat){clockFormat.value=read('ihs-clock-format','24');clockFormat.addEventListener('change',()=>{write('ihs-clock-format',clockFormat.value);updateMoscowClock()})}function applyTheme(choice,store=true){root.dataset.theme=choice==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):choice;if(theme)theme.value=choice;if(store)write('ihs-theme',choice)}applyTheme(read('ihs-theme','dark'),false);theme?.addEventListener('change',()=>applyTheme(theme.value));window.matchMedia?.('(prefers-color-scheme: light)').addEventListener?.('change',()=>{if(read('ihs-theme','dark')==='auto')applyTheme('auto',false)});function flag(el,key,cls,def){const v=read(key,def?'true':'false')==='true';if(el)el.checked=v;root.classList.toggle(cls,v);el?.addEventListener('change',()=>{write(key,el.checked);root.classList.toggle(cls,el.checked)})}flag(compact,'ihs-compact-ui','ihs-compact-ui',false);flag(motion,'ihs-reduced-motion','ihs-reduced-motion',false);if(speed){speed.value=read('ihs-match-speed','1');speed.addEventListener('change',()=>{write('ihs-match-speed',speed.value);if(typeof S!=='undefined'&&S.match&&!S.match.done)ensureMatchTimer();toast('Скорость симуляции изменена')})}if(vibration){vibration.checked=read('ihs-vibration','true')!=='false';vibration.addEventListener('change',()=>write('ihs-vibration',vibration.checked))}if(sound){sound.checked=read('ihs-sounds','true')!=='false';sound.addEventListener('change',()=>{write('ihs-sounds',sound.checked);if(sound.checked){ihsAudio();ihsPlaySound('tap')}})}const ex=$('settingsBackupExport'),im=$('settingsBackupImport'),file=$('settingsBackupFile');ex?.addEventListener('click',()=>{try{const keys=['ihs-theme','ihs-push-enabled','ihs-compact-ui','ihs-reduced-motion','ihs-match-speed','ihs-vibration','ihs-clock-format','ihs-phone-wallpaper','ihs-sounds'],settings={};keys.forEach(k=>settings[k]=read(k,null));const payload={format:'idle-hockey-backup',version:1,createdAt:new Date().toISOString(),save:localStorage.getItem('ihs-save'),careers:localStorage.getItem('ihs-careers'),settings};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='idle-hockey-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Резервная копия подготовлена')}catch(e){toast('Не удалось создать копию')}});im?.addEventListener('click',()=>file?.click());file?.addEventListener('change',async()=>{const f=file.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.format!=='idle-hockey-backup'||d.version!==1||(!d.save&&!d.careers))throw Error();if(!confirm('Восстановить копию? Текущие сохранения будут заменены. Сначала рекомендуется скачать резервную копию текущей игры.'))return;if(d.save)localStorage.setItem('ihs-save',d.save);if(d.careers)localStorage.setItem('ihs-careers',d.careers);Object.entries(d.settings||{}).forEach(([k,v])=>{if(k.startsWith('ihs-')&&v!==null)localStorage.setItem(k,String(v))});toast('Копия восстановлена. Перезапускаю игру…');setTimeout(()=>location.reload(),500)}catch(e){toast('Файл не распознан или повреждён')}finally{file.value=''}});$('settingsCheckUpdate')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Проверяю…';try{const reg=await navigator.serviceWorker?.getRegistration('./');if(reg)await reg.update();toast('Проверка завершена. Обновление установится автоматически, если доступно.')}catch(e){toast('Не удалось проверить обновления')}finally{b.disabled=false;b.textContent='Проверить'}});$('settingsChangelog')?.addEventListener('click',()=>alert('Версия 3.141\\n\\n• Исправлена ошибка JavaScript, блокировавшая запуск интерфейса и обработчики кнопок.\\n• Восстановлена обработка нажатий в стартовом меню и загрузка сохранённой карьеры.\\n• Исправлена прокрутка писем скаута: список игроков полностью доступен на экране телефона.\\n• Добавлен скаут молодёжной академии: поиск игроков 14–20 лет и ежемесячные отчёты с решениями о подписании.\\n• Отключены все звуки матча. Оставлен только более громкий щелчок интерфейса.\\n• Автоматическая, светлая и тёмная тема.\\n• Компактный интерфейс и уменьшение анимаций.\\n• Формат часов и скорость симуляции матча.\\n• Вибрация после завершения матча.\\n• Резервное копирование и восстановление карьер.\\n• Проверка обновлений и диагностика.'));$('settingsDiagnostics')?.addEventListener('click',()=>{$('settingsBackButton')?.click();const p=$('ihsDebugPanel'),t=$('ihsDebugToggle');if(p){p.style.display='block';t?.setAttribute('aria-expanded','true');const l=t?.querySelector('[data-debug-label]');if(l)l.textContent='Скрыть';p.scrollIntoView({behavior:'smooth',block:'center'})}});$('settingsReset')?.addEventListener('click',()=>{if(!confirm('Сбросить настройки интерфейса и игрового процесса? Карьеры останутся.'))return;['ihs-theme','ihs-compact-ui','ihs-reduced-motion','ihs-match-speed','ihs-vibration','ihs-clock-format','ihs-sounds'].forEach(k=>localStorage.removeItem(k));applyTheme('dark');if(compact){compact.checked=false;root.classList.remove('ihs-compact-ui')}if(motion){motion.checked=false;root.classList.remove('ihs-reduced-motion')}if(speed)speed.value='1';if(clockFormat){clockFormat.value='24';write('ihs-clock-format','24');updateMoscowClock()}if(vibration)vibration.checked=true;write('ihs-vibration','true');if(sound)sound.checked=true;write('ihs-sounds','true');toast('Настройки сброшены')})})();
 (function initIhsPushSettings(){
  const prefKey='ihs-push-enabled';
  const toggle=document.getElementById('settingsPushEnabled');
@@ -2816,4 +2816,75 @@ body:has(#phone.screen.active) #phone .coach-device{transform:translateY(10px)!i
 @media(prefers-reduced-motion:no-preference){#playerProfileModal .academy-profile-portrait-wrap{animation:academyPortraitIn .55s cubic-bezier(.2,.8,.2,1) both}#playerProfileModal .academy-profile-footer-card{animation:academyCardIn .6s .08s both}}
 @keyframes academyPortraitIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes academyCardIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+</style>
+<style id="coaching-buttons-liquid-glass-v3141">
+/* One coherent Liquid Glass button system for the coaching department and its market sheet. */
+#rosterTrainingPane .staff-actions button,
+#rosterTrainingPane .staff-terminate,
+#rosterTrainingPane .staff-add-button,
+#developmentCoachModal .staff-actions button,
+#developmentCoachModal .staff-modal-close{
+ appearance:none!important;
+ -webkit-appearance:none!important;
+ min-height:44px!important;
+ border:1px solid rgba(205,224,246,.2)!important;
+ border-radius:15px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.055))!important;
+ color:#f2f6fc!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 7px 18px rgba(0,0,0,.2)!important;
+ backdrop-filter:blur(20px) saturate(155%)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(155%)!important;
+ font:700 12px/1.2 inherit!important;
+ letter-spacing:.01em!important;
+ text-shadow:0 1px 8px rgba(0,0,0,.18);
+ transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease!important;
+}
+#rosterTrainingPane .staff-actions button,
+#developmentCoachModal .staff-actions button{flex:1 1 auto!important;padding:12px 15px!important}
+#rosterTrainingPane .staff-add-button{
+ display:grid!important;place-items:center!important;
+ min-width:54px!important;min-height:54px!important;
+ border-radius:18px!important;
+ background:linear-gradient(145deg,rgba(223,185,139,.24),rgba(255,255,255,.07))!important;
+ border-color:rgba(232,196,151,.36)!important;
+ color:#f4d6ad!important;font-size:25px!important;
+}
+#rosterTrainingPane .staff-terminate{
+ flex:0 0 auto!important;min-width:76px!important;
+ padding:10px 14px!important;
+ background:linear-gradient(145deg,rgba(224,105,105,.2),rgba(255,255,255,.045))!important;
+ border-color:rgba(245,139,139,.3)!important;color:#ffc1c1!important;
+}
+#developmentCoachModal .staff-modal-close{
+ display:grid!important;place-items:center!important;
+ min-width:42px!important;min-height:42px!important;
+ padding:0!important;border-radius:50%!important;font-size:22px!important;
+}
+#developmentCoachModal .staff-actions select{
+ min-height:44px!important;padding:10px 13px!important;
+ border:1px solid rgba(205,224,246,.19)!important;border-radius:14px!important;
+ background:rgba(255,255,255,.075)!important;color:#f2f6fc!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;
+ backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+#developmentCoachModal .staff-actions select option{background:#172333;color:#f2f6fc}
+#rosterTrainingPane .staff-actions button:active,
+#rosterTrainingPane .staff-add-button:active,
+#rosterTrainingPane .staff-terminate:active,
+#developmentCoachModal .staff-actions button:active,
+#developmentCoachModal .staff-modal-close:active{transform:scale(.97)!important}
+@media(hover:hover){
+ #rosterTrainingPane .staff-actions button:hover,
+ #rosterTrainingPane .staff-add-button:hover,
+ #developmentCoachModal .staff-actions button:hover{border-color:rgba(220,237,255,.38)!important;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.08))!important}
+}
+#rosterTrainingPane .staff-actions button:focus-visible,
+#rosterTrainingPane .staff-add-button:focus-visible,
+#developmentCoachModal .staff-actions button:focus-visible,
+#developmentCoachModal .staff-modal-close:focus-visible{outline:2px solid rgba(157,202,255,.85)!important;outline-offset:3px!important}
+@media(max-width:390px){
+ #rosterTrainingPane .staff-actions{gap:7px!important}
+ #rosterTrainingPane .staff-actions button{padding:11px 9px!important;font-size:11px!important}
+ #rosterTrainingPane .staff-terminate{min-width:68px!important;padding:9px 10px!important}
+}
 </style>

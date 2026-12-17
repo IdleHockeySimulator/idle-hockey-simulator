@@ -886,7 +886,34 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
     </div>
    </div>
    <div class="phone-app-view" id="phoneTasksPane" hidden><div class="phone-app-header"><button class="phone-back-home" data-phone-tab="home">‹</button><div><small>ПЛАНИРОВЩИК</small><h3>Задачи</h3></div><span class="phone-app-header-icon app-tasks">✓</span></div><div class="phone-app-content"><div class="phone-section-title"><b>Рабочий день</b><span class="phone-date-pill" id="phoneDayLabel">День 1</span></div><div id="phoneTasksList"></div></div></div>
-   <div class="phone-app-view telegram-view" id="phoneChatsPane" hidden><div class="telegram-topbar"><button class="phone-back-home" data-phone-tab="home">‹</button><h3>Сообщения</h3></div><div class="telegram-search"><span>⌕</span><input id="phoneChatSearch" placeholder="Поиск" aria-label="Поиск чатов"></div><div class="phone-app-content telegram-content" id="phoneChatList"></div><section id="phoneChatThread" hidden><div class="phone-thread-head"><button id="phoneChatBack">‹</button><b id="phoneChatTitle">Диалог</b></div><div id="phoneChatMessages" class="phone-thread-messages"></div><div id="phoneChatChoices" class="phone-chat-choices"></div></section></div>
+   <div class="phone-app-view telegram-view" id="phoneChatsPane" hidden>
+ <div class="telegram-topbar">
+  <button class="telegram-edit" type="button" aria-label="Изменить">Изм.</button>
+  <div class="telegram-title">Чаты</div>
+  <button class="telegram-top-action" type="button" aria-label="Новая группа">⊕</button>
+  <button class="telegram-compose" id="phoneChatCompose" type="button" aria-label="Новое сообщение">✎</button>
+ </div>
+ <div class="telegram-search"><span>⌕</span><input id="phoneChatSearch" placeholder="Поиск" aria-label="Поиск чатов"></div>
+ <div class="telegram-folders"><span class="active">Все чаты</span><span>Личные</span><span>Команда</span><span>Клуб</span></div>
+ <div class="phone-app-content telegram-content" id="phoneChatList"></div>
+ <section id="phoneChatThread" hidden>
+  <div class="phone-thread-head">
+   <button id="phoneChatBack" aria-label="Назад">‹</button>
+   <span class="thread-avatar" id="phoneChatAvatar">🏒</span>
+   <div class="thread-title-copy"><b id="phoneChatTitle">Диалог</b><small>был(а) недавно</small></div>
+   <button class="thread-action" type="button" aria-label="Позвонить">⌕</button>
+  </div>
+  <div id="phoneChatMessages" class="phone-thread-messages"></div>
+  <div class="telegram-compose-area">
+   <div id="phoneChatChoices" class="phone-chat-choices"></div>
+   <form id="phoneChatComposer" class="telegram-message-form">
+    <button class="telegram-attach" type="button" aria-label="Прикрепить">⌁</button>
+    <input id="phoneChatInput" autocomplete="off" maxlength="500" placeholder="Сообщение" aria-label="Сообщение">
+    <button class="telegram-send" type="submit" aria-label="Отправить">➤</button>
+   </form>
+  </div>
+ </section>
+</div>
    <div class="phone-app-view ios-settings-view" id="phoneSettingsPane" hidden>
     <div class="ios-settings-top"><button class="phone-back-home" data-phone-tab="home">‹</button><div><small>APPLE ID</small><h3>Настройки</h3></div></div>
     <div class="ios-settings-profile"><span>🏒</span><div><b id="settingsCoachName">Главный тренер</b><small>Аккаунт тренера</small></div><i>›</i></div>
@@ -920,7 +947,7 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.120</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.121</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
       <section id="ihsDebugPanel" class="menu-debug-panel" style="display:none" aria-label="Диагностика игры"><div class="menu-debug-head"><b>Диагностика игры</b><div><button id="ihsDebugCopy" type="button">Скопировать отчёт</button><button id="ihsDebugClear" type="button">Очистить</button></div></div><div id="ihsDebugMeta">Сбор ошибок включён.</div><div id="ihsDebugList"><div>Ошибок пока нет.</div></div></section>
       <h1 class="start-title">Твой клуб.<br>Твоя история.</h1>
       <p class="start-subtitle">Управляй командой КХЛ, принимай решения и веди свой клуб к Кубку Гагарина.</p>
@@ -951,7 +978,7 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
       <div class="settings-option"><div><b>Резервная копия</b><small>Скачать все карьеры и настройки в файл</small></div><button class="settings-theme-button" id="settingsBackupExport">Экспорт</button></div>
       <div class="settings-option"><div><b>Восстановить копию</b><small>Импортировать ранее созданный файл</small></div><button class="settings-theme-button" id="settingsBackupImport">Импорт</button></div><input id="settingsBackupFile" type="file" accept="application/json,.json" hidden></div>
       <div class="settings-group"><div class="settings-group-title">О ПРИЛОЖЕНИИ</div>
-      <div class="settings-option"><div><b>Idle Hockey Simulator</b><small>Текущая версия приложения</small></div><span class="settings-version">3.120</span></div>
+      <div class="settings-option"><div><b>Idle Hockey Simulator</b><small>Текущая версия приложения</small></div><span class="settings-version">3.121</span></div>
       <div class="settings-option"><div><b>Проверить обновления</b><small>Проверить наличие новой версии игры</small></div><button class="settings-theme-button" id="settingsCheckUpdate">Проверить</button></div>
       <div class="settings-option"><div><b>Журнал изменений</b><small>Что нового в этой версии</small></div><button class="settings-theme-button" id="settingsChangelog">Открыть</button></div>
       <div class="settings-option"><div><b>Диагностика</b><small>Посмотреть ошибки игры</small></div><button class="settings-theme-button" id="settingsDiagnostics">Открыть</button></div>
@@ -1241,10 +1268,13 @@ function phoneRenderChats(){
  const defs=phoneChatDefinitions(),search=($('phoneChatSearch')?.value||'').trim().toLocaleLowerCase('ru');
  if(phoneOpenChat){
   const d=defs.find(x=>x.id===phoneOpenChat)||defs[0],rows=phoneMessagesForChat(d.id);
-  list.hidden=true;thread.hidden=false;$('phoneChatTitle').textContent=d.name;
+  list.hidden=true;thread.hidden=false;
+  $('phoneChatTitle').textContent=d.name;
+  $('phoneChatAvatar').textContent=d.avatar;
   let previousDate=null;
-  $('phoneChatMessages').innerHTML=rows.map(m=>{const date=String(m.date||phoneDayStamp()),separator=date!==previousDate?(previousDate=date,'<div class="phone-chat-date"><span>'+phoneEscape(date)+'</span></div>'):'';
-   return separator+'<article class="phone-bubble '+(m.outgoing?'outgoing':'incoming')+'"><p>'+phoneEscape(m.message||m.title)+'</p><time>'+phoneEscape(phoneMessageTime(m))+'</time></article>'
+  $('phoneChatMessages').innerHTML=rows.map(m=>{
+   const date=String(m.date||phoneDayStamp()),separator=date!==previousDate?(previousDate=date,'<div class="phone-chat-date"><span>'+phoneEscape(date)+'</span></div>'):'';
+   return separator+'<article class="phone-bubble '+(m.outgoing?'outgoing':'incoming')+'"><p>'+phoneEscape(m.message||m.title)+'</p><time>'+phoneEscape(phoneMessageTime(m))+(m.outgoing?' <span class="telegram-check">✓✓</span>':'')+'</time></article>'
   }).join('')||'<div class="phone-chat-empty">Начало переписки</div>';
   const choices=$('phoneChatChoices');if(choices)choices.innerHTML=d.choices.map((x,i)=>'<button class="phone-chat-choice" data-chat-choice="'+i+'">'+phoneEscape(x[0])+'</button>').join('');
   const box=$('phoneChatMessages');box.scrollTop=box.scrollHeight;
@@ -1252,7 +1282,7 @@ function phoneRenderChats(){
   thread.hidden=true;list.hidden=false;
   list.innerHTML=defs.filter(d=>d.name.toLocaleLowerCase('ru').includes(search)).map(d=>{
    const rows=phoneMessagesForChat(d.id),last=rows[rows.length-1],unread=rows.filter(m=>!m.read&&!m.outgoing).length;
-   return '<button class="phone-chat phone-chat-row" data-open-chat="'+d.id+'"><span class="phone-chat-avatar">'+d.avatar+'</span><span class="phone-chat-copy"><span class="phone-chat-top"><b>'+d.name+'</b><time>'+(last?phoneEscape(last.date):'')+'</time></span><p>'+phoneEscape(last?(last.message||last.title):'Нет сообщений')+'</p></span>'+(unread?'<i class="phone-unread-count">'+unread+'</i>':'')+'</button>'
+   return '<button class="phone-chat phone-chat-row" data-open-chat="'+d.id+'"><span class="phone-chat-avatar">'+d.avatar+'</span><span class="phone-chat-copy"><span class="phone-chat-top"><b>'+d.name+'</b><time>'+(last?phoneEscape(last.time||last.date):'')+'</time></span><p>'+phoneEscape(last?(last.message||last.title):'Нет сообщений')+'</p></span>'+(unread?'<i class="phone-unread-count">'+unread+'</i>':'')+'</button>'
   }).join('')||'<div class="phone-chat-empty">Чаты не найдены</div>';
  }
 }
@@ -1281,6 +1311,8 @@ $('phoneAppClose')?.addEventListener('click',()=>{phoneOpenChat=null;phoneOpenMa
 
 $('phoneChatSearch')?.addEventListener('input',phoneRenderChats);
 $('phoneChatChoices')?.addEventListener('click',e=>{const b=e.target.closest('[data-chat-choice]');if(b)phoneSendChat(Number(b.dataset.chatChoice))});
+$('phoneChatComposer')?.addEventListener('submit',e=>{e.preventDefault();const input=$('phoneChatInput'),message=input?.value.trim();if(!message||!phoneOpenChat)return;const time=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());S.careerSystem.messages.unshift({id:phoneId('msg'),title:'Сообщение',message,from:S.coach?.name||'Главный тренер',date:phoneDayStamp(),time,read:true,outgoing:true,chatId:phoneOpenChat});if(S.careerSystem.messages.length>60)S.careerSystem.messages.length=60;input.value='';persistState();phoneRenderChats();phoneRenderBadges()});
+$('phoneChatCompose')?.addEventListener('click',()=>{phoneOpenChat=null;const input=$('phoneChatSearch');if(input)input.focus();toast('Выбери собеседника из списка чатов')});
 $('phoneMailBack')?.addEventListener('click',()=>{phoneOpenMail=null;phoneRenderMail()});
 $('phoneMailCompose')?.addEventListener('click',()=>{phoneOpenMail=null;$('phoneMailList').hidden=true;$('phoneMailDetail').hidden=true;$('phoneMailComposer').hidden=false});
 $('phoneMailCancel')?.addEventListener('click',()=>phoneRenderMail());
@@ -1820,7 +1852,7 @@ document.querySelectorAll('[data-match-tab]').forEach(b=>b.onclick=()=>{try{docu
 $('matchDayPane').hidden=false;$('matchCurrentPane').hidden=true;$('matchTablePane').hidden=true;$('matchCupPane').hidden=true;
 const debugToggle=$('ihsDebugToggle'),debugPanel=$('ihsDebugPanel'),debugCopy=$('ihsDebugCopy'),debugClear=$('ihsDebugClear');
 ihsDebugUpdate();
-(function initExtendedSettings(){const root=document.documentElement,$=id=>document.getElementById(id),read=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},write=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};const theme=$('settingsThemeSelect'),compact=$('settingsCompact'),motion=$('settingsReducedMotion'),speed=$('settingsMatchSpeed'),vibration=$('settingsVibration'),sound=$('settingsSounds');const clockFormat=$('settingsClockFormat');if(clockFormat){clockFormat.value=read('ihs-clock-format','24');clockFormat.addEventListener('change',()=>{write('ihs-clock-format',clockFormat.value);updateMoscowClock()})}function applyTheme(choice,store=true){root.dataset.theme=choice==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):choice;if(theme)theme.value=choice;if(store)write('ihs-theme',choice)}applyTheme(read('ihs-theme','dark'),false);theme?.addEventListener('change',()=>applyTheme(theme.value));window.matchMedia?.('(prefers-color-scheme: light)').addEventListener?.('change',()=>{if(read('ihs-theme','dark')==='auto')applyTheme('auto',false)});function flag(el,key,cls,def){const v=read(key,def?'true':'false')==='true';if(el)el.checked=v;root.classList.toggle(cls,v);el?.addEventListener('change',()=>{write(key,el.checked);root.classList.toggle(cls,el.checked)})}flag(compact,'ihs-compact-ui','ihs-compact-ui',false);flag(motion,'ihs-reduced-motion','ihs-reduced-motion',false);if(speed){speed.value=read('ihs-match-speed','1');speed.addEventListener('change',()=>{write('ihs-match-speed',speed.value);if(typeof S!=='undefined'&&S.match&&!S.match.done)ensureMatchTimer();toast('Скорость симуляции изменена')})}if(vibration){vibration.checked=read('ihs-vibration','true')!=='false';vibration.addEventListener('change',()=>write('ihs-vibration',vibration.checked))}if(sound){sound.checked=read('ihs-sounds','true')!=='false';sound.addEventListener('change',()=>{write('ihs-sounds',sound.checked);if(sound.checked){ihsAudio();ihsPlaySound('tap')}})}const ex=$('settingsBackupExport'),im=$('settingsBackupImport'),file=$('settingsBackupFile');ex?.addEventListener('click',()=>{try{const keys=['ihs-theme','ihs-push-enabled','ihs-compact-ui','ihs-reduced-motion','ihs-match-speed','ihs-vibration','ihs-clock-format','ihs-phone-wallpaper','ihs-sounds'],settings={};keys.forEach(k=>settings[k]=read(k,null));const payload={format:'idle-hockey-backup',version:1,createdAt:new Date().toISOString(),save:localStorage.getItem('ihs-save'),careers:localStorage.getItem('ihs-careers'),settings};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='idle-hockey-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Резервная копия подготовлена')}catch(e){toast('Не удалось создать копию')}});im?.addEventListener('click',()=>file?.click());file?.addEventListener('change',async()=>{const f=file.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.format!=='idle-hockey-backup'||d.version!==1||(!d.save&&!d.careers))throw Error();if(!confirm('Восстановить копию? Текущие сохранения будут заменены. Сначала рекомендуется скачать резервную копию текущей игры.'))return;if(d.save)localStorage.setItem('ihs-save',d.save);if(d.careers)localStorage.setItem('ihs-careers',d.careers);Object.entries(d.settings||{}).forEach(([k,v])=>{if(k.startsWith('ihs-')&&v!==null)localStorage.setItem(k,String(v))});toast('Копия восстановлена. Перезапускаю игру…');setTimeout(()=>location.reload(),500)}catch(e){toast('Файл не распознан или повреждён')}finally{file.value=''}});$('settingsCheckUpdate')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Проверяю…';try{const reg=await navigator.serviceWorker?.getRegistration('./');if(reg)await reg.update();toast('Проверка завершена. Обновление установится автоматически, если доступно.')}catch(e){toast('Не удалось проверить обновления')}finally{b.disabled=false;b.textContent='Проверить'}});$('settingsChangelog')?.addEventListener('click',()=>alert('Версия 3.120\\n\\n• Отключены все звуки матча. Оставлен только более громкий щелчок интерфейса.\\n• Автоматическая, светлая и тёмная тема.\\n• Компактный интерфейс и уменьшение анимаций.\\n• Формат часов и скорость симуляции матча.\\n• Вибрация после завершения матча.\\n• Резервное копирование и восстановление карьер.\\n• Проверка обновлений и диагностика.'));$('settingsDiagnostics')?.addEventListener('click',()=>{$('settingsBackButton')?.click();const p=$('ihsDebugPanel'),t=$('ihsDebugToggle');if(p){p.style.display='block';t?.setAttribute('aria-expanded','true');const l=t?.querySelector('[data-debug-label]');if(l)l.textContent='Скрыть';p.scrollIntoView({behavior:'smooth',block:'center'})}});$('settingsReset')?.addEventListener('click',()=>{if(!confirm('Сбросить настройки интерфейса и игрового процесса? Карьеры останутся.'))return;['ihs-theme','ihs-compact-ui','ihs-reduced-motion','ihs-match-speed','ihs-vibration','ihs-clock-format','ihs-sounds'].forEach(k=>localStorage.removeItem(k));applyTheme('dark');if(compact){compact.checked=false;root.classList.remove('ihs-compact-ui')}if(motion){motion.checked=false;root.classList.remove('ihs-reduced-motion')}if(speed)speed.value='1';if(clockFormat){clockFormat.value='24';write('ihs-clock-format','24');updateMoscowClock()}if(vibration)vibration.checked=true;write('ihs-vibration','true');if(sound)sound.checked=true;write('ihs-sounds','true');toast('Настройки сброшены')})})();
+(function initExtendedSettings(){const root=document.documentElement,$=id=>document.getElementById(id),read=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},write=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};const theme=$('settingsThemeSelect'),compact=$('settingsCompact'),motion=$('settingsReducedMotion'),speed=$('settingsMatchSpeed'),vibration=$('settingsVibration'),sound=$('settingsSounds');const clockFormat=$('settingsClockFormat');if(clockFormat){clockFormat.value=read('ihs-clock-format','24');clockFormat.addEventListener('change',()=>{write('ihs-clock-format',clockFormat.value);updateMoscowClock()})}function applyTheme(choice,store=true){root.dataset.theme=choice==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):choice;if(theme)theme.value=choice;if(store)write('ihs-theme',choice)}applyTheme(read('ihs-theme','dark'),false);theme?.addEventListener('change',()=>applyTheme(theme.value));window.matchMedia?.('(prefers-color-scheme: light)').addEventListener?.('change',()=>{if(read('ihs-theme','dark')==='auto')applyTheme('auto',false)});function flag(el,key,cls,def){const v=read(key,def?'true':'false')==='true';if(el)el.checked=v;root.classList.toggle(cls,v);el?.addEventListener('change',()=>{write(key,el.checked);root.classList.toggle(cls,el.checked)})}flag(compact,'ihs-compact-ui','ihs-compact-ui',false);flag(motion,'ihs-reduced-motion','ihs-reduced-motion',false);if(speed){speed.value=read('ihs-match-speed','1');speed.addEventListener('change',()=>{write('ihs-match-speed',speed.value);if(typeof S!=='undefined'&&S.match&&!S.match.done)ensureMatchTimer();toast('Скорость симуляции изменена')})}if(vibration){vibration.checked=read('ihs-vibration','true')!=='false';vibration.addEventListener('change',()=>write('ihs-vibration',vibration.checked))}if(sound){sound.checked=read('ihs-sounds','true')!=='false';sound.addEventListener('change',()=>{write('ihs-sounds',sound.checked);if(sound.checked){ihsAudio();ihsPlaySound('tap')}})}const ex=$('settingsBackupExport'),im=$('settingsBackupImport'),file=$('settingsBackupFile');ex?.addEventListener('click',()=>{try{const keys=['ihs-theme','ihs-push-enabled','ihs-compact-ui','ihs-reduced-motion','ihs-match-speed','ihs-vibration','ihs-clock-format','ihs-phone-wallpaper','ihs-sounds'],settings={};keys.forEach(k=>settings[k]=read(k,null));const payload={format:'idle-hockey-backup',version:1,createdAt:new Date().toISOString(),save:localStorage.getItem('ihs-save'),careers:localStorage.getItem('ihs-careers'),settings};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='idle-hockey-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Резервная копия подготовлена')}catch(e){toast('Не удалось создать копию')}});im?.addEventListener('click',()=>file?.click());file?.addEventListener('change',async()=>{const f=file.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.format!=='idle-hockey-backup'||d.version!==1||(!d.save&&!d.careers))throw Error();if(!confirm('Восстановить копию? Текущие сохранения будут заменены. Сначала рекомендуется скачать резервную копию текущей игры.'))return;if(d.save)localStorage.setItem('ihs-save',d.save);if(d.careers)localStorage.setItem('ihs-careers',d.careers);Object.entries(d.settings||{}).forEach(([k,v])=>{if(k.startsWith('ihs-')&&v!==null)localStorage.setItem(k,String(v))});toast('Копия восстановлена. Перезапускаю игру…');setTimeout(()=>location.reload(),500)}catch(e){toast('Файл не распознан или повреждён')}finally{file.value=''}});$('settingsCheckUpdate')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Проверяю…';try{const reg=await navigator.serviceWorker?.getRegistration('./');if(reg)await reg.update();toast('Проверка завершена. Обновление установится автоматически, если доступно.')}catch(e){toast('Не удалось проверить обновления')}finally{b.disabled=false;b.textContent='Проверить'}});$('settingsChangelog')?.addEventListener('click',()=>alert('Версия 3.121\\n\\n• Отключены все звуки матча. Оставлен только более громкий щелчок интерфейса.\\n• Автоматическая, светлая и тёмная тема.\\n• Компактный интерфейс и уменьшение анимаций.\\n• Формат часов и скорость симуляции матча.\\n• Вибрация после завершения матча.\\n• Резервное копирование и восстановление карьер.\\n• Проверка обновлений и диагностика.'));$('settingsDiagnostics')?.addEventListener('click',()=>{$('settingsBackButton')?.click();const p=$('ihsDebugPanel'),t=$('ihsDebugToggle');if(p){p.style.display='block';t?.setAttribute('aria-expanded','true');const l=t?.querySelector('[data-debug-label]');if(l)l.textContent='Скрыть';p.scrollIntoView({behavior:'smooth',block:'center'})}});$('settingsReset')?.addEventListener('click',()=>{if(!confirm('Сбросить настройки интерфейса и игрового процесса? Карьеры останутся.'))return;['ihs-theme','ihs-compact-ui','ihs-reduced-motion','ihs-match-speed','ihs-vibration','ihs-clock-format','ihs-sounds'].forEach(k=>localStorage.removeItem(k));applyTheme('dark');if(compact){compact.checked=false;root.classList.remove('ihs-compact-ui')}if(motion){motion.checked=false;root.classList.remove('ihs-reduced-motion')}if(speed)speed.value='1';if(clockFormat){clockFormat.value='24';write('ihs-clock-format','24');updateMoscowClock()}if(vibration)vibration.checked=true;write('ihs-vibration','true');if(sound)sound.checked=true;write('ihs-sounds','true');toast('Настройки сброшены')})})();
 (function initIhsPushSettings(){
  const prefKey='ihs-push-enabled';
  const toggle=document.getElementById('settingsPushEnabled');
@@ -2002,7 +2034,57 @@ try{render()}catch(error){console.error('IHS initial render failed',error)}
  if(clear)clear.addEventListener('click',()=>{errors.length=0;try{if(typeof IHS_DEBUG_STATE!=='undefined')IHS_DEBUG_STATE.errors=[]}catch(e){}draw()});
  draw();
 })();
-</script></body></html>
+</script><style id="telegram-iphone-redesign">
+#phone .telegram-view{background:#000!important;color:#f5f5f7!important}
+#phone .telegram-topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:58px;padding:8px 14px!important;background:rgba(25,25,27,.96)!important;border:0!important}
+#phone .telegram-edit{border:0;border-radius:22px;padding:9px 13px;background:#303034;color:#f5f5f7;font-size:13px;font-weight:600}
+#phone .telegram-title{flex:1;text-align:center;font-size:20px;font-weight:750;letter-spacing:-.3px}
+#phone .telegram-top-action,#phone .telegram-compose{width:38px;height:38px;border:0;border-radius:50%;background:#303034;color:#f5f5f7;font-size:23px;display:grid;place-items:center}
+#phone .telegram-compose{background:#8e8e93;color:white;font-size:22px}
+#phone .telegram-search{height:38px;margin:5px 13px 10px;padding:0 12px!important;border-radius:12px!important;background:#2c2c2e!important;display:flex;align-items:center;gap:8px;color:#8e8e93!important}
+#phone .telegram-search span{font-size:21px}
+#phone .telegram-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:16px;text-align:left}
+#phone .telegram-search input::placeholder{color:#8e8e93}
+#phone .telegram-folders{display:flex;align-items:center;justify-content:space-around;gap:6px;padding:8px 9px 10px;border-bottom:1px solid #252528;color:#9b9ba1;font-size:11px;font-weight:650}
+#phone .telegram-folders span{padding:5px 8px;white-space:nowrap}
+#phone .telegram-folders .active{color:#fff;background:#353539;border-radius:15px}
+#phone .telegram-content{padding:0 12px 18px!important;background:#000!important}
+#phone .phone-chat-row{min-height:76px;display:flex;align-items:center;gap:12px;width:100%;padding:10px 0!important;border:0!important;border-bottom:1px solid #222226!important;border-radius:0!important;background:transparent!important;text-align:left}
+#phone .phone-chat-avatar{width:52px!important;height:52px!important;flex:0 0 52px!important;border-radius:50%!important;background:#343439!important;color:#fff!important;font-size:25px!important}
+#phone .phone-chat-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#phone .phone-chat-top{display:flex;align-items:center;gap:8px}
+#phone .phone-chat-top b{flex:1;min-width:0;color:#f5f5f7!important;font-size:15px!important;font-weight:700}
+#phone .phone-chat-top time{color:#8e8e93!important;font-size:11px!important;white-space:nowrap}
+#phone .phone-chat-copy p{margin:0!important;color:#a1a1a6!important;font-size:13px!important;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phone .phone-unread-count{min-width:21px;height:21px;padding:0 6px;border-radius:12px;background:#3995e9!important;color:#fff!important;font-size:11px;font-style:normal;display:grid;place-items:center}
+#phone #phoneChatThread{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;background:#000!important}
+#phone #phoneChatThread[hidden]{display:none!important}
+#phone .phone-thread-head{flex:0 0 auto;min-height:78px;padding:calc(42px + env(safe-area-inset-top)) 12px 9px!important;display:flex;align-items:center;gap:10px;background:rgba(27,27,29,.97)!important;border-bottom:1px solid #29292d!important}
+#phone .phone-thread-head>button:first-child{width:32px;height:32px;border:0;background:transparent!important;color:#2998f2!important;font-size:32px!important;line-height:1}
+#phone .thread-avatar{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:50%;background:#39393e;font-size:20px}
+#phone .thread-title-copy{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+#phone .thread-title-copy b{font-size:15px;color:#fff}
+#phone .thread-title-copy small{font-size:10px;color:#929298}
+#phone .thread-action{width:32px;height:32px;border:0;background:transparent;color:#2998f2;font-size:23px}
+#phone .phone-thread-messages{flex:1;min-height:0;height:auto!important;overflow-y:auto!important;display:flex;flex-direction:column;gap:7px;padding:13px 12px 18px!important;background:radial-gradient(ellipse at 30% 20%,#101114 0%,#050506 65%)!important}
+#phone .phone-chat-date{display:flex;justify-content:center;margin:10px 0}
+#phone .phone-chat-date span{padding:5px 11px;border-radius:14px;background:#333337;color:#fff;font-size:11px;font-weight:650}
+#phone .phone-bubble{max-width:84%;padding:8px 11px 6px;border-radius:17px;box-shadow:none!important}
+#phone .phone-bubble.incoming{align-self:flex-start;background:#242428!important;color:#fff!important;border-bottom-left-radius:5px}
+#phone .phone-bubble.outgoing{align-self:flex-end;background:#4b4b50!important;color:#fff!important;border-bottom-right-radius:5px}
+#phone .phone-bubble p{margin:0!important;font-size:15px!important;line-height:1.32;white-space:pre-wrap;overflow-wrap:anywhere}
+#phone .phone-bubble time{display:block;margin-top:4px;text-align:right;font-size:10px;color:#c5c5ca!important}
+#phone .telegram-check{color:#9bcfff;font-weight:800}
+#phone .telegram-compose-area{flex:0 0 auto;background:#101012;border-top:1px solid #242428;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#phone .phone-chat-choices{display:flex;gap:7px;overflow-x:auto;padding:8px 10px!important;border:0!important;background:transparent!important}
+#phone .phone-chat-choice{flex:none;width:auto;max-width:220px;padding:7px 10px;border:1px solid #45454b;border-radius:15px;background:#28282d;color:#e8e8eb;font-size:11px;white-space:nowrap}
+#phone .telegram-message-form{display:flex;align-items:center;gap:8px;padding:5px 10px 3px;background:#101012}
+#phone .telegram-attach{width:34px;height:36px;border:0;background:transparent;color:#d0d0d4;font-size:27px;transform:rotate(-35deg)}
+#phone .telegram-message-form input{flex:1;min-width:0;height:39px;padding:0 14px;border:1px solid #39393e;border-radius:22px;background:#202024;color:#fff;font-size:14px;outline:none}
+#phone .telegram-message-form input::placeholder{color:#8b8b92}
+#phone .telegram-send{width:36px;height:36px;border:0;border-radius:50%;background:#2998f2;color:#fff;font-size:19px}
+#phone .phone-chat-empty{padding:30px 12px;text-align:center;color:#8e8e98;font-size:13px}
+</style></body></html>
 <style>
 .sv-day-compact-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 2px 13px;margin-bottom:12px;border-bottom:1px solid #353535}.sv-day-club{display:flex;align-items:center;gap:9px;min-width:0}.sv-day-club>span{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;border-radius:50%;background:#242424;border:1px solid #555;overflow:hidden}.sv-day-club .club-badge{--badge-size:27px!important;width:27px;height:27px}.sv-day-club b{font-size:15px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv-day-compact-head time{font-size:15px;font-weight:850;font-variant-numeric:tabular-nums;color:#ddd}
 .sv-day-games{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.sv-day-match{padding:8px 9px;border-radius:12px}.sv-day-match-top{display:none}.sv-day-teams{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);gap:3px}.sv-day-team{gap:4px}.sv-day-team b{font-size:9px;line-height:1.15}.sv-day-logo{width:34px;height:34px;flex:0 0 34px;border-radius:50%}.sv-day-logo .club-badge{--badge-size:29px!important;width:29px;height:29px}.sv-day-time{font-size:11px}.sv-day-score{font-size:17px}.sv-day-center{gap:0}.sv-day-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.sv-day-actions .btn{min-height:44px;padding:8px 10px;font-size:11px}.sv-day-summary{margin:10px 2px 0;font-size:10px}

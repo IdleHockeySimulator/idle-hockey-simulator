@@ -1180,7 +1180,7 @@ body.staff-modal-open{overflow:hidden}
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.143</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.144</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
       <section id="ihsDebugPanel" class="menu-debug-panel" style="display:none" aria-label="Диагностика игры"><div class="menu-debug-head"><b>Диагностика игры</b><div><button id="ihsDebugCopy" type="button">Скопировать отчёт</button><button id="ihsDebugClear" type="button">Очистить</button></div></div><div id="ihsDebugMeta">Сбор ошибок включён.</div><div id="ihsDebugList"><div>Ошибок пока нет.</div></div></section>
       <h1 class="start-title">Твой клуб.<br>Твоя история.</h1>
       <p class="start-subtitle">Управляй командой КХЛ, принимай решения и веди свой клуб к Кубку Гагарина.</p>
@@ -1211,7 +1211,7 @@ body.staff-modal-open{overflow:hidden}
       <div class="settings-option"><div><b>Резервная копия</b><small>Скачать все карьеры и настройки в файл</small></div><button class="settings-theme-button" id="settingsBackupExport">Экспорт</button></div>
       <div class="settings-option"><div><b>Восстановить копию</b><small>Импортировать ранее созданный файл</small></div><button class="settings-theme-button" id="settingsBackupImport">Импорт</button></div><input id="settingsBackupFile" type="file" accept="application/json,.json" hidden></div>
       <div class="settings-group"><div class="settings-group-title">О ПРИЛОЖЕНИИ</div>
-      <div class="settings-option"><div><b>Idle Hockey Simulator</b><small>Текущая версия приложения</small></div><span class="settings-version">3.143</span></div>
+      <div class="settings-option"><div><b>Idle Hockey Simulator</b><small>Текущая версия приложения</small></div><span class="settings-version">3.144</span></div>
       <div class="settings-option"><div><b>Проверить обновления</b><small>Проверить наличие новой версии игры</small></div><button class="settings-theme-button" id="settingsCheckUpdate">Проверить</button></div>
       <div class="settings-option"><div><b>Журнал изменений</b><small>Что нового в этой версии</small></div><button class="settings-theme-button" id="settingsChangelog">Открыть</button></div>
       <div class="settings-option"><div><b>Диагностика</b><small>Посмотреть ошибки игры</small></div><button class="settings-theme-button" id="settingsDiagnostics">Открыть</button></div>
@@ -2707,7 +2707,17 @@ try{render()}catch(error){console.error('IHS initial render failed',error)}
 #phone #phoneMailPane .phone-mail-composer button[type=button]{background:rgba(255,255,255,.08)!important;color:rgba(239,245,253,.8)!important}
 @media(prefers-reduced-motion:no-preference){#phone #phoneMailPane .mail-item,#phone #phoneMailPane .mail-compose{transition:all .2s ease}}
 </style>
-</body></html>
+<style id="academy-mhl-contract-v3144">
+#playerProfileModal .academy-contract-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;margin-top:18px}
+#playerProfileModal .academy-contract-actions button,#playerProfileModal .academy-mhl-offer button{min-height:44px;padding:10px;border:1px solid rgba(164,202,245,.25);border-radius:13px;background:rgba(86,139,201,.24);color:#f4f8ff;font-size:12px;font-weight:800}
+#playerProfileModal .academy-contract-actions button:disabled{opacity:.35}
+#playerProfileModal .academy-action-hint{grid-column:1/-1;color:rgba(220,232,249,.56);font-size:10px}
+#playerProfileModal .academy-mhl-offer{display:grid;gap:10px;width:100%;margin-top:12px;padding:14px;border:1px solid rgba(135,180,230,.24);border-radius:16px;background:rgba(68,111,164,.16)}
+#playerProfileModal .academy-mhl-offer[hidden]{display:none!important}
+#playerProfileModal .academy-mhl-offer label{display:grid;gap:5px;color:#cbd8e8;font-size:11px}
+#playerProfileModal .academy-mhl-offer select,#playerProfileModal .academy-mhl-offer input{width:100%;min-height:42px;padding:9px;border:1px solid rgba(165,197,231,.2);border-radius:10px;background:#151e2b;color:#fff}
+@media(max-width:370px){#playerProfileModal .academy-contract-actions{grid-template-columns:1fr}}
+</style></body></html>
 <style>
 .sv-day-compact-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 2px 13px;margin-bottom:12px;border-bottom:1px solid #353535}.sv-day-club{display:flex;align-items:center;gap:9px;min-width:0}.sv-day-club>span{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;border-radius:50%;background:#242424;border:1px solid #555;overflow:hidden}.sv-day-club .club-badge{--badge-size:27px!important;width:27px;height:27px}.sv-day-club b{font-size:15px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv-day-compact-head time{font-size:15px;font-weight:850;font-variant-numeric:tabular-nums;color:#ddd}
 .sv-day-games{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.sv-day-match{padding:8px 9px;border-radius:12px}.sv-day-match-top{display:none}.sv-day-teams{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);gap:3px}.sv-day-team{gap:4px}.sv-day-team b{font-size:9px;line-height:1.15}.sv-day-logo{width:34px;height:34px;flex:0 0 34px;border-radius:50%}.sv-day-logo .club-badge{--badge-size:29px!important;width:29px;height:29px}.sv-day-time{font-size:11px}.sv-day-score{font-size:17px}.sv-day-center{gap:0}.sv-day-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.sv-day-actions .btn{min-height:44px;padding:8px 10px;font-size:11px}.sv-day-summary{margin:10px 2px 0;font-size:10px}

@@ -1769,7 +1769,7 @@ function processDevelopmentMonth(){
   const age=careerPlayerAge(p);if(age==null)return;
   const attributes=p.pos==='G'?['def','pass','stamina','physical','speed','puck']:['atk','def','shot','pass','stamina','physical','speed','puck'];
   if(age<=24&&Number(p.potential)>Number(p.ovr)){
-   const chance=coach?.03+stars*.055:.025;
+   const chance=coach ? .03+stars*.055 : .025;
    if(Math.random()<chance){
     const eligible=attributes.filter(key=>Number.isFinite(Number(p[key]))&&Number(p[key])<99);
     if(eligible.length){const key=eligible[Math.floor(Math.random()*eligible.length)];p[key]=Math.min(99,Number(p[key])+1);p.ovr=Math.min(Number(p.potential),Number(p.ovr)+1);p.lastDevelopment='growth'}
@@ -1789,7 +1789,7 @@ function advanceStaffToDate(from,to){
  let cursor=fy*12+fm-1,target=ty*12+tm-1;
  while(cursor<target){
   cursor++;
-  if(cursor%12===0)S.players.forEach(p=>{if(!p.birthDate&&Number.isFinite(Number(p.age)))p.age=Number(p.age)+1});
+  if(cursor%12===0)S.players.forEach(p=>{if(!p.birthDate&&p.age!=null&&Number.isFinite(Number(p.age)))p.age=Number(p.age)+1});
   const coach=S.developmentCoach;
   if(coach){const payroll=(Number(coach.salary)||0)/12;S.cash=Number(S.cash||0)-payroll;S.expenses=(Number(S.expenses)||0)+payroll}
   processDevelopmentMonth();

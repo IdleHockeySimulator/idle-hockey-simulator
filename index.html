@@ -1390,7 +1390,7 @@ function openPlayerProfile(playerKey){
 }
 function rosterSquadPlayers(squad){
  const rows=Array.isArray(S.players)?S.players:[];
- if(squad==='main')return rows.filter(p=>!p.squadLevel&&!p.teamLevel&&!p.organizationLevel&&!p.rosterLevel||['KHL','КХЛ','main','first'].includes(String(p.squadLevel||p.teamLevel||p.organizationLevel||p.rosterLevel||'').toUpperCase()));
+ if(squad==='main')return rows.filter(p=>!p.squadLevel&&!p.teamLevel&&!p.organizationLevel&&!p.rosterLevel||['KHL','КХЛ','MAIN','FIRST'].includes(String(p.squadLevel||p.teamLevel||p.organizationLevel||p.rosterLevel||'').toUpperCase()));
  const level=squad==='vhl'?['VHL','ВХЛ']:squad==='mhl'?['MHL','МХЛ']:['ACADEMY','АКАДЕМИЯ'];
  return rows.filter(p=>level.includes(String(p.squadLevel||p.teamLevel||p.organizationLevel||p.rosterLevel||'').toUpperCase()));
 }

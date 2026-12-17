@@ -931,7 +931,6 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
    <div class="phone-app-view" id="phoneProfilePane" hidden><div class="phone-app-header"><button class="phone-back-home" data-phone-tab="home">‹</button><div><small>ЛИЧНОЕ ДЕЛО</small><h3>Мой профиль</h3></div><span class="phone-app-header-icon app-profile">♙</span></div><div class="phone-app-content"><div class="phone-profile-card"><div class="phone-profile-big" id="phoneProfileAvatar">🏒</div><h2 id="phoneProfileName">Главный тренер</h2><p id="phoneProfileDetails">42 года · Универсальный стиль</p><span id="phoneProfileClub">КХЛ</span></div><div class="phone-profile-row"><span>Должность</span><b>Главный тренер</b></div><div class="phone-profile-row"><span>Клуб</span><b id="phoneProfileClubName">—</b></div><div class="phone-section-title"><b>Твоё положение в клубе</b></div><div class="phone-career-metric"><div><span>Доверие руководства</span><b id="phoneBoardTrust">65%</b></div><div class="phone-meter"><i id="phoneBoardMeter"></i></div></div><div class="phone-career-metric"><div><span>Репутация тренера</span><b id="phoneReputation">50</b></div><div class="phone-meter"><i id="phoneRepMeter"></i></div></div><div class="phone-career-metric"><div><span>Атмосфера в команде</span><b id="phoneMorale">70%</b></div><div class="phone-meter"><i id="phoneMoraleMeter"></i></div></div><div class="phone-profile-row"><span>Контракт</span><b id="phoneContract">До конца сезона</b></div><div class="phone-profile-row"><span>Цель руководства</span><b id="phoneObjective">Попасть в плей-офф</b></div></div></div>
    <div class="phone-app-view" id="phoneStaffPane" hidden><div class="phone-app-header"><button class="phone-back-home" data-phone-tab="home">‹</button><div><small>МОЯ КОМАНДА</small><h3>Тренерский штаб</h3></div><span class="phone-app-header-icon app-staff">♟</span></div><div class="phone-app-content"><article class="phone-staff-card"><span>🧠</span><div><b>Помощник главного тренера</b><small>Тактика и игровые сочетания</small></div><i>На связи</i></article><article class="phone-staff-card"><span>📈</span><div><b>Видеоаналитик</b><small>Разбор соперников и статистика</small></div><i>На связи</i></article><article class="phone-staff-card"><span>🩺</span><div><b>Главный врач</b><small>Здоровье и восстановление</small></div><i>На связи</i></article><article class="phone-staff-card"><span>💪</span><div><b>Тренер по физподготовке</b><small>Форма и выносливость</small></div><i>На связи</i></article><div id="phoneRecoveryPanel" class="phone-recovery-panel"></div></div></div>
    <div class="phone-app-view ios-calendar-view" id="phoneCalendarPane" hidden><div class="ios-calendar-top"><button class="phone-back-home" data-phone-tab="home">‹</button><div><small>КАЛЕНДАРЬ</small><h3 id="phoneCalendarMonthTitle">Сентябрь 2026</h3></div><div class="ios-calendar-nav"><button id="phoneCalendarPrev" aria-label="Предыдущий месяц">‹</button><button id="phoneCalendarNext" aria-label="Следующий месяц">›</button></div><button class="ios-calendar-today" id="phoneCalendarToday">Сегодня</button></div><div class="ios-calendar-subtitle">КХЛ · 2026/27 · МОЙ КЛУБ</div><div class="ios-calendar-weekdays"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div><div class="ios-calendar-grid" id="phoneCalendarGrid"></div><div class="ios-calendar-legend"><span class="ios-calendar-dot"></span> Матч моей команды</div><div class="ios-calendar-match" id="phoneCalendarMatchInfo">Выбери день с эмблемой соперника</div></div>
-   <button id="phoneAppClose" class="phone-app-close" type="button" aria-label="Закрыть приложение">×</button>
    <div class="phone-home-indicator"><span></span></div>
   </div>
  </div>
@@ -947,7 +946,7 @@ body:has(#phone.screen.active) .top,body:has(#phone.screen.active) .nav{display:
       <div class="boot-caption">ПОДГОТОВКА ЛЬДА · СЕЗОН 2026/27</div>
     </section>
     <section id="mainMenuScreen" class="menu-screen" hidden>
-      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.122</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
+      <div class="menu-topline"><div class="start-brand">IDLE HOCKEY SIMULATOR</div><div class="menu-version-wrap"><span class="menu-version">ВЕРСИЯ 3.123</span><button id="ihsDebugToggle" class="menu-debug-button" type="button"><span data-debug-label>Показать</span> <span id="ihsDebugStatus">0 ошибок</span></button></div></div>
       <section id="ihsDebugPanel" class="menu-debug-panel" style="display:none" aria-label="Диагностика игры"><div class="menu-debug-head"><b>Диагностика игры</b><div><button id="ihsDebugCopy" type="button">Скопировать отчёт</button><button id="ihsDebugClear" type="button">Очистить</button></div></div><div id="ihsDebugMeta">Сбор ошибок включён.</div><div id="ihsDebugList"><div>Ошибок пока нет.</div></div></section>
       <h1 class="start-title">Твой клуб.<br>Твоя история.</h1>
       <p class="start-subtitle">Управляй командой КХЛ, принимай решения и веди свой клуб к Кубку Гагарина.</p>
@@ -2112,7 +2111,42 @@ try{render()}catch(error){console.error('IHS initial render failed',error)}
 #phone .telegram-attach{flex:0 0 28px;width:28px}
 #phone .telegram-message-form input{flex:1 1 auto;width:0;min-width:0;height:40px}
 #phone .telegram-send{flex:0 0 38px;width:38px;height:38px}
-</style></body></html>
+</style>
+<style id="phone-home-swipe-v123">
+/* The app closes with the iPhone-style home gesture, never with an X button. */
+#phone .phone-app-close{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#phone.screen.active .coach-device-screen .telegram-view{padding-top:48px!important;box-sizing:border-box!important}
+#phone.screen.active .coach-device-screen .telegram-topbar{margin-top:0!important;min-height:48px!important;flex:0 0 48px!important}
+#phone .phone-home-indicator{position:absolute!important;z-index:60!important;left:0!important;right:0!important;bottom:0!important;height:38px!important;display:flex!important;align-items:center!important;justify-content:center!important;pointer-events:auto!important;touch-action:pan-y!important;cursor:grab}
+#phone .phone-home-indicator span{display:block!important;width:108px!important;height:5px!important;border-radius:8px!important;background:#20232a!important;box-shadow:0 0 0 1px #ffffff12!important;pointer-events:none!important}
+#phone .phone-app-view:not([hidden])~.phone-home-indicator{display:flex!important}
+</style>
+<script id="phone-home-swipe-handler">
+(()=>{
+ const screen=document.querySelector('#phone .coach-device-screen');
+ const indicator=document.querySelector('#phone .phone-home-indicator');
+ if(!screen||!indicator||screen.dataset.homeSwipeBound)return;
+ screen.dataset.homeSwipeBound='1';
+ let start=null;
+ const finish=(x,y)=>{
+  if(!start)return;
+  const dx=x-start.x,dy=y-start.y,valid=dy < -32 && Math.abs(dy)>Math.abs(dx)*1.15;
+  start=null;
+  if(!valid)return;
+  if(typeof activePhoneTab==='undefined'||activePhoneTab==='home')return;
+  phoneOpenChat=null;phoneOpenMail=null;activePhoneTab='home';
+  if(typeof renderPhone==='function')renderPhone();
+ };
+ screen.addEventListener('pointerdown',e=>{
+  const r=screen.getBoundingClientRect();
+  if(e.clientY>=r.bottom-52)start={x:e.clientX,y:e.clientY,id:e.pointerId};
+ },{passive:true});
+ screen.addEventListener('pointerup',e=>finish(e.clientX,e.clientY),{passive:true});
+ screen.addEventListener('pointercancel',()=>{start=null},{passive:true});
+ indicator.addEventListener('click',()=>{});
+})();
+</script>
+</body></html>
 <style>
 .sv-day-compact-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 2px 13px;margin-bottom:12px;border-bottom:1px solid #353535}.sv-day-club{display:flex;align-items:center;gap:9px;min-width:0}.sv-day-club>span{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;border-radius:50%;background:#242424;border:1px solid #555;overflow:hidden}.sv-day-club .club-badge{--badge-size:27px!important;width:27px;height:27px}.sv-day-club b{font-size:15px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv-day-compact-head time{font-size:15px;font-weight:850;font-variant-numeric:tabular-nums;color:#ddd}
 .sv-day-games{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.sv-day-match{padding:8px 9px;border-radius:12px}.sv-day-match-top{display:none}.sv-day-teams{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);gap:3px}.sv-day-team{gap:4px}.sv-day-team b{font-size:9px;line-height:1.15}.sv-day-logo{width:34px;height:34px;flex:0 0 34px;border-radius:50%}.sv-day-logo .club-badge{--badge-size:29px!important;width:29px;height:29px}.sv-day-time{font-size:11px}.sv-day-score{font-size:17px}.sv-day-center{gap:0}.sv-day-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.sv-day-actions .btn{min-height:44px;padding:8px 10px;font-size:11px}.sv-day-summary{margin:10px 2px 0;font-size:10px}

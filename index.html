@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Idle Hockey">
 <meta name="description" content="Idle Hockey Simulator — хоккейный менеджер">
-<meta name="application-version" content="0.1.4">
+<meta name="application-version" content="0.1.5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -213,6 +213,22 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
 .settings-back,.settings-submit{padding:10px 16px;border:1px solid rgba(194,229,255,.35);border-radius:13px;background:rgba(255,255,255,.07);font-size:10px;font-weight:500;cursor:pointer}.settings-submit{margin-left:auto;background:linear-gradient(130deg,rgba(136,201,255,.34),rgba(129,137,255,.19));box-shadow:inset 0 1px rgba(255,255,255,.3)}
 @media(max-height:430px) and (orientation:landscape){#careerSettings{padding-top:max(7px,env(safe-area-inset-top));padding-bottom:max(7px,env(safe-area-inset-bottom));gap:7px}.settings-main{gap:8px}.settings-card{padding:10px 12px}.settings-card-title{margin-bottom:8px;font-size:9px}.manager-input{height:34px}.settings-club-preview{margin-top:8px;padding:7px}.settings-club-crest{width:30px;height:30px;flex-basis:30px}.difficulty-option{min-height:78px;padding:7px}.difficulty-index{margin-bottom:4px}.difficulty-name{font-size:12px}.settings-toggle-list{gap:5px;margin-top:8px}.settings-toggle{padding:6px 9px}.settings-bottom{padding:6px 9px}}
 @media(max-width:650px) and (orientation:landscape){#careerSettings{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.settings-main{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6px}.settings-card{padding:8px}.difficulty-list{gap:4px}.difficulty-option{padding:6px 5px;min-height:74px}.difficulty-name{font-size:10px}.difficulty-desc{font-size:7px}.settings-card-title{font-size:8px;letter-spacing:.1em}.settings-field-label{font-size:7px}.settings-toggle strong{font-size:9px}.settings-toggle small{font-size:7px}}
+
+/* Full-screen career overlays: share the app viewport, never the document flow. */
+.app{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden;isolation:isolate}
+#careerScreen,#careerSettings{position:absolute!important;inset:0!important;width:100%;height:100%;min-height:0;max-height:100%;box-sizing:border-box;overflow:hidden;z-index:20}
+#careerScreen{background:linear-gradient(125deg,#090b20 0%,#14254e 56%,#0a1026 100%)}
+#careerSettings{background:linear-gradient(125deg,#090b20 0%,#14254e 56%,#0a1026 100%)}
+#careerScreen.active,#careerSettings.active{display:grid}
+#careerScreen .career-body,#careerSettings .settings-main{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+#careerScreen .career-body::-webkit-scrollbar,#careerSettings .settings-main::-webkit-scrollbar{display:none}
+#careerScreen .career-head,#careerSettings .career-head{min-height:0}
+#careerScreen .career-bottom,#careerSettings .settings-bottom{min-width:0}
+@media(max-height:430px) and (orientation:landscape){
+ #careerScreen,#careerSettings{padding-top:max(7px,env(safe-area-inset-top));padding-bottom:max(7px,env(safe-area-inset-bottom))}
+ #careerScreen.active,#careerSettings.active{grid-template-rows:auto minmax(0,1fr) auto}
+}
+
 </style>
 </head>
 <body>
@@ -224,7 +240,7 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
 <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 23.5 13.2 7h5.1L12 23.5H7Z" fill="#F2F8FF"/><path d="M15.5 23.5 21.7 7h4.8l-6.2 16.5h-4.8Z" fill="#A8D9FF"/><path d="M8.2 26h15.6" stroke="#F2F8FF" stroke-width="2.2" stroke-linecap="round"/></svg></div>
 <div><div class="brand-title">IDLE HOCKEY</div><div class="brand-sub">SIMULATOR</div></div>
 </div>
-<div class="top-right"><div class="status-pill"><span class="status-dot"></span> VERSION <span style="opacity:.42">/</span> 0.1.4</div></div>
+<div class="top-right"><div class="status-pill"><span class="status-dot"></span> VERSION <span style="opacity:.42">/</span> 0.1.5</div></div>
 </header>
 <section class="content" aria-label="Главный экран">
 <div class="copy">
@@ -251,15 +267,14 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
 </div>
 </div>
 </section>
-<footer class="footer"><span>IDLE HOCKEY SIMULATOR · v0.1.4</span><span class="footer-right">BUILT FOR THE LOVE OF HOCKEY</span></footer>
+<footer class="footer"><span>IDLE HOCKEY SIMULATOR · v0.1.5</span><span class="footer-right">BUILT FOR THE LOVE OF HOCKEY</span></footer>
 </div>
-</main>
 
 <section id="careerScreen" aria-label="Создание новой карьеры">
  <header class="career-head">
   <button class="career-back" id="careerBack" type="button" aria-label="Назад">‹</button>
   <div class="career-heading"><div class="career-eyebrow">НОВАЯ КАРЬЕРА · ШАГ 01</div><div class="career-title">Выбери свою лигу и клуб</div></div>
-  <div class="career-version">IDLE HOCKEY · 0.1.3</div>
+  <div class="career-version">IDLE HOCKEY · 0.1.5</div>
  </header>
  <div class="career-body">
   <aside class="league-panel">
@@ -286,7 +301,7 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
 </section>
 
 <section id="careerSettings" aria-label="Параметры новой карьеры">
-<header class="career-head"><button class="career-back" id="settingsBack" type="button" aria-label="Назад">‹</button><div class="career-heading"><div class="career-eyebrow">НОВАЯ КАРЬЕРА · ШАГ 02</div><div class="career-title">Настрой свою историю</div></div><div class="career-version">IDLE HOCKEY · 0.1.4</div></header>
+<header class="career-head"><button class="career-back" id="settingsBack" type="button" aria-label="Назад">‹</button><div class="career-heading"><div class="career-eyebrow">НОВАЯ КАРЬЕРА · ШАГ 02</div><div class="career-title">Настрой свою историю</div></div><div class="career-version">IDLE HOCKEY · 0.1.5</div></header>
 <div class="settings-main">
 <section class="settings-card"><div class="settings-card-title">ТВОЙ ПРОФИЛЬ</div><label class="settings-field-label" for="managerName">ИМЯ ГЛАВНОГО ТРЕНЕРА</label><input class="manager-input" id="managerName" maxlength="28" autocomplete="off" placeholder="Например, Алексей Смирнов">
 <div class="settings-club-preview"><div class="settings-club-crest" id="settingsClubCrest">—</div><div><div class="settings-field-label" style="margin-bottom:3px">ТВОЙ КЛУБ</div><div class="settings-club-name" id="settingsClubName">Клуб не выбран</div><div class="settings-club-city" id="settingsClubCity"></div></div></div>
@@ -298,6 +313,7 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
 <div style="height:14px"></div><div class="settings-card-title">СТАРТОВЫЕ УСЛОВИЯ</div><div class="settings-toggle-list" style="margin-top:0"><label class="settings-toggle"><span><strong>Начать с сезона 2026/27</strong><small>Стартовая дата — начало регулярного чемпионата</small></span><input class="toggle-control" type="checkbox" checked disabled></label><label class="settings-toggle"><span><strong>Полный контроль состава</strong><small>Самостоятельно управляй звеньями и заявкой</small></span><input class="toggle-control" id="fullRosterControl" type="checkbox" checked></label></div></section>
 </div><footer class="settings-bottom"><div class="settings-summary">СЕЗОН <b>2026/27</b> · ЛИГА <b>КХЛ</b> · <span id="settingsDifficultySummary">ПРОФИ</span></div><button class="settings-back" id="settingsCancel" type="button">Назад к клубам</button><button class="settings-submit" id="settingsSubmit" type="button">Подтвердить параметры ›</button></footer></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
 <script>
 (()=>{
  const toast=document.getElementById('toast');

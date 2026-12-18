@@ -57,7 +57,7 @@ const PHOTO_FILES=['alikin-yevgeni',
   'zhukov-kirill',
   'zinaddin-lorens'].map(x=>'khl-'+x+'.png');
 const RU={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
-const translit=s=>String(s||'').toLowerCase().replace(/[а-яё]/g,c=>RU[c]??c).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const translit=s=>String(s||'').toLowerCase().replace(/[а-яё]/g,c=>RU[c]??c).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').replace(/(^|-)evgeniy(?=-|$)/g,'$1yevgeni').replace(/(^|-)egor(?=-|$)/g,'$1yegor').replace(/(^|-)maksim(?=-|$)/g,'$1maksim');
 const photoIndex=new Map(PHOTO_FILES.map(file=>[file.slice(4,-4),file]));
 function photoFor(player){
  const parts=String(player.name||'').trim().split(/\s+/);

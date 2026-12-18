@@ -1,4 +1,4 @@
-const CACHE='idle-hockey-v5.0';
+const CACHE='idle-hockey-v5.1';
 const CORE=['./','./index.html','./manifest.webmanifest','./landscape.css','./icon.svg'];
 
 self.addEventListener('install',event=>{
@@ -31,7 +31,7 @@ self.addEventListener('fetch',event=>{
       fetch(req,{cache:'no-store'}).then(async response=>{
         if(!response.ok)return response;
         const html=await response.text();
-        const injected=html.includes('landscape.css')?html:html.replace('</head>','<link rel="stylesheet" href="./landscape.css?v=2"></head>');
+        const injected=html.includes('landscape.css')?html:html.replace('</head>','<link rel="stylesheet" href="./landscape.css?v=3"></head>');
         const headers=new Headers(response.headers);
         headers.delete('content-length');headers.delete('content-encoding');
         const result=new Response(injected,{status:response.status,statusText:response.statusText,headers});

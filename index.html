@@ -177,6 +177,7 @@ h1 span{display:block;color:transparent;background:linear-gradient(100deg,#fff 0
  if(hasSave){continueCareer.disabled=false;saveHint.textContent='Продолжить последнюю карьеру';continueCareer.setAttribute('aria-label','Продолжить последнюю карьеру');}
  newCareer.addEventListener('click',()=>showToast('Экран создания карьеры появится следующим этапом разработки.'));
  continueCareer.addEventListener('click',()=>{if(!hasSave)showToast('Сохранённая карьера пока не найдена.');else showToast('Загрузка карьеры будет подключена следующим этапом.');});
+ if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(reg=>reg.update()).catch(()=>{});});}
  const requestLandscape=()=>{try{if(screen.orientation?.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(_){}};
  newCareer.addEventListener('click',requestLandscape);
  requestLandscape();

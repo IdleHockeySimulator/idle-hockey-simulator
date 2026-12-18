@@ -1,0 +1,40 @@
+# Idle Hockey Simulator — Liquid Glass Design System
+
+This document is the mandatory visual standard for every future screen, button, panel, dialog, menu, and overlay in the game.
+
+## Product shell
+- Landscape-only layout. Design for horizontal phone screens first, then wider tablets/desktops.
+- Dark, atmospheric backgrounds: midnight navy, black, graphite, deep blue and restrained violet.
+- Use layered ambient gradients and soft luminous shapes to create depth. Avoid noisy decoration.
+- Respect safe areas and keep all primary controls reachable in landscape.
+
+## Liquid Glass surfaces
+- Surfaces are translucent, not opaque flat cards.
+- Use backdrop blur and saturation where supported, with graceful translucent fallbacks.
+- Add a fine, low-contrast light border, subtle inner highlight along the top edge, soft inner shading, and restrained outer shadow.
+- Use layered blue, ice-blue, violet and neutral reflections. Keep text contrast high.
+- Rounded corners are generous and consistent; pill shapes are appropriate for compact chips and segmented controls.
+
+## Buttons and controls
+- Buttons use translucent glass surfaces, a subtle specular highlight, a thin border and soft shadow.
+- Primary actions may use a brighter ice-blue / blue-violet glass tint; secondary actions stay quieter.
+- Icons sit inside small glass tiles or circles. Use simple, clean line icons.
+- Provide clear pressed, hover, focus-visible, disabled, and loading states. Motion should be subtle and respect reduced-motion preferences.
+
+## Typography and hierarchy
+- Use a restrained modern system sans-serif.
+- Large, confident screen titles; compact uppercase tracking for eyebrow labels; muted secondary text.
+- Never sacrifice readability for translucency or decorative effects.
+
+## Motion and polish
+- Subtle ambient drift, glass reflections, and short interaction transitions are welcome.
+- Avoid excessive glow, constant distracting motion, and heavy animation.
+- Support prefers-reduced-motion.
+
+## Do not use
+- Flat default HTML buttons or generic opaque cards.
+- Unstyled browser controls, sharp rectangular panels, harsh borders, or excessive gradients.
+- A different visual language on individual screens.
+
+## Reference direction
+The user's supplied references define the intended appearance: Apple Liquid Glass / iOS 26-style translucent controls, floating glass panels, luminous blue-violet surfaces, glossy icon tiles, and dark layered backgrounds. Apply this standard consistently to every new UI element.

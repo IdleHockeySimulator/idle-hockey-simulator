@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Idle Hockey">
 <meta name="description" content="Idle Hockey Simulator — хоккейный менеджер">
-<meta name="application-version" content="0.1.0">
+<meta name="application-version" content="0.1.1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -17,17 +17,17 @@
 <style>
 :root{color-scheme:dark;--white:#f6f7ff;--muted:rgba(232,237,255,.62);--edge:rgba(236,243,255,.28);--glass:rgba(213,226,255,.10);--ice:#9bdcff;--violet:#a9a2ff}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;min-height:100%;background:#08091c;color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
-body{min-height:100dvh;overflow:hidden}
+html,body{margin:0;width:100%;height:100%;min-height:0;background:#08091c;color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+body{height:100dvh;min-height:0;padding:0!important;overflow:hidden!important;overscroll-behavior:none}
 button{font:inherit;color:inherit}
 button:focus-visible{outline:2px solid #b6e5ff;outline-offset:4px}
-.app{position:relative;isolation:isolate;width:100%;height:100dvh;min-height:320px;overflow:hidden;background:radial-gradient(ellipse at 12% 18%,rgba(73,99,235,.35),transparent 37%),radial-gradient(ellipse at 88% 78%,rgba(31,157,220,.25),transparent 36%),linear-gradient(125deg,#09091e 0%,#111b3d 48%,#080b1b 100%)}
-.ambient{position:absolute;inset:-30%;z-index:-3;pointer-events:none;background:radial-gradient(ellipse at 42% 42%,rgba(112,164,255,.22),transparent 27%),radial-gradient(ellipse at 70% 65%,rgba(83,211,255,.13),transparent 28%);filter:blur(8px);animation:drift 18s ease-in-out infinite alternate}
+.app{position:fixed;inset:0;isolation:isolate;width:100%;height:100dvh;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 12% 18%,rgba(73,99,235,.35),transparent 37%),radial-gradient(ellipse at 88% 78%,rgba(31,157,220,.25),transparent 36%),linear-gradient(125deg,#09091e 0%,#111b3d 48%,#080b1b 100%)}
+.ambient{position:absolute;inset:-30%;z-index:-3;pointer-events:none;background:radial-gradient(ellipse at 42% 42%,rgba(112,164,255,.22),transparent 27%),radial-gradient(ellipse at 70% 65%,rgba(83,211,255,.13),transparent 28%);filter:blur(8px);animation:none}
 @keyframes drift{to{transform:translate3d(2%,-2%,0) scale(1.07)}}
 .liquid{position:absolute;z-index:-2;pointer-events:none;border:1px solid rgba(228,240,255,.12);border-radius:48%;filter:blur(.2px);transform:rotate(-25deg);box-shadow:inset 0 0 90px rgba(111,174,255,.09),0 0 100px rgba(78,133,255,.07)}
 .liquid.a{width:75vw;height:34vw;left:-18vw;bottom:-22vw;background:linear-gradient(130deg,rgba(86,120,255,.10),rgba(99,215,255,.025))}
 .liquid.b{width:65vw;height:30vw;right:-20vw;top:-19vw;background:linear-gradient(130deg,rgba(174,157,255,.10),rgba(81,160,255,.025))}
-.home{position:relative;width:min(1540px,100%);height:100%;margin:auto;padding:clamp(16px,3.5vh,38px) clamp(24px,5.2vw,84px) clamp(14px,2.7vh,28px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(12px,2.5vh,28px)}
+.home{position:relative;width:min(1540px,100%);height:100%;min-height:0;margin:auto;padding:clamp(12px,2.6vh,28px) max(clamp(24px,5.2vw,84px),calc(env(safe-area-inset-left) + 24px)) clamp(10px,2vh,20px) max(clamp(24px,5.2vw,84px),calc(env(safe-area-inset-right) + 24px));display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(12px,2.5vh,28px)}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:flex;align-items:center;gap:13px}
 .brand-icon{width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(244,248,255,.36);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(138,180,255,.07));box-shadow:inset 0 1px 1px rgba(255,255,255,.46),inset 0 -8px 18px rgba(70,118,210,.10),0 8px 28px rgba(0,0,0,.2);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%)}
@@ -37,8 +37,8 @@ button:focus-visible{outline:2px solid #b6e5ff;outline-offset:4px}
 .top-right{display:flex;align-items:center;gap:10px}
 .status-pill{display:flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid rgba(234,243,255,.2);border-radius:999px;background:linear-gradient(130deg,rgba(255,255,255,.13),rgba(155,191,255,.045));box-shadow:inset 0 1px rgba(255,255,255,.2),0 8px 24px rgba(0,0,0,.12);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);font-size:10px;letter-spacing:.16em;color:rgba(241,246,255,.78)}
 .status-dot{width:6px;height:6px;border-radius:50%;background:#8ee4ff;box-shadow:0 0 12px #8ee4ff}
-.content{min-height:0;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(320px,.96fr);align-items:center;gap:clamp(28px,6vw,92px)}
-.copy{max-width:660px}
+.content{min-height:0;min-width:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(320px,.96fr);align-items:center;gap:clamp(28px,6vw,92px)}
+.copy{max-width:660px;min-width:0}
 .kicker{display:flex;align-items:center;gap:11px;color:#b9dfff;font-size:10px;font-weight:750;letter-spacing:.29em}
 .kicker:before{content:"";width:31px;height:1px;background:linear-gradient(90deg,#9bdcff,transparent)}
 h1{margin:clamp(13px,2.4vh,24px) 0 14px;font-size:clamp(42px,6.2vw,88px);line-height:.98;letter-spacing:-.075em;font-weight:780;text-wrap:balance}
@@ -56,11 +56,11 @@ h1 span{display:block;color:transparent;background:linear-gradient(100deg,#fff 0
 .button-text b{display:block;font-size:12px;font-weight:760}
 .button-text small{display:block;margin-top:4px;color:rgba(229,239,255,.58);font-size:9px}
 .chevron{margin-left:auto;color:rgba(238,247,255,.72);font-size:20px}
-.art{position:relative;min-height:0;height:min(54vh,470px);display:grid;place-items:center}
+.art{position:relative;min-width:0;min-height:0;height:min(54vh,470px);display:grid;place-items:center}
 .art-glow{position:absolute;width:min(38vw,480px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(103,173,255,.22),rgba(100,114,245,.08) 43%,transparent 70%);filter:blur(20px)}
 .rink{position:relative;width:min(100%,470px);height:min(100%,340px);aspect-ratio:1.28;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(239,247,255,.30);border-radius:34px;background:linear-gradient(145deg,rgba(228,241,255,.19),rgba(134,177,247,.065) 48%,rgba(210,226,255,.12));box-shadow:inset 0 1px 1px rgba(255,255,255,.42),inset 0 -38px 75px rgba(10,26,63,.24),0 30px 80px rgba(0,0,0,.25),0 0 55px rgba(103,163,255,.10);backdrop-filter:blur(34px) saturate(170%);-webkit-backdrop-filter:blur(34px) saturate(170%)}
 .rink:before{content:"";position:absolute;inset:13px;border:1px solid rgba(231,244,255,.19);border-radius:25px;pointer-events:none}
-.rink:after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.13) 49%,transparent 56%);transform:translateX(-55%);animation:reflection 9s ease-in-out infinite}
+.rink:after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.13) 49%,transparent 56%);transform:translateX(-55%);animation:none}
 @keyframes reflection{0%,55%{transform:translateX(-55%)}90%,100%{transform:translateX(55%)}}
 .rink-markings{position:absolute;inset:12%;border:1px solid rgba(188,222,255,.27);border-radius:48% / 22%}
 .rink-markings:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid rgba(188,222,255,.24)}
@@ -70,7 +70,7 @@ h1 span{display:block;color:transparent;background:linear-gradient(100deg,#fff 0
 .float-label{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid rgba(238,246,255,.24);border-radius:15px;background:linear-gradient(135deg,rgba(237,246,255,.17),rgba(149,184,255,.07));box-shadow:inset 0 1px rgba(255,255,255,.27),0 9px 26px rgba(0,0,0,.18);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);font-size:9px;letter-spacing:.12em;color:rgba(245,249,255,.82)}
 .float-label.left{left:-2%;top:18%}.float-label.right{right:-2%;bottom:17%}
 .float-dot{width:6px;height:6px;border-radius:50%;background:#9be2ff;box-shadow:0 0 12px #9be2ff}
-.footer{display:flex;align-items:center;justify-content:space-between;gap:16px;color:rgba(218,230,255,.38);font-size:8px;letter-spacing:.2em}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0;color:rgba(218,230,255,.38);font-size:8px;letter-spacing:.2em}
 .footer-right{display:flex;align-items:center;gap:9px}
 .footer-right:before{content:"";width:22px;height:1px;background:rgba(218,230,255,.35)}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:10;max-width:min(90vw,440px);padding:12px 18px;border:1px solid rgba(237,246,255,.27);border-radius:17px;background:rgba(24,34,65,.82);box-shadow:inset 0 1px rgba(255,255,255,.2),0 16px 42px rgba(0,0,0,.32);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);font-size:12px;text-align:center;opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .2s,transform .2s}
@@ -116,7 +116,7 @@ h1 span{display:block;color:transparent;background:linear-gradient(100deg,#fff 0
  .float-label{display:none}
  .footer{font-size:7px;letter-spacing:.12em}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}\n/* Landscape app shell: fixed to the visible viewport, no document scrolling. */\nhtml,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:none}body::-webkit-scrollbar{display:none}\n@media(orientation:landscape){.app{position:fixed;inset:0;height:100dvh}.home{padding-left:max(clamp(24px,5.2vw,84px),calc(env(safe-area-inset-left) + 24px));padding-right:max(clamp(24px,5.2vw,84px),calc(env(safe-area-inset-right) + 24px))}}
 </style>
 </head>
 <body>
@@ -128,7 +128,7 @@ h1 span{display:block;color:transparent;background:linear-gradient(100deg,#fff 0
 <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 23.5 13.2 7h5.1L12 23.5H7Z" fill="#F2F8FF"/><path d="M15.5 23.5 21.7 7h4.8l-6.2 16.5h-4.8Z" fill="#A8D9FF"/><path d="M8.2 26h15.6" stroke="#F2F8FF" stroke-width="2.2" stroke-linecap="round"/></svg></div>
 <div><div class="brand-title">IDLE HOCKEY</div><div class="brand-sub">SIMULATOR</div></div>
 </div>
-<div class="top-right"><div class="status-pill"><span class="status-dot"></span> VERSION <span style="opacity:.42">/</span> 0.1.0</div></div>
+<div class="top-right"><div class="status-pill"><span class="status-dot"></span> VERSION <span style="opacity:.42">/</span> 0.1.1</div></div>
 </header>
 <section class="content" aria-label="Главный экран">
 <div class="copy">
@@ -155,7 +155,7 @@ h1 span{display:block;color:transparent;background:linear-gradient(100deg,#fff 0
 </div>
 </div>
 </section>
-<footer class="footer"><span>IDLE HOCKEY SIMULATOR · v0.1.0</span><span class="footer-right">BUILT FOR THE LOVE OF HOCKEY</span></footer>
+<footer class="footer"><span>IDLE HOCKEY SIMULATOR · v0.1.1</span><span class="footer-right">BUILT FOR THE LOVE OF HOCKEY</span></footer>
 </div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

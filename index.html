@@ -348,6 +348,34 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
 :root[data-ihs-theme="white"] .dash-date-card span,:root[data-ihs-theme="white"] .dash-date-card b,:root[data-ihs-theme="white"] .dash-empty span,:root[data-ihs-theme="white"] .dash-empty small{color:rgba(39,53,73,.6)}
 @media(max-width:620px) and (orientation:landscape){.theme-preview{height:48px}.appearance-dialog{padding:14px}.appearance-head{margin-bottom:12px}.theme-options{gap:7px}.theme-option{padding:7px}.theme-option b{font-size:10px}.theme-option small{font-size:8px}}
 
+
+/* Player roster and profile */
+.ihs-roster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ihs-player-card{display:flex;align-items:center;gap:10px;min-width:0;padding:8px;border:1px solid rgba(235,245,255,.15);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(140,179,245,.035));color:inherit;text-align:left;cursor:pointer}
+.ihs-player-card:hover{border-color:rgba(166,219,255,.48);background:rgba(255,255,255,.12)}
+.ihs-player-photo{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(235,245,255,.2);border-radius:12px;background:rgba(255,255,255,.08);color:rgba(224,238,255,.5);font-size:22px}
+.ihs-player-photo img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.ihs-player-info{display:flex;flex-direction:column;min-width:0;gap:3px}
+.ihs-player-info b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:500}
+.ihs-player-info small{color:rgba(225,237,255,.52);font-size:8px}
+.ihs-rating{margin-left:auto;font-size:15px;font-weight:700}
+.ihs-rating.gold{color:#f3ce72}.ihs-rating.silver{color:#c7d4e5}.ihs-rating.bronze{color:#c99a72}
+.ihs-profile-layer{position:fixed;inset:0;z-index:110;display:none;place-items:center;padding:18px}
+.ihs-profile-layer.open{display:grid}
+.ihs-profile-backdrop{position:absolute;inset:0;background:rgba(3,6,18,.72);backdrop-filter:blur(12px)}
+.ihs-profile-dialog{position:relative;width:min(560px,94vw);max-height:88%;overflow:auto;padding:24px;border:1px solid rgba(238,247,255,.28);border-radius:23px;background:linear-gradient(145deg,rgba(226,240,255,.2),rgba(40,57,91,.94));box-shadow:0 25px 80px #0008;backdrop-filter:blur(34px)}
+.ihs-profile-close{position:absolute;right:12px;top:10px;width:32px;height:32px;border:1px solid rgba(238,247,255,.22);border-radius:10px;background:rgba(255,255,255,.08);font-size:22px;cursor:pointer}
+.ihs-profile-top{display:flex;align-items:center;gap:16px;padding-right:25px}
+.ihs-profile-top img,.ihs-profile-placeholder{width:104px;height:116px;flex:0 0 104px;object-fit:cover;object-position:top center;border:1px solid rgba(235,245,255,.25);border-radius:16px;background:rgba(255,255,255,.08)}
+.ihs-profile-placeholder{display:grid;place-items:center;font-size:38px;color:#b8dfff}
+.ihs-profile-top h2{margin:5px 0;font-size:24px;font-weight:600}.ihs-profile-top p{margin:0;color:rgba(225,237,255,.6);font-size:10px}
+.ihs-profile-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.ihs-profile-stats div{padding:10px;border:1px solid rgba(235,245,255,.14);border-radius:12px;background:rgba(255,255,255,.06)}
+.ihs-profile-stats small,.ihs-profile-stats b{display:block}.ihs-profile-stats small{font-size:8px;color:rgba(225,237,255,.5)}.ihs-profile-stats b{margin-top:5px;font-size:17px;font-weight:600}
+.ihs-profile-note{margin:16px 0 0;color:rgba(225,237,255,.55);font-size:10px;line-height:1.5}
+@media(max-width:900px){.ihs-roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px) and (orientation:landscape){.ihs-roster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.ihs-player-card{padding:5px;gap:7px}.ihs-player-photo{width:38px;height:38px;flex-basis:38px}.ihs-player-info b{font-size:10px}.ihs-profile-dialog{padding:16px}.ihs-profile-top img,.ihs-profile-placeholder{width:78px;height:88px;flex-basis:78px}}
+
 </style>
 </head>
 <body>
@@ -476,6 +504,8 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
 </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
+<script src="./data/player-database-2026-27.js"></script>
+<script src="./js/player-portraits.js"></script>
 <script>
 (()=>{
  const toast=document.getElementById('toast');
@@ -614,7 +644,7 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
  document.querySelectorAll('.dash-nav-item').forEach(button=>button.addEventListener('click',()=>{
   document.querySelectorAll('.dash-nav-item').forEach(item=>item.classList.toggle('active',item===button));
   const pages={overview:['Обзор клуба','Твоя история начинается здесь.'],squad:['Состав команды','Следующий этап — база игроков и формирование ростера.'],calendar:['Календарь сезона','Следующий этап — календарь КХЛ и симуляция матчей.'],standings:['Турнирная таблица','Таблица будет рассчитана после подключения игрового календаря.'],management:['Управление клубом','Финансы, контракты и трансферные решения появятся в следующих модулях.']};
-  const page=pages[button.dataset.dashPage];if(!page)return;
+  if(button.dataset.dashPage==='squad'){window.IHS_renderSquad?.(currentCareer||window.__IHS_PENDING_CAREER_CONFIG__);return;}\n  const page=pages[button.dataset.dashPage];if(!page)return;
   if(button.dataset.dashPage==='overview'){document.getElementById('dashMain').innerHTML=dashboardOverview;renderDashboard(currentCareer);return}
   document.getElementById('dashMain').innerHTML='<div class="dash-page-heading"><div><div class="dash-section-label">IDLE HOCKEY · '+button.dataset.dashPage.toUpperCase()+'</div><h2></h2><p></p></div></div><div class="dash-empty"><div class="dash-empty-icon">✧</div><b>Этот раздел готовится к запуску</b><span></span><small>Карьера уже сохранена. Раздел будет подключён поэтапно.</small></div>';
   document.querySelector('#dashMain h2').textContent=page[0];

@@ -70,7 +70,9 @@ function photoFor(player){
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function resolveRoster(career){
  const db=window.IHS_PLAYER_DATABASE||{};
- const key=Object.keys(db).find(k=>k===career.clubName)||Object.keys(db).find(k=>k.toLowerCase().includes(String(career.clubName||'').toLowerCase())||String(career.clubName||'').toLowerCase().includes(k.toLowerCase()));
+ const aliases={dragons:'Шанхай Дрэгонс'};
+ const exact=aliases[career.club]||career.clubName;
+ const key=Object.keys(db).find(k=>k===exact)||Object.keys(db).find(k=>k.toLowerCase().includes(String(career.clubName||'').toLowerCase())||String(career.clubName||'').toLowerCase().includes(k.toLowerCase()));
  return key?{team:key,players:Array.isArray(db[key])?db[key]:[]}:{team:career.clubName,players:[]};
 }
 function render(career){

@@ -57,13 +57,13 @@ const PHOTO_FILES=['alikin-yevgeni',
   'zhukov-kirill',
   'zinaddin-lorens'].map(x=>'khl-'+x+'.png');
 const RU={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
-const translit=s=>String(s||'').toLowerCase().replace(/[а-яё]/g,c=>RU[c]??c).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').replace(/(^|-)evgeniy(?=-|$)/g,'$1yevgeni').replace(/(^|-)egor(?=-|$)/g,'$1yegor').replace(/(^|-)maksim(?=-|$)/g,'$1maksim');
+const translit=s=>String(s||'').toLowerCase().replace(/[а-яё]/g,c=>RU[c]??c).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').replace(/(^|-)evgeniy(?=-|$)/g,'$1yevgeni').replace(/(^|-)egor(?=-|$)/g,'$1yegor').replace(/(^|-)bleker(?=-|$)/g,'$1blacker').replace(/(^|-)dzhessi(?=-|$)/g,'$1jesse').replace(/(^|-)kamara(?=-|$)/g,'$1camara').replace(/(^|-)entoni(?=-|$)/g,'$1anthony').replace(/(^|-)kleig(?=-|$)/g,'$1clague').replace(/(^|-)keyl(?=-|$)/g,'$1kale').replace(/(^|-)dzhordan(?=-|$)/g,'$1jordan').replace(/(^|-)kayl(?=-|$)/g,'$1kyle').replace(/(^|-)rendulich(?=-|$)/g,'$1rendulic').replace(/(^|-)ruzhichka(?=-|$)/g,'$1ruzicka').replace(/(^|-)deniel(?=-|$)/g,'$1daniel');
 const photoIndex=new Map(PHOTO_FILES.map(file=>[file.slice(4,-4),file]));
 function photoFor(player){
  const parts=String(player.name||'').trim().split(/\s+/);
  if(parts.length<2)return '';
- const candidates=[translit(parts[0]+'-'+parts[1])];
- if(parts[2]&&/^[А-ЯЁA-Z]\.?$/i.test(parts[2]))candidates.push(translit(parts[0]+'-'+parts[1]+'-'+parts[2]));
+ const candidates=[translit(parts[0]+'-'+parts.slice(1).join('-')),translit(parts[0]+'-'+parts[1])];
+ if(parts.length>2&&/^[А-ЯЁA-Z]\.?$/i.test(parts[parts.length-1]))candidates.push(translit(parts[0]+'-'+parts.slice(1,-1).join('-')+'-'+parts[parts.length-1]));
  for(const candidate of candidates){if(photoIndex.has(candidate))return './assets/players/Photos/'+photoIndex.get(candidate);}
  return '';
 }

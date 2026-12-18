@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Idle Hockey">
 <meta name="description" content="Idle Hockey Simulator — хоккейный менеджер">
-<meta name="application-version" content="0.1.2">
+<meta name="application-version" content="0.1.3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -120,10 +120,82 @@ h1 span{display:block;color:transparent;background:linear-gradient(100deg,#fff 0
  .footer{font-size:7px;letter-spacing:.12em}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-/* Landscape app shell: fixed to the visible viewport, no document scrolling. */\nhtml,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:none}body::-webkit-scrollbar{display:none}\n@media(orientation:landscape){.app{position:fixed;inset:0;height:100dvh}.home{padding-left:max(clamp(24px,5.2vw,84px),calc(env(safe-area-inset-left) + 24px));padding-right:max(clamp(24px,5.2vw,84px),calc(env(safe-area-inset-right) + 24px))}}
+/* Landscape app shell: fixed to the visible viewport, no document scrolling. */
+html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:none}body::-webkit-scrollbar{display:none}
+@media(orientation:landscape){.app{position:fixed;inset:0;height:100dvh}.home{padding-left:max(clamp(24px,5.2vw,84px),calc(env(safe-area-inset-left) + 24px));padding-right:max(clamp(24px,5.2vw,84px),calc(env(safe-area-inset-right) + 24px))}}
 
 /* Mandatory game-wide typeface: Oswald at every weight. */
 *,*::before,*::after{font-family:"Oswald",sans-serif!important}
+
+/* Career setup — same Liquid Glass language, compact landscape composition. */
+#careerScreen{position:absolute;inset:0;z-index:5;display:none;min-height:0;overflow:hidden;padding:max(12px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));background:radial-gradient(ellipse at 82% 72%,rgba(38,132,205,.18),transparent 42%),linear-gradient(125deg,rgba(8,10,29,.97),rgba(17,29,65,.97) 55%,rgba(8,11,26,.98));}
+#careerScreen.active{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+.career-head{display:flex;align-items:center;gap:14px;min-width:0}
+.career-back{width:38px;height:38px;flex:0 0 38px;border:1px solid rgba(238,246,255,.25);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(140,180,255,.06));box-shadow:inset 0 1px rgba(255,255,255,.3);font-size:23px;cursor:pointer}
+.career-heading{min-width:0}
+.career-eyebrow{font-size:9px;letter-spacing:.24em;color:#9fdcff;font-weight:500}
+.career-title{font-size:clamp(20px,3vw,30px);line-height:1.05;font-weight:600;letter-spacing:.01em}
+.career-version{margin-left:auto;color:rgba(232,241,255,.42);font-size:9px;letter-spacing:.15em}
+.career-body{display:grid;grid-template-columns:minmax(155px, .72fr) minmax(0,2.28fr);gap:14px;min-height:0}
+.league-panel,.teams-panel,.career-bottom{border:1px solid rgba(233,243,255,.19);border-radius:22px;background:linear-gradient(145deg,rgba(239,247,255,.12),rgba(143,178,244,.045) 58%,rgba(224,235,255,.075));box-shadow:inset 0 1px rgba(255,255,255,.22),0 14px 40px rgba(0,0,0,.18);backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%)}
+.league-panel{padding:14px;display:flex;flex-direction:column;gap:9px;min-height:0}
+.panel-label{font-size:9px;letter-spacing:.2em;color:rgba(224,237,255,.55);font-weight:500}
+.league-choice{display:flex;align-items:center;gap:10px;width:100%;padding:11px 10px;border:1px solid rgba(235,245,255,.22);border-radius:15px;background:rgba(255,255,255,.075);text-align:left;color:#f6f8ff;cursor:pointer}
+.league-choice.selected{border-color:rgba(157,219,255,.65);background:linear-gradient(125deg,rgba(113,181,255,.28),rgba(148,139,255,.13));box-shadow:inset 0 1px rgba(255,255,255,.28),0 0 22px rgba(93,169,255,.12)}
+.league-mark{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.26);border-radius:10px;background:rgba(255,255,255,.12);font-size:10px;font-weight:700}
+.league-name{font-size:12px;font-weight:600}
+.league-note{display:block;font-size:8px;color:rgba(230,239,255,.52);font-weight:300;margin-top:2px}
+.league-choice:disabled{opacity:.34;cursor:default}
+.league-foot{margin-top:auto;color:rgba(222,235,255,.42);font-size:9px;line-height:1.5}
+.teams-panel{padding:12px 14px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;min-height:0}
+.teams-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.teams-title{font-size:13px;font-weight:600;letter-spacing:.06em}
+.teams-count{font-size:9px;color:rgba(222,236,255,.5);letter-spacing:.12em}
+.conference-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}
+.conference{display:grid;grid-template-rows:auto minmax(0,1fr);gap:7px;min-height:0}
+.conference-title{display:flex;align-items:center;gap:8px;padding:0 2px;color:rgba(224,237,255,.66);font-size:9px;letter-spacing:.18em}
+.conference-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(205,228,255,.24),transparent)}
+.team-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:6px;min-height:0}
+.team-card{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 8px;border:1px solid rgba(235,245,255,.13);border-radius:13px;background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(145,178,241,.025));color:#f5f7ff;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+.team-card:hover{border-color:rgba(224,242,255,.38);background:rgba(255,255,255,.12)}
+.team-card.selected{border-color:rgba(151,219,255,.78);background:linear-gradient(120deg,rgba(109,184,255,.28),rgba(139,139,255,.15));box-shadow:inset 0 1px rgba(255,255,255,.22),0 0 18px rgba(87,165,255,.12)}
+.team-crest{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--team-color) 72%,white 28%);border-radius:9px;background:color-mix(in srgb,var(--team-color) 19%,transparent);color:var(--team-color);font-size:8px;font-weight:700;letter-spacing:-.03em}
+.team-meta{min-width:0}
+.team-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:500;line-height:1.2}
+.team-city{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px;color:rgba(223,235,255,.48);font-size:8px;font-weight:300;line-height:1.1}
+.career-bottom{display:flex;align-items:center;gap:12px;padding:9px 13px;min-height:54px}
+.selected-club-mark{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.24);border-radius:11px;background:rgba(255,255,255,.09);font-size:10px;font-weight:700;color:rgba(235,245,255,.6)}
+.selected-info{min-width:0}
+.selected-label{font-size:8px;color:rgba(223,235,255,.48);letter-spacing:.16em}
+.selected-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selected-city{font-size:8px;color:rgba(223,235,255,.48);font-weight:300}
+.career-confirm{margin-left:auto;padding:10px 19px;border:1px solid rgba(194,229,255,.48);border-radius:14px;background:linear-gradient(130deg,rgba(136,201,255,.34),rgba(129,137,255,.19));box-shadow:inset 0 1px rgba(255,255,255,.38),0 8px 22px rgba(48,118,211,.18);font-size:11px;font-weight:600;letter-spacing:.04em;cursor:pointer}
+.career-confirm:disabled{opacity:.3;cursor:not-allowed}
+.career-toast{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);padding:9px 16px;border:1px solid rgba(235,245,255,.24);border-radius:14px;background:rgba(17,29,61,.9);box-shadow:0 12px 30px rgba(0,0,0,.3);font-size:10px;opacity:0;pointer-events:none;transition:opacity .15s;white-space:nowrap}
+.career-toast.show{opacity:1}
+@media(max-height:430px) and (orientation:landscape){
+ #careerScreen{padding-top:max(7px,env(safe-area-inset-top));padding-bottom:max(7px,env(safe-area-inset-bottom));gap:7px}
+ #careerScreen.active{gap:7px}
+ .career-head{gap:9px}.career-back{width:32px;height:32px;flex-basis:32px}
+ .career-body{grid-template-columns:minmax(135px,.66fr) minmax(0,2.34fr);gap:8px}
+ .league-panel{padding:8px;gap:6px}.teams-panel{padding:8px 10px;gap:5px}
+ .conference-grid{gap:8px}.team-list{gap:4px}
+ .team-card{padding:3px 6px;gap:6px;border-radius:10px}
+ .team-crest{width:23px;height:23px;flex-basis:23px;border-radius:7px;font-size:7px}
+ .team-name{font-size:9px}.team-city{font-size:7px}
+ .career-bottom{min-height:42px;padding:5px 9px}.selected-club-mark{width:28px;height:28px;flex-basis:28px}
+ .career-confirm{padding:7px 14px}
+}
+@media(max-width:650px) and (orientation:landscape){
+ .career-body{grid-template-columns:125px minmax(0,1fr);gap:7px}
+ .league-panel{padding:8px}.league-choice{padding:7px}.league-mark{width:24px;height:24px;flex-basis:24px}
+ .league-name{font-size:10px}.league-note{font-size:7px}
+ .teams-panel{padding:8px}.conference-grid{gap:6px}
+ .team-list{grid-template-columns:1fr;grid-template-rows:repeat(11,minmax(0,1fr));gap:3px}
+ .team-card{padding:2px 5px}.team-crest{width:21px;height:21px;flex-basis:21px}
+ .team-city{display:none}.team-name{font-size:9px}
+}
+
 </style>
 </head>
 <body>
@@ -135,7 +207,7 @@ h1 span{display:block;color:transparent;background:linear-gradient(100deg,#fff 0
 <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 23.5 13.2 7h5.1L12 23.5H7Z" fill="#F2F8FF"/><path d="M15.5 23.5 21.7 7h4.8l-6.2 16.5h-4.8Z" fill="#A8D9FF"/><path d="M8.2 26h15.6" stroke="#F2F8FF" stroke-width="2.2" stroke-linecap="round"/></svg></div>
 <div><div class="brand-title">IDLE HOCKEY</div><div class="brand-sub">SIMULATOR</div></div>
 </div>
-<div class="top-right"><div class="status-pill"><span class="status-dot"></span> VERSION <span style="opacity:.42">/</span> 0.1.2</div></div>
+<div class="top-right"><div class="status-pill"><span class="status-dot"></span> VERSION <span style="opacity:.42">/</span> 0.1.3</div></div>
 </header>
 <section class="content" aria-label="Главный экран">
 <div class="copy">
@@ -162,9 +234,40 @@ h1 span{display:block;color:transparent;background:linear-gradient(100deg,#fff 0
 </div>
 </div>
 </section>
-<footer class="footer"><span>IDLE HOCKEY SIMULATOR · v0.1.2</span><span class="footer-right">BUILT FOR THE LOVE OF HOCKEY</span></footer>
+<footer class="footer"><span>IDLE HOCKEY SIMULATOR · v0.1.3</span><span class="footer-right">BUILT FOR THE LOVE OF HOCKEY</span></footer>
 </div>
 </main>
+
+<section id="careerScreen" aria-label="Создание новой карьеры">
+ <header class="career-head">
+  <button class="career-back" id="careerBack" type="button" aria-label="Назад">‹</button>
+  <div class="career-heading"><div class="career-eyebrow">НОВАЯ КАРЬЕРА · ШАГ 01</div><div class="career-title">Выбери свою лигу и клуб</div></div>
+  <div class="career-version">IDLE HOCKEY · 0.1.3</div>
+ </header>
+ <div class="career-body">
+  <aside class="league-panel">
+   <div class="panel-label">ВЫБОР ЛИГИ</div>
+   <button class="league-choice selected" type="button" data-league="KHL"><span class="league-mark">КХЛ</span><span><span class="league-name">Континентальная</span><span class="league-note">22 клуба · сезон 2026/27</span></span></button>
+   <button class="league-choice" type="button" disabled><span class="league-mark">ВХЛ</span><span><span class="league-name">Высшая лига</span><span class="league-note">Скоро</span></span></button>
+   <button class="league-choice" type="button" disabled><span class="league-mark">МХЛ</span><span><span class="league-name">Молодёжная лига</span><span class="league-note">Скоро</span></span></button>
+   <div class="league-foot">Сейчас доступна первая лига. Остальные добавим отдельными этапами.</div>
+  </aside>
+  <section class="teams-panel">
+   <div class="teams-top"><div class="teams-title">КЛУБЫ КХЛ</div><div class="teams-count">22 КОМАНДЫ · 2 КОНФЕРЕНЦИИ</div></div>
+   <div class="conference-grid">
+    <div class="conference"><div class="conference-title">ЗАПАД · 11</div><div class="team-list" id="westTeams"></div></div>
+    <div class="conference"><div class="conference-title">ВОСТОК · 11</div><div class="team-list" id="eastTeams"></div></div>
+   </div>
+  </section>
+ </div>
+ <footer class="career-bottom">
+  <div class="selected-club-mark" id="selectedClubMark">—</div>
+  <div class="selected-info"><div class="selected-label">ВЫБРАННЫЙ КЛУБ</div><div class="selected-name" id="selectedClubName">Выбери команду</div><div class="selected-city" id="selectedClubCity">Нажми на карточку клуба</div></div>
+  <button class="career-confirm" id="confirmClub" type="button" disabled>Подтвердить выбор <span aria-hidden="true">›</span></button>
+ </footer>
+ <div class="career-toast" id="careerToast" role="status" aria-live="polite"></div>
+</section>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{
@@ -191,5 +294,60 @@ h1 span{display:block;color:transparent;background:linear-gradient(100deg,#fff 0
  requestLandscape();
 })();
 </script>
+
+<script>
+(()=>{
+ const teams=[{"id":"ska","name":"СКА","city":"Санкт-Петербург","abbr":"СКА","conf":"WEST","color":"#c8d7e8"},{"id":"sp","name":"Спартак","city":"Москва","abbr":"СП","conf":"WEST","color":"#e24b59"},{"id":"tor","name":"Торпедо","city":"Нижний Новгород","abbr":"ТОР","conf":"WEST","color":"#45b58b"},{"id":"lada","name":"Лада","city":"Тольятти","abbr":"ЛАД","conf":"WEST","color":"#7fb5db"},{"id":"sochi","name":"Сочи","city":"Сочи","abbr":"СОЧ","conf":"WEST","color":"#d5d9e3"},{"id":"dinamo-minsk","name":"Динамо Минск","city":"Минск","abbr":"ДМ","conf":"WEST","color":"#6aa9e8"},{"id":"dynamo-moscow","name":"Динамо Москва","city":"Москва","abbr":"ДМ","conf":"WEST","color":"#80aee8"},{"id":"dragons","name":"Шанхайские Драконы","city":"Шанхай","abbr":"ШД","conf":"WEST","color":"#e45a57"},{"id":"lokomotiv","name":"Локомотив","city":"Ярославль","abbr":"ЛОК","conf":"WEST","color":"#d7dce5"},{"id":"severstal","name":"Северсталь","city":"Череповец","abbr":"СЕВ","conf":"WEST","color":"#e2b94d"},{"id":"cska","name":"ЦСКА","city":"Москва","abbr":"ЦСКА","conf":"WEST","color":"#d74b55"},{"id":"metallurg","name":"Металлург","city":"Магнитогорск","abbr":"МГ","conf":"EAST","color":"#d8e0ea"},{"id":"avangard","name":"Авангард","city":"Омск","abbr":"АВ","conf":"EAST","color":"#d64c4c"},{"id":"salavat","name":"Салават Юлаев","city":"Уфа","abbr":"СЮ","conf":"EAST","color":"#4eb78a"},{"id":"traktor","name":"Трактор","city":"Челябинск","abbr":"ТР","conf":"EAST","color":"#e6e9ef"},{"id":"akbars","name":"Ак Барс","city":"Казань","abbr":"АК","conf":"EAST","color":"#57bd92"},{"id":"avtomobilist","name":"Автомобилист","city":"Екатеринбург","abbr":"АВТ","conf":"EAST","color":"#d5a5df"},{"id":"sibir","name":"Сибирь","city":"Новосибирск","abbr":"СИБ","conf":"EAST","color":"#8abce8"},{"id":"neftekhimik","name":"Нефтехимик","city":"Нижнекамск","abbr":"НХ","conf":"EAST","color":"#e6e9ef"},{"id":"barys","name":"Барыс","city":"Астана","abbr":"БАР","conf":"EAST","color":"#54b9c9"},{"id":"admiral","name":"Адмирал","city":"Владивосток","abbr":"АДМ","conf":"EAST","color":"#5b9fc5"},{"id":"amur","name":"Амур","city":"Хабаровск","abbr":"АМ","conf":"EAST","color":"#d6b34b"}];
+ const careerScreen=document.getElementById('careerScreen');
+ const newCareer=document.getElementById('newCareer');
+ const back=document.getElementById('careerBack');
+ const confirm=document.getElementById('confirmClub');
+ const toast=document.getElementById('careerToast');
+ let selected=null;
+ const renderTeams=(conf,target)=>{
+  const root=document.getElementById(target);
+  root.innerHTML='';
+  teams.filter(t=>t.conf===conf).forEach(team=>{
+   const button=document.createElement('button');
+   button.type='button';button.className='team-card';button.dataset.team=team.id;
+   button.style.setProperty('--team-color',team.color);
+   button.innerHTML='<span class="team-crest"></span><span class="team-meta"><span class="team-name"></span><span class="team-city"></span></span>';
+   button.querySelector('.team-crest').textContent=team.abbr;
+   button.querySelector('.team-name').textContent=team.name;
+   button.querySelector('.team-city').textContent=team.city;
+   button.addEventListener('click',()=>selectTeam(team));
+   root.appendChild(button);
+  });
+ };
+ const selectTeam=team=>{
+  selected=team;
+  document.querySelectorAll('.team-card').forEach(el=>el.classList.toggle('selected',el.dataset.team===team.id));
+  document.getElementById('selectedClubMark').textContent=team.abbr;
+  document.getElementById('selectedClubMark').style.color=team.color;
+  document.getElementById('selectedClubName').textContent=team.name;
+  document.getElementById('selectedClubCity').textContent=team.city;
+  confirm.disabled=false;
+ };
+ const show=()=>{
+  careerScreen.classList.add('active');
+  newCareer.blur();
+ };
+ const hide=()=>careerScreen.classList.remove('active');
+ const showToast=message=>{
+  toast.textContent=message;toast.classList.add('show');
+  window.clearTimeout(showToast.timer);
+  showToast.timer=window.setTimeout(()=>toast.classList.remove('show'),2400);
+ };
+ renderTeams('WEST','westTeams');renderTeams('EAST','eastTeams');
+ newCareer.addEventListener('click',show);
+ back.addEventListener('click',hide);
+ confirm.addEventListener('click',()=>{
+  if(!selected)return;
+  showToast(selected.name+' · '+selected.city+' — выбор сохранён для следующего этапа.');
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&careerScreen.classList.contains('active'))hide();});
+})();
+</script>
+
 </body>
 </html>

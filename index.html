@@ -229,6 +229,51 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
  #careerScreen.active,#careerSettings.active{grid-template-rows:auto minmax(0,1fr) auto}
 }
 
+
+.dash-empty{min-height:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;border:1px solid rgba(235,245,255,.13);border-radius:19px;background:rgba(255,255,255,.035)}.dash-empty-icon{width:52px;height:52px;display:grid;place-items:center;border:1px solid rgba(190,224,255,.3);border-radius:18px;background:rgba(255,255,255,.08);font-size:24px;color:#bce6ff}.dash-empty b{font-size:16px;font-weight:500}.dash-empty span{max-width:420px;padding:0 18px;font-size:10px;color:rgba(222,235,255,.58)}.dash-empty small{font-size:8px;color:rgba(222,235,255,.35)}
+/* Club hub — first persistent career destination. */
+#clubDashboard{position:absolute!important;inset:0!important;z-index:25;display:none;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(9px,1.8vh,18px);padding:max(14px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));overflow:hidden;background:radial-gradient(ellipse at 82% 72%,rgba(38,132,205,.2),transparent 42%),linear-gradient(125deg,#090b20 0%,#14254e 56%,#0a1026 100%);box-sizing:border-box}
+#clubDashboard.active{display:grid}
+.dash-top{display:flex;align-items:center;gap:16px;min-width:0}
+.dash-brand{display:flex;align-items:center;gap:11px;min-width:0}
+.dash-emblem{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border:1px solid rgba(235,245,255,.35);border-radius:15px;background:linear-gradient(140deg,rgba(255,255,255,.2),rgba(120,174,255,.08));box-shadow:inset 0 1px rgba(255,255,255,.35);font-size:11px;font-weight:650}
+.dash-kicker,.dash-section-label,.feature-overline{font-size:9px;letter-spacing:.2em;color:rgba(220,237,255,.58)}
+.dash-club{font-size:19px;line-height:1.15;font-weight:600}.dash-city{font-size:9px;color:rgba(222,235,255,.48);font-weight:300}
+.dash-season{display:flex;align-items:center;gap:9px;margin-left:auto;padding:9px 14px;border:1px solid rgba(235,245,255,.2);border-radius:99px;background:rgba(255,255,255,.07);font-size:9px;letter-spacing:.12em;color:rgba(235,244,255,.76)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#8ee4ff;box-shadow:0 0 12px #8ee4ff}.dash-sep{opacity:.35}
+.dash-menu-btn{padding:9px 15px;border:1px solid rgba(190,224,255,.35);border-radius:12px;background:rgba(255,255,255,.08);font-size:10px;cursor:pointer}
+.dash-content{display:grid;grid-template-columns:minmax(190px,.28fr) minmax(0,1fr);gap:14px;min-height:0}
+.dash-side,.dash-main{min-height:0;border:1px solid rgba(233,243,255,.18);border-radius:22px;background:linear-gradient(145deg,rgba(239,247,255,.11),rgba(143,178,244,.04) 58%,rgba(224,235,255,.065));box-shadow:inset 0 1px rgba(255,255,255,.2),0 14px 40px rgba(0,0,0,.17);backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%)}
+.dash-side{display:flex;flex-direction:column;padding:14px;gap:14px}
+.manager-card{padding:12px;border:1px solid rgba(235,245,255,.14);border-radius:15px;background:rgba(255,255,255,.045)}
+.manager-name{font-size:17px;font-weight:600;margin-top:5px}.manager-role{font-size:8px;letter-spacing:.14em;color:rgba(222,235,255,.4);margin-top:3px}
+.dash-nav{display:grid;gap:5px}
+.dash-nav-item{display:flex;align-items:center;gap:10px;width:100%;padding:10px 11px;border:1px solid transparent;border-radius:12px;background:transparent;color:rgba(234,242,255,.68);text-align:left;font-size:11px;cursor:pointer}
+.dash-nav-item span{width:19px;text-align:center;color:#a8dfff;font-size:15px}
+.dash-nav-item.active{border-color:rgba(160,218,255,.32);background:linear-gradient(120deg,rgba(116,183,255,.2),rgba(145,145,255,.08));color:#fff}
+.dash-side-bottom{margin-top:auto;padding:11px;border:1px solid rgba(235,245,255,.12);border-radius:14px;background:rgba(255,255,255,.035)}
+.dash-setting-line{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:9px;color:rgba(223,235,255,.5)}.dash-setting-line b{font-size:8px;letter-spacing:.1em;color:rgba(230,242,255,.82);font-weight:500}
+.dash-main{padding:clamp(14px,2.1vw,25px);overflow:auto;scrollbar-width:none}.dash-main::-webkit-scrollbar{display:none}
+.dash-page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:clamp(13px,2vh,20px)}
+.dash-page-heading h2{margin:4px 0;font-size:clamp(20px,2.7vw,32px);line-height:1.1;font-weight:600}.dash-page-heading p{margin:4px 0 0;font-size:10px;color:rgba(222,235,255,.5);font-weight:300}
+.dash-date-card{padding:9px 12px;border:1px solid rgba(235,245,255,.13);border-radius:13px;background:rgba(255,255,255,.045);text-align:right}
+.dash-date-card span,.dash-date-card b{display:block;font-size:8px;letter-spacing:.13em;color:rgba(223,235,255,.48)}.dash-date-card b{margin-top:4px;color:#bce6ff;font-size:9px}
+.dash-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.dash-feature{position:relative;min-height:clamp(112px,19vh,170px);display:flex;flex-direction:column;align-items:flex-start;padding:15px;border:1px solid rgba(235,245,255,.15);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(140,179,245,.035));box-shadow:inset 0 1px rgba(255,255,255,.14)}
+.dash-feature-primary{background:linear-gradient(130deg,rgba(108,171,255,.25),rgba(120,129,244,.13) 58%,rgba(255,255,255,.06));border-color:rgba(166,219,255,.32)}
+.feature-icon{position:absolute;right:13px;top:10px;color:rgba(192,225,255,.52);font-size:19px}
+.feature-title{margin-top:8px;font-size:16px;font-weight:600;line-height:1.1}.feature-sub{margin-top:4px;font-size:9px;line-height:1.4;color:rgba(224,236,255,.52);font-weight:300}
+.feature-bottom{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:auto;padding-top:10px;font-size:8px;letter-spacing:.13em;color:rgba(230,242,255,.64)}
+.feature-arrow{font-size:15px}.feature-status{margin-top:auto;padding-top:10px;font-size:8px;letter-spacing:.13em;color:#9edbff}
+.dash-bottom-row{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:11px}
+.dash-note{display:flex;flex-direction:column;gap:5px;padding:11px 13px;border:1px solid rgba(235,245,255,.12);border-radius:14px;background:rgba(255,255,255,.04)}
+.dash-note>b{font-size:11px;font-weight:500}.dash-note>span{font-size:8px;line-height:1.4;color:rgba(222,235,255,.48);font-weight:300}
+.dash-note-secondary{background:rgba(255,255,255,.025)}
+.dash-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;color:rgba(218,230,255,.4);font-size:8px;letter-spacing:.18em}
+.dash-footer button{border:0;background:transparent;color:rgba(218,230,255,.65);font:inherit;letter-spacing:inherit;cursor:pointer}
+@media(max-height:500px) and (orientation:landscape){#clubDashboard{gap:7px;padding-top:max(7px,env(safe-area-inset-top));padding-bottom:max(7px,env(safe-area-inset-bottom))}.dash-top{gap:10px}.dash-emblem{width:34px;height:34px;flex-basis:34px}.dash-club{font-size:15px}.dash-side{padding:9px;gap:8px}.manager-card{padding:8px}.manager-name{font-size:14px}.dash-nav-item{padding:7px 8px;font-size:9px}.dash-main{padding:12px}.dash-page-heading{margin-bottom:9px}.dash-page-heading h2{font-size:21px}.dash-feature{min-height:95px;padding:10px}.dash-feature-grid{gap:7px}.dash-bottom-row{margin-top:7px;gap:7px}.dash-note{padding:8px}.dash-note>b{font-size:9px}.dash-note>span{font-size:7px}}
+@media(max-width:680px) and (orientation:landscape){#clubDashboard{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.dash-content{grid-template-columns:145px minmax(0,1fr);gap:7px}.dash-side{padding:8px}.dash-season{font-size:7px;padding:7px 9px}.dash-feature{padding:9px;min-height:88px}.dash-feature-grid{gap:6px}.dash-feature .feature-title{font-size:12px}.dash-bottom-row{grid-template-columns:1fr 1fr}.dash-page-heading p{font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -312,6 +357,37 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
 <button type="button" class="difficulty-option" data-difficulty="hard"><span class="difficulty-index">03 / ELITE</span><span class="difficulty-name">Хардкор</span><span class="difficulty-desc">Жёсткие ожидания, меньше права на ошибку.</span></button></div>
 <div style="height:14px"></div><div class="settings-card-title">СТАРТОВЫЕ УСЛОВИЯ</div><div class="settings-toggle-list" style="margin-top:0"><label class="settings-toggle"><span><strong>Начать с сезона 2026/27</strong><small>Стартовая дата — начало регулярного чемпионата</small></span><input class="toggle-control" type="checkbox" checked disabled></label><label class="settings-toggle"><span><strong>Полный контроль состава</strong><small>Самостоятельно управляй звеньями и заявкой</small></span><input class="toggle-control" id="fullRosterControl" type="checkbox" checked></label></div></section>
 </div><footer class="settings-bottom"><div class="settings-summary">СЕЗОН <b>2026/27</b> · ЛИГА <b>КХЛ</b> · <span id="settingsDifficultySummary">ПРОФИ</span></div><button class="settings-back" id="settingsCancel" type="button">Назад к клубам</button><button class="settings-submit" id="settingsSubmit" type="button">Подтвердить параметры ›</button></footer></section>
+<section id="clubDashboard" aria-label="Главный экран клуба">
+ <header class="dash-top">
+  <div class="dash-brand"><div class="dash-emblem" id="dashCrest">—</div><div><div class="dash-kicker">IDLE HOCKEY MANAGER</div><div class="dash-club" id="dashClubName">Твой клуб</div><div class="dash-city" id="dashClubCity"></div></div></div>
+  <div class="dash-season"><span class="live-dot"></span><span id="dashSeason">СЕЗОН 2026/27</span><span class="dash-sep">/</span><span id="dashDate">ПОДГОТОВКА К СЕЗОНУ</span></div>
+  <button class="dash-menu-btn" id="dashSave" type="button">Сохранить</button>
+ </header>
+ <div class="dash-content">
+  <aside class="dash-side">
+   <div class="manager-card"><div class="dash-section-label">ГЛАВНЫЙ ТРЕНЕР</div><div class="manager-name" id="dashManager">—</div><div class="manager-role">РУКОВОДИТЕЛЬ КЛУБА</div></div>
+   <div class="dash-nav">
+    <button class="dash-nav-item active" type="button" data-dash-page="overview"><span>◈</span> Обзор клуба</button>
+    <button class="dash-nav-item" type="button" data-dash-page="squad"><span>♙</span> Состав</button>
+    <button class="dash-nav-item" type="button" data-dash-page="calendar"><span>▦</span> Календарь</button>
+    <button class="dash-nav-item" type="button" data-dash-page="standings"><span>≋</span> Турнирная таблица</button>
+    <button class="dash-nav-item" type="button" data-dash-page="management"><span>⌘</span> Управление</button>
+   </div>
+   <div class="dash-side-bottom"><div class="dash-section-label">ПАРАМЕТРЫ КАРЬЕРЫ</div><div class="dash-setting-line"><span>Сложность</span><b id="dashDifficulty">ПРОФИ</b></div><div class="dash-setting-line"><span>Финансы</span><b id="dashFinance">РЕАЛИЗМ</b></div><div class="dash-setting-line"><span>Трансферы</span><b id="dashTransfers">РЕАЛИЗМ</b></div></div>
+  </aside>
+  <main class="dash-main" id="dashMain">
+   <div class="dash-page-heading"><div><div class="dash-section-label">ЦЕНТР УПРАВЛЕНИЯ</div><h2>Добро пожаловать в клуб</h2><p id="dashWelcome">Твоя история начинается здесь.</p></div><div class="dash-date-card"><span>ТЕКУЩИЙ ЭТАП</span><b>ПРЕДСЕЗОННАЯ ПОДГОТОВКА</b></div></div>
+   <div class="dash-feature-grid">
+    <article class="dash-feature dash-feature-primary"><div class="feature-overline">ТВОЯ ОРГАНИЗАЦИЯ</div><div class="feature-title" id="featureClubName">—</div><div class="feature-sub" id="featureClubCity">—</div><div class="feature-bottom"><span>КХЛ · 2026/27</span><span class="feature-arrow">↗</span></div></article>
+    <article class="dash-feature"><div class="feature-icon">♙</div><div class="feature-overline">СОСТАВ КОМАНДЫ</div><div class="feature-title">Формирование ростера</div><div class="feature-sub">Следующий этап разработки</div><div class="feature-status">ОЖИДАЕТ НАСТРОЙКИ</div></article>
+    <article class="dash-feature"><div class="feature-icon">▦</div><div class="feature-overline">КАЛЕНДАРЬ</div><div class="feature-title">Сезон 2026/27</div><div class="feature-sub">Календарь матчей будет подключён следующим этапом</div><div class="feature-status">НЕ СФОРМИРОВАН</div></article>
+    <article class="dash-feature"><div class="feature-icon">≋</div><div class="feature-overline">ЧЕМПИОНАТ</div><div class="feature-title">Турнирная таблица</div><div class="feature-sub">Статистика появится после создания игрового календаря</div><div class="feature-status">ОЖИДАЕТ СТАРТА</div></article>
+   </div>
+   <div class="dash-bottom-row"><div class="dash-note"><div class="dash-section-label">СЛЕДУЮЩАЯ ЦЕЛЬ</div><b>Подготовить клуб к новому сезону</b><span>Сначала сформируем состав, затем добавим календарь и симуляцию матчей.</span></div><div class="dash-note dash-note-secondary"><div class="dash-section-label">СОХРАНЕНИЕ</div><b id="dashSaveStatus">Карьера создана</b><span>Прогресс хранится на этом устройстве.</span></div></div>
+  </main>
+ </div>
+ <footer class="dash-footer"><span>IDLE HOCKEY SIMULATOR · v0.1.6</span><button id="dashMainMenu" type="button">В ГЛАВНОЕ МЕНЮ</button></footer>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 <script>
@@ -387,6 +463,57 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
  newCareer.addEventListener('click',show);
  back.addEventListener('click',hide);
  const settingsScreen=document.getElementById('careerSettings');
+ const dashboard=document.getElementById('clubDashboard');
+ const STORAGE_KEY='ihs-career-v1';
+ let currentCareer=null;
+ const persistCareer=career=>{
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(career));return true}
+  catch(error){console.warn('Career storage unavailable',error);return false}
+ };
+ const renderDashboard=career=>{
+  document.getElementById('dashCrest').textContent=career.clubAbbr;
+  document.getElementById('dashCrest').style.color=career.clubColor;
+  document.getElementById('dashClubName').textContent=career.clubName;
+  document.getElementById('dashClubCity').textContent=career.clubCity;
+  document.getElementById('dashManager').textContent=career.manager;
+  document.getElementById('dashSeason').textContent='СЕЗОН '+career.season;
+  document.getElementById('dashDate').textContent='ПОДГОТОВКА К СЕЗОНУ';
+  document.getElementById('dashDifficulty').textContent=({easy:'НОВИЧОК',normal:'ПРОФИ',hard:'ХАРДКОР'})[career.difficulty]||'ПРОФИ';
+  document.getElementById('dashFinance').textContent=career.realFinances?'РЕАЛИЗМ':'УПРОЩЕНО';
+  document.getElementById('dashTransfers').textContent=career.realTransfers?'РЕАЛИЗМ':'СВОБОДНО';
+  document.getElementById('featureClubName').textContent=career.clubName;
+  document.getElementById('featureClubCity').textContent=career.clubCity;
+  document.getElementById('dashWelcome').textContent=career.manager+', твоя история в '+career.clubName+' начинается здесь.';
+  document.getElementById('dashSaveStatus').textContent='Карьера сохранена';
+ };
+ const loadCareer=()=>{
+  try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return null;const career=JSON.parse(raw);return career&&career.club&&career.manager?career:null}
+  catch(error){return null}
+ };
+ document.getElementById('continueCareer').addEventListener('click',()=>{
+  const career=loadCareer();if(!career)return;
+  currentCareer=career;window.__IHS_PENDING_CAREER_CONFIG__=career;renderDashboard(career);
+  careerScreen.classList.remove('active');settingsScreen.classList.remove('active');dashboard.classList.add('active');
+ });
+ document.getElementById('dashSave').addEventListener('click',()=>{
+  if(!currentCareer)return;
+  currentCareer.lastSavedAt=new Date().toISOString();
+  const saved=persistCareer(currentCareer);
+  document.getElementById('dashSaveStatus').textContent=saved?'Карьера сохранена':'Не удалось сохранить';
+  const btn=document.getElementById('dashSave');btn.textContent=saved?'Сохранено ✓':'Повторить';window.setTimeout(()=>btn.textContent='Сохранить',1500);
+ });
+ document.getElementById('dashMainMenu').addEventListener('click',()=>dashboard.classList.remove('active'));
+ document.querySelectorAll('.dash-nav-item').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('.dash-nav-item').forEach(item=>item.classList.toggle('active',item===button));
+  const pages={overview:['Обзор клуба','Твоя история начинается здесь.'],squad:['Состав команды','Следующий этап — база игроков и формирование ростера.'],calendar:['Календарь сезона','Следующий этап — календарь КХЛ и симуляция матчей.'],standings:['Турнирная таблица','Таблица будет рассчитана после подключения игрового календаря.'],management:['Управление клубом','Финансы, контракты и трансферные решения появятся в следующих модулях.']};
+  const page=pages[button.dataset.dashPage];if(!page)return;
+  if(button.dataset.dashPage==='overview'){renderDashboard(currentCareer);return}
+  document.getElementById('dashMain').innerHTML='<div class="dash-page-heading"><div><div class="dash-section-label">IDLE HOCKEY · '+button.dataset.dashPage.toUpperCase()+'</div><h2></h2><p></p></div></div><div class="dash-empty"><div class="dash-empty-icon">✧</div><b>Этот раздел готовится к запуску</b><span></span><small>Карьера уже сохранена. Раздел будет подключён поэтапно.</small></div>';
+  document.querySelector('#dashMain h2').textContent=page[0];
+  document.querySelector('#dashMain .dash-page-heading p').textContent=page[1];
+  document.querySelector('#dashMain .dash-empty span').textContent=page[1];
+ }));
+
  const openSettings=()=>{
   if(!selected)return;
   document.getElementById('settingsClubCrest').textContent=selected.abbr;
@@ -407,9 +534,15 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
   const manager=document.getElementById('managerName').value.trim();
   if(!manager){document.getElementById('managerName').focus();showToast('Укажи имя главного тренера.');return;}
   const difficulty=document.querySelector('.difficulty-option.selected')?.dataset.difficulty||'normal';
-  window.__IHS_PENDING_CAREER_CONFIG__={league:'KHL',club:selected.id,manager,difficulty,realFinances:document.getElementById('realFinances').checked,realTransfers:document.getElementById('realTransfers').checked,fullRosterControl:document.getElementById('fullRosterControl').checked,season:'2026/27'};
-  settingsScreen.classList.remove('active');
-  showToast('Параметры '+selected.name+' подготовлены. Следующий этап — создание игрового мира.');
+  const career={id:'career-'+selected.id+'-'+Date.now(),league:'KHL',club:selected.id,clubName:selected.name,clubCity:selected.city,clubAbbr:selected.abbr,clubColor:selected.color,manager,difficulty,realFinances:document.getElementById('realFinances').checked,realTransfers:document.getElementById('realTransfers').checked,fullRosterControl:document.getElementById('fullRosterControl').checked,season:'2026/27',createdAt:new Date().toISOString(),lastSavedAt:new Date().toISOString()};
+  window.__IHS_PENDING_CAREER_CONFIG__=career;
+  currentCareer=career;
+  persistCareer(career);
+  renderDashboard(career);
+  settingsScreen.classList.remove('active');careerScreen.classList.remove('active');
+  dashboard.classList.add('active');
+  document.getElementById('continueCareer').disabled=false;
+  document.getElementById('saveHint').textContent=selected.name+' · '+manager;
  });
  confirm.addEventListener('click',openSettings);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&careerScreen.classList.contains('active'))hide();});

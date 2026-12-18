@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Idle Hockey">
 <meta name="description" content="Idle Hockey Simulator — хоккейный менеджер">
-<meta name="application-version" content="0.1.3">
+<meta name="application-version" content="0.1.4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -196,6 +196,23 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
  .team-city{display:none}.team-name{font-size:9px}
 }
 
+/* Career setup step 02 */
+#careerSettings{position:absolute;inset:0;z-index:6;display:none;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:max(12px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));overflow:hidden;background:radial-gradient(ellipse at 78% 68%,rgba(53,139,220,.2),transparent 44%),linear-gradient(125deg,rgba(8,10,29,.985),rgba(17,29,65,.985) 55%,rgba(8,11,26,.99))}
+#careerSettings.active{display:grid}.settings-main{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:14px;min-height:0}
+.settings-card{min-width:0;padding:16px;border:1px solid rgba(233,243,255,.19);border-radius:22px;background:linear-gradient(145deg,rgba(239,247,255,.12),rgba(143,178,244,.045) 58%,rgba(224,235,255,.075));box-shadow:inset 0 1px rgba(255,255,255,.22),0 14px 40px rgba(0,0,0,.18);backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%)}
+.settings-card-title{font-size:11px;letter-spacing:.16em;color:rgba(224,237,255,.7);margin-bottom:13px}.settings-field-label{display:block;font-size:9px;letter-spacing:.13em;color:rgba(224,237,255,.56);margin-bottom:7px}
+.manager-input{width:100%;height:43px;padding:0 13px;border:1px solid rgba(235,245,255,.25);border-radius:13px;background:rgba(255,255,255,.075);color:#f5f8ff;font:500 14px "Oswald",sans-serif;outline:none}.manager-input:focus{border-color:rgba(151,219,255,.75);box-shadow:0 0 0 3px rgba(112,185,255,.12)}.manager-input::placeholder{color:rgba(225,237,255,.35)}
+.settings-club-preview{display:flex;align-items:center;gap:10px;margin-top:16px;padding:11px;border:1px solid rgba(235,245,255,.13);border-radius:15px;background:rgba(255,255,255,.045)}
+.settings-club-crest{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid rgba(180,220,255,.35);border-radius:12px;background:rgba(128,184,255,.12);font-size:11px;font-weight:700}
+.settings-club-name{font-size:13px;font-weight:600}.settings-club-city{font-size:9px;color:rgba(223,235,255,.5);font-weight:300}
+.difficulty-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.difficulty-option{min-width:0;min-height:104px;padding:11px 9px;border:1px solid rgba(235,245,255,.16);border-radius:16px;background:rgba(255,255,255,.055);color:#f5f7ff;text-align:left;cursor:pointer}.difficulty-option.selected{border-color:rgba(151,219,255,.72);background:linear-gradient(135deg,rgba(109,184,255,.24),rgba(139,139,255,.13));box-shadow:inset 0 1px rgba(255,255,255,.24),0 0 18px rgba(87,165,255,.1)}
+.difficulty-index{display:block;font-size:9px;letter-spacing:.16em;color:#9fdcff;margin-bottom:9px}.difficulty-name{display:block;font-size:14px;font-weight:600}.difficulty-desc{display:block;margin-top:5px;font-size:9px;line-height:1.35;color:rgba(223,235,255,.53);font-weight:300}
+.settings-toggle-list{display:grid;gap:8px;margin-top:14px}.settings-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid rgba(235,245,255,.13);border-radius:13px;background:rgba(255,255,255,.045)}.settings-toggle strong{display:block;font-size:11px;font-weight:500}.settings-toggle small{display:block;margin-top:2px;color:rgba(223,235,255,.48);font-size:8px;font-weight:300}
+.toggle-control{appearance:none;width:38px;height:22px;flex:0 0 38px;border:1px solid rgba(235,245,255,.25);border-radius:99px;background:rgba(255,255,255,.12);position:relative;cursor:pointer;transition:background .15s}.toggle-control:before{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#e8f4ff;box-shadow:0 1px 5px #0006;transition:transform .15s}.toggle-control:checked{background:rgba(93,169,255,.65);border-color:rgba(160,220,255,.7)}.toggle-control:checked:before{transform:translateX(16px)}
+.settings-bottom{display:flex;align-items:center;gap:12px;padding:9px 13px;border:1px solid rgba(233,243,255,.19);border-radius:19px;background:linear-gradient(145deg,rgba(239,247,255,.12),rgba(143,178,244,.045));box-shadow:inset 0 1px rgba(255,255,255,.2)}.settings-summary{font-size:9px;color:rgba(223,235,255,.55);font-weight:300}.settings-summary b{color:#f5f8ff;font-weight:500}
+.settings-back,.settings-submit{padding:10px 16px;border:1px solid rgba(194,229,255,.35);border-radius:13px;background:rgba(255,255,255,.07);font-size:10px;font-weight:500;cursor:pointer}.settings-submit{margin-left:auto;background:linear-gradient(130deg,rgba(136,201,255,.34),rgba(129,137,255,.19));box-shadow:inset 0 1px rgba(255,255,255,.3)}
+@media(max-height:430px) and (orientation:landscape){#careerSettings{padding-top:max(7px,env(safe-area-inset-top));padding-bottom:max(7px,env(safe-area-inset-bottom));gap:7px}.settings-main{gap:8px}.settings-card{padding:10px 12px}.settings-card-title{margin-bottom:8px;font-size:9px}.manager-input{height:34px}.settings-club-preview{margin-top:8px;padding:7px}.settings-club-crest{width:30px;height:30px;flex-basis:30px}.difficulty-option{min-height:78px;padding:7px}.difficulty-index{margin-bottom:4px}.difficulty-name{font-size:12px}.settings-toggle-list{gap:5px;margin-top:8px}.settings-toggle{padding:6px 9px}.settings-bottom{padding:6px 9px}}
+@media(max-width:650px) and (orientation:landscape){#careerSettings{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.settings-main{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6px}.settings-card{padding:8px}.difficulty-list{gap:4px}.difficulty-option{padding:6px 5px;min-height:74px}.difficulty-name{font-size:10px}.difficulty-desc{font-size:7px}.settings-card-title{font-size:8px;letter-spacing:.1em}.settings-field-label{font-size:7px}.settings-toggle strong{font-size:9px}.settings-toggle small{font-size:7px}}
 </style>
 </head>
 <body>
@@ -207,7 +224,7 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
 <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 23.5 13.2 7h5.1L12 23.5H7Z" fill="#F2F8FF"/><path d="M15.5 23.5 21.7 7h4.8l-6.2 16.5h-4.8Z" fill="#A8D9FF"/><path d="M8.2 26h15.6" stroke="#F2F8FF" stroke-width="2.2" stroke-linecap="round"/></svg></div>
 <div><div class="brand-title">IDLE HOCKEY</div><div class="brand-sub">SIMULATOR</div></div>
 </div>
-<div class="top-right"><div class="status-pill"><span class="status-dot"></span> VERSION <span style="opacity:.42">/</span> 0.1.3</div></div>
+<div class="top-right"><div class="status-pill"><span class="status-dot"></span> VERSION <span style="opacity:.42">/</span> 0.1.4</div></div>
 </header>
 <section class="content" aria-label="Главный экран">
 <div class="copy">
@@ -234,7 +251,7 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
 </div>
 </div>
 </section>
-<footer class="footer"><span>IDLE HOCKEY SIMULATOR · v0.1.3</span><span class="footer-right">BUILT FOR THE LOVE OF HOCKEY</span></footer>
+<footer class="footer"><span>IDLE HOCKEY SIMULATOR · v0.1.4</span><span class="footer-right">BUILT FOR THE LOVE OF HOCKEY</span></footer>
 </div>
 </main>
 
@@ -268,6 +285,18 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
  <div class="career-toast" id="careerToast" role="status" aria-live="polite"></div>
 </section>
 
+<section id="careerSettings" aria-label="Параметры новой карьеры">
+<header class="career-head"><button class="career-back" id="settingsBack" type="button" aria-label="Назад">‹</button><div class="career-heading"><div class="career-eyebrow">НОВАЯ КАРЬЕРА · ШАГ 02</div><div class="career-title">Настрой свою историю</div></div><div class="career-version">IDLE HOCKEY · 0.1.4</div></header>
+<div class="settings-main">
+<section class="settings-card"><div class="settings-card-title">ТВОЙ ПРОФИЛЬ</div><label class="settings-field-label" for="managerName">ИМЯ ГЛАВНОГО ТРЕНЕРА</label><input class="manager-input" id="managerName" maxlength="28" autocomplete="off" placeholder="Например, Алексей Смирнов">
+<div class="settings-club-preview"><div class="settings-club-crest" id="settingsClubCrest">—</div><div><div class="settings-field-label" style="margin-bottom:3px">ТВОЙ КЛУБ</div><div class="settings-club-name" id="settingsClubName">Клуб не выбран</div><div class="settings-club-city" id="settingsClubCity"></div></div></div>
+<div class="settings-toggle-list"><label class="settings-toggle"><span><strong>Реалистичные финансы</strong><small>Бюджет и зарплатная ведомость клуба</small></span><input class="toggle-control" id="realFinances" type="checkbox" checked></label><label class="settings-toggle"><span><strong>Реалистичные трансферы</strong><small>Переговоры и ограничения переходов</small></span><input class="toggle-control" id="realTransfers" type="checkbox" checked></label></div></section>
+<section class="settings-card"><div class="settings-card-title">СЛОЖНОСТЬ УПРАВЛЕНИЯ</div><div class="difficulty-list" id="difficultyList">
+<button type="button" class="difficulty-option" data-difficulty="easy"><span class="difficulty-index">01 / EASY</span><span class="difficulty-name">Новичок</span><span class="difficulty-desc">Больше свободы и мягче требования руководства.</span></button>
+<button type="button" class="difficulty-option selected" data-difficulty="normal"><span class="difficulty-index">02 / PRO</span><span class="difficulty-name">Профи</span><span class="difficulty-desc">Сбалансированный вызов для опытного менеджера.</span></button>
+<button type="button" class="difficulty-option" data-difficulty="hard"><span class="difficulty-index">03 / ELITE</span><span class="difficulty-name">Хардкор</span><span class="difficulty-desc">Жёсткие ожидания, меньше права на ошибку.</span></button></div>
+<div style="height:14px"></div><div class="settings-card-title">СТАРТОВЫЕ УСЛОВИЯ</div><div class="settings-toggle-list" style="margin-top:0"><label class="settings-toggle"><span><strong>Начать с сезона 2026/27</strong><small>Стартовая дата — начало регулярного чемпионата</small></span><input class="toggle-control" type="checkbox" checked disabled></label><label class="settings-toggle"><span><strong>Полный контроль состава</strong><small>Самостоятельно управляй звеньями и заявкой</small></span><input class="toggle-control" id="fullRosterControl" type="checkbox" checked></label></div></section>
+</div><footer class="settings-bottom"><div class="settings-summary">СЕЗОН <b>2026/27</b> · ЛИГА <b>КХЛ</b> · <span id="settingsDifficultySummary">ПРОФИ</span></div><button class="settings-back" id="settingsCancel" type="button">Назад к клубам</button><button class="settings-submit" id="settingsSubmit" type="button">Подтвердить параметры ›</button></footer></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{
@@ -341,10 +370,32 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
  renderTeams('WEST','westTeams');renderTeams('EAST','eastTeams');
  newCareer.addEventListener('click',show);
  back.addEventListener('click',hide);
- confirm.addEventListener('click',()=>{
+ const settingsScreen=document.getElementById('careerSettings');
+ const openSettings=()=>{
   if(!selected)return;
-  showToast(selected.name+' · '+selected.city+' — выбор сохранён для следующего этапа.');
+  document.getElementById('settingsClubCrest').textContent=selected.abbr;
+  document.getElementById('settingsClubCrest').style.color=selected.color;
+  document.getElementById('settingsClubName').textContent=selected.name;
+  document.getElementById('settingsClubCity').textContent=selected.city;
+  careerScreen.classList.remove('active');settingsScreen.classList.add('active');
+ };
+ const closeSettings=()=>{settingsScreen.classList.remove('active');careerScreen.classList.add('active');};
+ document.getElementById('settingsBack').addEventListener('click',closeSettings);
+ document.getElementById('settingsCancel').addEventListener('click',closeSettings);
+ document.querySelectorAll('.difficulty-option').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('.difficulty-option').forEach(item=>item.classList.toggle('selected',item===button));
+  const names={easy:'НОВИЧОК',normal:'ПРОФИ',hard:'ХАРДКОР'};
+  document.getElementById('settingsDifficultySummary').textContent=names[button.dataset.difficulty];
+ }));
+ document.getElementById('settingsSubmit').addEventListener('click',()=>{
+  const manager=document.getElementById('managerName').value.trim();
+  if(!manager){document.getElementById('managerName').focus();showToast('Укажи имя главного тренера.');return;}
+  const difficulty=document.querySelector('.difficulty-option.selected')?.dataset.difficulty||'normal';
+  window.__IHS_PENDING_CAREER_CONFIG__={league:'KHL',club:selected.id,manager,difficulty,realFinances:document.getElementById('realFinances').checked,realTransfers:document.getElementById('realTransfers').checked,fullRosterControl:document.getElementById('fullRosterControl').checked,season:'2026/27'};
+  settingsScreen.classList.remove('active');
+  showToast('Параметры '+selected.name+' подготовлены. Следующий этап — создание игрового мира.');
  });
+ confirm.addEventListener('click',openSettings);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&careerScreen.classList.contains('active'))hide();});
 })();
 </script>

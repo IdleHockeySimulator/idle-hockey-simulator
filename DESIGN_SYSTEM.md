@@ -29,7 +29,7 @@ This document is the mandatory visual standard for every future screen, button, 
 - Never sacrifice readability for translucency or decorative effects.
 
 ## Motion and polish
-- Subtle ambient drift, glass reflections, and short interaction transitions are welcome.
+- Keep every screen visually static by default: no drifting backgrounds, sweeping reflections, pulsing elements, or auto-playing decorative motion. Interaction feedback may use only short, restrained transitions.
 - Avoid excessive glow, constant distracting motion, and heavy animation.
 - Support prefers-reduced-motion.
 
@@ -40,3 +40,10 @@ This document is the mandatory visual standard for every future screen, button, 
 
 ## Reference direction
 The user's supplied references define the intended appearance: Apple Liquid Glass / iOS 26-style translucent controls, floating glass panels, luminous blue-violet surfaces, glossy icon tiles, and dark layered backgrounds. Apply this standard consistently to every new UI element.
+
+
+## Career setup flow
+- Step 01: select a league and club. Group clubs by conference and keep the full selection list visible in landscape.
+- Step 02: configure manager profile, management difficulty, financial realism, transfer realism, and roster control.
+- Preserve the selected club when navigating back from step 02 to step 01.
+- Do not claim a career is saved or playable until persistent save data and the simulation world are implemented.

@@ -1,4 +1,4 @@
-const CACHE='idle-hockey-v0.1.3';
+const CACHE='idle-hockey-v0.1.4';
 const CORE=['./','./index.html','./manifest.webmanifest','./landscape.css?v=4','./icon.svg'];
 
 self.addEventListener('install',event=>{

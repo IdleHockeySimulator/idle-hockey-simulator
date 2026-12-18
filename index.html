@@ -464,6 +464,7 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
  back.addEventListener('click',hide);
  const settingsScreen=document.getElementById('careerSettings');
  const dashboard=document.getElementById('clubDashboard');
+ const dashboardOverview=document.getElementById('dashMain').innerHTML;
  const STORAGE_KEY='ihs-career-v1';
  let currentCareer=null;
  const persistCareer=career=>{
@@ -507,7 +508,7 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
   document.querySelectorAll('.dash-nav-item').forEach(item=>item.classList.toggle('active',item===button));
   const pages={overview:['Обзор клуба','Твоя история начинается здесь.'],squad:['Состав команды','Следующий этап — база игроков и формирование ростера.'],calendar:['Календарь сезона','Следующий этап — календарь КХЛ и симуляция матчей.'],standings:['Турнирная таблица','Таблица будет рассчитана после подключения игрового календаря.'],management:['Управление клубом','Финансы, контракты и трансферные решения появятся в следующих модулях.']};
   const page=pages[button.dataset.dashPage];if(!page)return;
-  if(button.dataset.dashPage==='overview'){renderDashboard(currentCareer);return}
+  if(button.dataset.dashPage==='overview'){document.getElementById('dashMain').innerHTML=dashboardOverview;renderDashboard(currentCareer);return}
   document.getElementById('dashMain').innerHTML='<div class="dash-page-heading"><div><div class="dash-section-label">IDLE HOCKEY · '+button.dataset.dashPage.toUpperCase()+'</div><h2></h2><p></p></div></div><div class="dash-empty"><div class="dash-empty-icon">✧</div><b>Этот раздел готовится к запуску</b><span></span><small>Карьера уже сохранена. Раздел будет подключён поэтапно.</small></div>';
   document.querySelector('#dashMain h2').textContent=page[0];
   document.querySelector('#dashMain .dash-page-heading p').textContent=page[1];
@@ -545,6 +546,8 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
   document.getElementById('saveHint').textContent=selected.name+' · '+manager;
  });
  confirm.addEventListener('click',openSettings);
+ const existingCareer=loadCareer();
+ if(existingCareer){document.getElementById('continueCareer').disabled=false;document.getElementById('saveHint').textContent=existingCareer.clubName+' · '+existingCareer.manager;}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&careerScreen.classList.contains('active'))hide();});
 })();
 </script>

@@ -1,4 +1,4 @@
-/* Idle Hockey Simulator — landscape-only layout foundation */
+/* Idle Hockey Simulator — responsive landscape foundation for mobile and desktop */
 :root{color-scheme:dark}
 html,body{width:100%;min-height:100%;margin:0;overflow-x:hidden}
 @media (orientation:landscape){
@@ -11,7 +11,7 @@ html,body{width:100%;min-height:100%;margin:0;overflow-x:hidden}
  .nav{left:50%;right:auto;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:min(720px,calc(100% - 32px));max-width:720px}
  .player-profile-card{width:100%;max-width:100%!important;padding-left:max(28px,calc((100vw - 1000px)/2))!important;padding-right:max(28px,calc((100vw - 1000px)/2))!important}
 }
-@media (orientation:portrait){
+@media (orientation:portrait) and (hover:none) and (pointer:coarse){
  html,body{width:100%;height:100%;overflow:hidden!important}
  body>.app,body>.nav,body>.toast,body>.player-profile-modal{visibility:hidden!important;pointer-events:none!important}
  html::after{content:"ПОВЕРНИТЕ УСТРОЙСТВО";position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:32px;text-align:center;color:#f7f6f2;background:radial-gradient(ellipse at 50% 20%,rgba(214,163,108,.16),transparent 55%),linear-gradient(145deg,#17181b,#08090b);font:800 clamp(18px,5vw,26px)/1.3 system-ui,-apple-system,sans-serif;letter-spacing:.12em}

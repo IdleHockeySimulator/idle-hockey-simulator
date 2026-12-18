@@ -274,6 +274,80 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
 @media(max-height:500px) and (orientation:landscape){#clubDashboard{gap:7px;padding-top:max(7px,env(safe-area-inset-top));padding-bottom:max(7px,env(safe-area-inset-bottom))}.dash-top{gap:10px}.dash-emblem{width:34px;height:34px;flex-basis:34px}.dash-club{font-size:15px}.dash-side{padding:9px;gap:8px}.manager-card{padding:8px}.manager-name{font-size:14px}.dash-nav-item{padding:7px 8px;font-size:9px}.dash-main{padding:12px}.dash-page-heading{margin-bottom:9px}.dash-page-heading h2{font-size:21px}.dash-feature{min-height:95px;padding:10px}.dash-feature-grid{gap:7px}.dash-bottom-row{margin-top:7px;gap:7px}.dash-note{padding:8px}.dash-note>b{font-size:9px}.dash-note>span{font-size:7px}}
 @media(max-width:680px) and (orientation:landscape){#clubDashboard{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.dash-content{grid-template-columns:145px minmax(0,1fr);gap:7px}.dash-side{padding:8px}.dash-season{font-size:7px;padding:7px 9px}.dash-feature{padding:9px;min-height:88px}.dash-feature-grid{gap:6px}.dash-feature .feature-title{font-size:12px}.dash-bottom-row{grid-template-columns:1fr 1fr}.dash-page-heading p{font-size:8px}}
 
+
+/* Appearance preferences — persistent global Liquid Glass themes. */
+.appearance-open{width:37px;height:37px;display:grid;place-items:center;border:1px solid rgba(235,245,255,.25);border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(145,183,255,.055));box-shadow:inset 0 1px rgba(255,255,255,.25);font-size:18px;color:rgba(242,248,255,.86);cursor:pointer}
+.appearance-open:active{transform:scale(.96)}
+.dash-actions{display:flex;align-items:center;gap:8px;margin-left:0}
+.appearance-modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:18px}
+.appearance-modal.open{display:grid}
+.appearance-backdrop{position:absolute;inset:0;background:rgba(3,6,18,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.appearance-dialog{position:relative;width:min(620px,94vw);padding:clamp(17px,3vw,27px);border:1px solid rgba(238,247,255,.3);border-radius:24px;background:linear-gradient(145deg,rgba(226,240,255,.2),rgba(83,116,181,.18) 55%,rgba(15,26,55,.82));box-shadow:inset 0 1px rgba(255,255,255,.3),0 28px 90px rgba(0,0,0,.45);backdrop-filter:blur(38px) saturate(170%);-webkit-backdrop-filter:blur(38px) saturate(170%)}
+.appearance-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+.appearance-head h2{margin:5px 0 3px;font-size:clamp(21px,3vw,28px);font-weight:600}
+.appearance-head p{margin:0;font-size:10px;color:rgba(229,240,255,.62);font-weight:300}
+.appearance-close{width:32px;height:32px;border:1px solid rgba(238,247,255,.22);border-radius:11px;background:rgba(255,255,255,.08);font-size:22px;cursor:pointer}
+.theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.theme-option{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;padding:10px;border:1px solid rgba(234,244,255,.18);border-radius:16px;background:rgba(255,255,255,.055);text-align:left;cursor:pointer}
+.theme-option.selected{border-color:rgba(158,220,255,.75);background:rgba(117,180,255,.14);box-shadow:inset 0 1px rgba(255,255,255,.16),0 0 22px rgba(105,174,255,.12)}
+.theme-preview{width:100%;height:68px;display:flex;align-items:flex-end;gap:5px;padding:8px;border:1px solid rgba(255,255,255,.24);border-radius:11px;overflow:hidden}
+.theme-preview i{display:block;height:45%;flex:1;border:1px solid rgba(255,255,255,.28);border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.15);backdrop-filter:blur(5px)}
+.theme-preview i:nth-child(2){height:70%}.theme-preview i:nth-child(3){height:56%}
+.preview-graphite{background:linear-gradient(135deg,#17191e,#41454c)}
+.preview-graphite i{background:rgba(230,235,242,.16)}
+.preview-blue{background:linear-gradient(135deg,#0b1535,#315b9d)}
+.preview-blue i{background:rgba(155,205,255,.24)}
+.preview-white{background:linear-gradient(135deg,#f5f7fa,#cbd3de)}
+.preview-white i{background:rgba(70,87,111,.16);border-color:rgba(60,75,95,.2)}
+.theme-option b{font-size:12px;font-weight:600}.theme-option small{font-size:9px;color:rgba(226,238,255,.55);font-weight:300}
+.theme-check{position:absolute;right:10px;top:10px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#a9ddff;color:#10203c;font-size:11px;opacity:0}
+.theme-option.selected .theme-check{opacity:1}
+.appearance-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:13px;border-top:1px solid rgba(235,245,255,.13)}
+.appearance-foot>span{font-size:9px;color:rgba(225,237,255,.48)}
+.appearance-done{padding:9px 18px;border:1px solid rgba(191,228,255,.42);border-radius:12px;background:linear-gradient(130deg,rgba(132,196,255,.3),rgba(137,146,255,.16));font-size:11px;cursor:pointer}
+/* Graphite palette */
+:root[data-ihs-theme="graphite"]{color-scheme:dark;--white:#f0f1f3;--muted:rgba(226,229,234,.62);--edge:rgba(239,241,245,.25);--glass:rgba(225,230,238,.09);--ice:#d4dce7;--violet:#aeb8c8}
+:root[data-ihs-theme="graphite"] .app{background:radial-gradient(ellipse at 12% 18%,rgba(155,165,180,.17),transparent 37%),radial-gradient(ellipse at 88% 78%,rgba(110,121,139,.16),transparent 36%),linear-gradient(125deg,#101216 0%,#282d35 48%,#111419 100%)}
+:root[data-ihs-theme="graphite"] .ambient{background:radial-gradient(ellipse at 42% 42%,rgba(206,215,228,.12),transparent 27%),radial-gradient(ellipse at 70% 65%,rgba(151,164,183,.09),transparent 28%)}
+:root[data-ihs-theme="graphite"] .liquid{box-shadow:inset 0 0 90px rgba(210,220,235,.06),0 0 100px rgba(160,170,188,.04)}
+:root[data-ihs-theme="graphite"] #careerScreen,:root[data-ihs-theme="graphite"] #careerSettings,:root[data-ihs-theme="graphite"] #clubDashboard{background:radial-gradient(ellipse at 82% 72%,rgba(157,171,192,.12),transparent 42%),linear-gradient(125deg,#101216,#292e36 55%,#11151a)}
+:root[data-ihs-theme="graphite"] .dash-feature-primary,:root[data-ihs-theme="graphite"] .career-confirm{background:linear-gradient(135deg,rgba(203,213,228,.22),rgba(115,127,146,.13))}
+:root[data-ihs-theme="graphite"] .dash-nav-item.active{background:linear-gradient(120deg,rgba(190,203,222,.18),rgba(140,151,168,.08));border-color:rgba(213,222,235,.27)}
+:root[data-ihs-theme="graphite"] .live-dot,:root[data-ihs-theme="graphite"] .float-dot{background:#d9e2ef;box-shadow:0 0 12px #d9e2ef}
+/* White palette */
+:root[data-ihs-theme="white"]{color-scheme:light;--white:#202735;--muted:rgba(36,47,63,.68);--edge:rgba(55,69,89,.2);--glass:rgba(255,255,255,.62);--ice:#547da9;--violet:#7184b2}
+:root[data-ihs-theme="white"] .app{background:radial-gradient(ellipse at 12% 18%,rgba(119,158,205,.24),transparent 37%),radial-gradient(ellipse at 88% 78%,rgba(167,190,218,.26),transparent 36%),linear-gradient(125deg,#edf1f6 0%,#dce4ee 48%,#f4f6f9 100%);color:#202735}
+:root[data-ihs-theme="white"] .ambient{background:radial-gradient(ellipse at 42% 42%,rgba(103,143,190,.16),transparent 27%),radial-gradient(ellipse at 70% 65%,rgba(160,184,212,.14),transparent 28%)}
+:root[data-ihs-theme="white"] .liquid{border-color:rgba(76,99,130,.13);box-shadow:inset 0 0 90px rgba(100,132,174,.08),0 0 100px rgba(85,117,158,.05)}
+:root[data-ihs-theme="white"] .brand-sub,:root[data-ihs-theme="white"] .status-pill,:root[data-ihs-theme="white"] .footer,:root[data-ihs-theme="white"] .description,:root[data-ihs-theme="white"] .kicker{color:rgba(36,51,72,.68)}
+:root[data-ihs-theme="white"] h1 span{background:linear-gradient(100deg,#202735 0%,#496b91 48%,#7485ac 100%);background-clip:text;-webkit-background-clip:text}
+:root[data-ihs-theme="white"] .glass-button,:root[data-ihs-theme="white"] .brand-icon,:root[data-ihs-theme="white"] .status-pill,:root[data-ihs-theme="white"] .float-label{color:#26354a;border-color:rgba(62,82,110,.22);background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(214,226,240,.48));box-shadow:inset 0 1px rgba(255,255,255,.85),0 10px 28px rgba(61,82,112,.1)}
+:root[data-ihs-theme="white"] .button-text small,:root[data-ihs-theme="white"] .float-label{color:rgba(40,56,76,.65)}
+:root[data-ihs-theme="white"] .glass-button.primary{background:linear-gradient(135deg,rgba(169,203,237,.85),rgba(191,204,231,.7));border-color:rgba(73,112,157,.38)}
+:root[data-ihs-theme="white"] .rink{background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(196,214,235,.42) 48%,rgba(255,255,255,.7));border-color:rgba(74,99,132,.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 30px 80px rgba(57,78,107,.14)}
+:root[data-ihs-theme="white"] .rink-markings{border-color:rgba(71,104,144,.3)}
+:root[data-ihs-theme="white"] .rink-markings:before,:root[data-ihs-theme="white"] .rink-markings:after{border-color:rgba(71,104,144,.3)}
+:root[data-ihs-theme="white"] .puck{background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.95),rgba(165,193,223,.56) 45%,rgba(89,119,155,.32) 76%);border-color:rgba(72,101,138,.42)}
+:root[data-ihs-theme="white"] #careerScreen,:root[data-ihs-theme="white"] #careerSettings,:root[data-ihs-theme="white"] #clubDashboard{background:radial-gradient(ellipse at 82% 72%,rgba(119,158,205,.22),transparent 42%),linear-gradient(125deg,#edf1f6,#dce5ef 55%,#f4f6f9);color:#202735}
+:root[data-ihs-theme="white"] .league-panel,:root[data-ihs-theme="white"] .teams-panel,:root[data-ihs-theme="white"] .career-bottom,:root[data-ihs-theme="white"] .dash-side,:root[data-ihs-theme="white"] .dash-main,:root[data-ihs-theme="white"] .dash-feature,:root[data-ihs-theme="white"] .dash-note,:root[data-ihs-theme="white"] .manager-card,:root[data-ihs-theme="white"] .dash-side-bottom{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(224,232,242,.57));border-color:rgba(71,89,114,.2);box-shadow:inset 0 1px rgba(255,255,255,.9),0 12px 30px rgba(61,82,112,.08)}
+:root[data-ihs-theme="white"] .dash-club,:root[data-ihs-theme="white"] .dash-page-heading h2,:root[data-ihs-theme="white"] .manager-name,:root[data-ihs-theme="white"] .dash-feature .feature-title,:root[data-ihs-theme="white"] .dash-note>b,:root[data-ihs-theme="white"] .selected-name,:root[data-ihs-theme="white"] .career-title,:root[data-ihs-theme="white"] .teams-title,:root[data-ihs-theme="white"] .team-name,:root[data-ihs-theme="white"] .league-name{color:#202735}
+:root[data-ihs-theme="white"] .dash-section-label,:root[data-ihs-theme="white"] .dash-kicker,:root[data-ihs-theme="white"] .dash-city,:root[data-ihs-theme="white"] .dash-page-heading p,:root[data-ihs-theme="white"] .dash-setting-line,:root[data-ihs-theme="white"] .feature-sub,:root[data-ihs-theme="white"] .dash-note>span,:root[data-ihs-theme="white"] .manager-role,:root[data-ihs-theme="white"] .dash-footer,:root[data-ihs-theme="white"] .dash-footer button,:root[data-ihs-theme="white"] .feature-overline,:root[data-ihs-theme="white"] .teams-count,:root[data-ihs-theme="white"] .conference-title,:root[data-ihs-theme="white"] .team-city,:root[data-ihs-theme="white"] .selected-label,:root[data-ihs-theme="white"] .selected-city,:root[data-ihs-theme="white"] .career-eyebrow,:root[data-ihs-theme="white"] .career-version,:root[data-ihs-theme="white"] .panel-label{color:rgba(39,53,73,.62)}
+:root[data-ihs-theme="white"] .dash-nav-item{color:rgba(35,49,68,.76)}
+:root[data-ihs-theme="white"] .dash-nav-item.active{color:#263d5a;background:rgba(109,151,198,.17);border-color:rgba(77,113,154,.25)}
+:root[data-ihs-theme="white"] .team-card,:root[data-ihs-theme="white"] .league-choice{background:rgba(255,255,255,.54);color:#253349;border-color:rgba(62,82,110,.16)}
+:root[data-ihs-theme="white"] .team-card.selected,:root[data-ihs-theme="white"] .league-choice.selected{background:rgba(139,181,224,.32);border-color:rgba(65,111,161,.48)}
+:root[data-ihs-theme="white"] .career-confirm,:root[data-ihs-theme="white"] .dash-menu-btn,:root[data-ihs-theme="white"] .appearance-open{color:#253349;background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(194,211,231,.68));border-color:rgba(68,96,131,.26)}
+:root[data-ihs-theme="white"] .dash-emblem,:root[data-ihs-theme="white"] .selected-club-mark{color:#3d5878;background:rgba(255,255,255,.55);border-color:rgba(63,89,122,.24)}
+:root[data-ihs-theme="white"] .appearance-dialog{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(219,229,241,.94));border-color:rgba(65,84,110,.22);color:#202735}
+:root[data-ihs-theme="white"] .appearance-head p,:root[data-ihs-theme="white"] .appearance-foot>span,:root[data-ihs-theme="white"] .theme-option small{color:rgba(39,53,73,.62)}
+:root[data-ihs-theme="white"] .theme-option{background:rgba(255,255,255,.55);border-color:rgba(60,80,107,.17);color:#26354a}
+:root[data-ihs-theme="white"] .theme-option.selected{border-color:#7399c2;background:rgba(142,180,220,.25)}
+:root[data-ihs-theme="white"] .theme-check{background:#547da9;color:white}
+:root[data-ihs-theme="white"] .appearance-close,:root[data-ihs-theme="white"] .appearance-done{color:#253349;background:rgba(255,255,255,.65);border-color:rgba(60,80,107,.22)}
+:root[data-ihs-theme="white"] .dash-date-card,:root[data-ihs-theme="white"] .dash-empty{background:rgba(255,255,255,.5);border-color:rgba(60,80,107,.18)}
+:root[data-ihs-theme="white"] .dash-date-card span,:root[data-ihs-theme="white"] .dash-date-card b,:root[data-ihs-theme="white"] .dash-empty span,:root[data-ihs-theme="white"] .dash-empty small{color:rgba(39,53,73,.6)}
+@media(max-width:620px) and (orientation:landscape){.theme-preview{height:48px}.appearance-dialog{padding:14px}.appearance-head{margin-bottom:12px}.theme-options{gap:7px}.theme-option{padding:7px}.theme-option b{font-size:10px}.theme-option small{font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -285,7 +359,7 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
 <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 23.5 13.2 7h5.1L12 23.5H7Z" fill="#F2F8FF"/><path d="M15.5 23.5 21.7 7h4.8l-6.2 16.5h-4.8Z" fill="#A8D9FF"/><path d="M8.2 26h15.6" stroke="#F2F8FF" stroke-width="2.2" stroke-linecap="round"/></svg></div>
 <div><div class="brand-title">IDLE HOCKEY</div><div class="brand-sub">SIMULATOR</div></div>
 </div>
-<div class="top-right"><div class="status-pill"><span class="status-dot"></span> VERSION <span style="opacity:.42">/</span> 0.1.6</div></div>
+<div class="top-right"><button class="appearance-open" id="homeAppearance" type="button" aria-label="Настройки оформления" title="Настройки оформления">⚙</button><div class="status-pill"><span class="status-dot"></span> VERSION <span style="opacity:.42">/</span> 0.1.6</div></div>
 </header>
 <section class="content" aria-label="Главный экран">
 <div class="copy">
@@ -361,7 +435,7 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
  <header class="dash-top">
   <div class="dash-brand"><div class="dash-emblem" id="dashCrest">—</div><div><div class="dash-kicker">IDLE HOCKEY MANAGER</div><div class="dash-club" id="dashClubName">Твой клуб</div><div class="dash-city" id="dashClubCity"></div></div></div>
   <div class="dash-season"><span class="live-dot"></span><span id="dashSeason">СЕЗОН 2026/27</span><span class="dash-sep">/</span><span id="dashDate">ПОДГОТОВКА К СЕЗОНУ</span></div>
-  <button class="dash-menu-btn" id="dashSave" type="button">Сохранить</button>
+  <div class="dash-actions"><button class="appearance-open" id="dashAppearance" type="button" aria-label="Настройки оформления" title="Настройки оформления">⚙</button><button class="dash-menu-btn" id="dashSave" type="button">Сохранить</button></div>
  </header>
  <div class="dash-content">
   <aside class="dash-side">
@@ -387,6 +461,18 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
   </main>
  </div>
  <footer class="dash-footer"><span>IDLE HOCKEY SIMULATOR · v0.1.6</span><button id="dashMainMenu" type="button">В ГЛАВНОЕ МЕНЮ</button></footer>
+</section>
+<section id="appearanceModal" class="appearance-modal" aria-hidden="true" aria-label="Настройки оформления">
+ <div class="appearance-backdrop" data-appearance-close></div>
+ <div class="appearance-dialog" role="dialog" aria-modal="true" aria-labelledby="appearanceTitle">
+  <header class="appearance-head"><div><div class="dash-section-label">ПЕРСОНАЛИЗАЦИЯ</div><h2 id="appearanceTitle">Оформление игры</h2><p>Выбери цветовую тему интерфейса</p></div><button class="appearance-close" type="button" data-appearance-close aria-label="Закрыть">×</button></header>
+  <div class="theme-options" role="group" aria-label="Цветовая тема">
+   <button class="theme-option" type="button" data-theme-choice="graphite" aria-pressed="false"><span class="theme-preview preview-graphite"><i></i><i></i><i></i></span><b>Тёмно-серая</b><small>Графит · серебро</small><span class="theme-check">✓</span></button>
+   <button class="theme-option selected" type="button" data-theme-choice="blue" aria-pressed="true"><span class="theme-preview preview-blue"><i></i><i></i><i></i></span><b>Синяя</b><small>Фирменная палитра</small><span class="theme-check">✓</span></button>
+   <button class="theme-option" type="button" data-theme-choice="white" aria-pressed="false"><span class="theme-preview preview-white"><i></i><i></i><i></i></span><b>Белая</b><small>Светлая · минимализм</small><span class="theme-check">✓</span></button>
+  </div>
+  <div class="appearance-foot"><span>Тема применяется ко всем экранам игры</span><button class="appearance-done" type="button" data-appearance-close>Готово</button></div>
+ </div>
 </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
@@ -463,6 +549,27 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
  newCareer.addEventListener('click',show);
  back.addEventListener('click',hide);
  const settingsScreen=document.getElementById('careerSettings');
+ const appearanceModal=document.getElementById('appearanceModal');
+ const THEME_KEY='ihs-appearance-theme';
+ const themeNames={graphite:'Тёмно-серая',blue:'Синяя',white:'Белая'};
+ const applyTheme=theme=>{
+  const safe=['graphite','blue','white'].includes(theme)?theme:'blue';
+  document.documentElement.dataset.ihsTheme=safe;
+  document.querySelectorAll('[data-theme-choice]').forEach(button=>{
+   const active=button.dataset.themeChoice===safe;
+   button.classList.toggle('selected',active);
+   button.setAttribute('aria-pressed',String(active));
+  });
+  try{localStorage.setItem(THEME_KEY,safe)}catch(error){console.warn('Theme preference unavailable',error)}
+ };
+ const openAppearance=()=>{appearanceModal.classList.add('open');appearanceModal.setAttribute('aria-hidden','false')};
+ const closeAppearance=()=>{appearanceModal.classList.remove('open');appearanceModal.setAttribute('aria-hidden','true')};
+ document.getElementById('homeAppearance').addEventListener('click',openAppearance);
+ document.getElementById('dashAppearance').addEventListener('click',openAppearance);
+ document.querySelectorAll('[data-appearance-close]').forEach(button=>button.addEventListener('click',closeAppearance));
+ document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice)));
+ try{applyTheme(localStorage.getItem(THEME_KEY)||'blue')}catch(error){applyTheme('blue')}
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeAppearance()});
  const dashboard=document.getElementById('clubDashboard');
  const dashboardOverview=document.getElementById('dashMain').innerHTML;
  const STORAGE_KEY='ihs-career-v1';

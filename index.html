@@ -286,7 +286,7 @@ html,body{overflow:hidden!important;overscroll-behavior:none;scrollbar-width:non
  let hasSave=false;
  try{hasSave=Boolean(localStorage.getItem('ihs.career.v1'));}catch(_){}
  if(hasSave){continueCareer.disabled=false;saveHint.textContent='Продолжить последнюю карьеру';continueCareer.setAttribute('aria-label','Продолжить последнюю карьеру');}
- newCareer.addEventListener('click',()=>showToast('Экран создания карьеры появится следующим этапом разработки.'));
+ // New career button opens the club-selection screen below.
  continueCareer.addEventListener('click',()=>{if(!hasSave)showToast('Сохранённая карьера пока не найдена.');else showToast('Загрузка карьеры будет подключена следующим этапом.');});
  if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(reg=>reg.update()).catch(()=>{});});}
  const requestLandscape=()=>{try{if(screen.orientation?.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(_){}};

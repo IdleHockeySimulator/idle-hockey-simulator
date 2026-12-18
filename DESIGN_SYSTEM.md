@@ -22,7 +22,9 @@ This document is the mandatory visual standard for every future screen, button, 
 - Provide clear pressed, hover, focus-visible, disabled, and loading states. Motion should be subtle and respect reduced-motion preferences.
 
 ## Typography and hierarchy
-- Use a restrained modern system sans-serif.
+- Oswald is the only permitted typeface throughout the entire game UI. Load weights 200, 300, 400, 500, 600, and 700; do not introduce fallback display fonts as design choices.
+- Use Oswald Light (300) for secondary labels, Regular (400) for body copy, Medium (500) for controls, SemiBold (600) for section headings, and Bold (700) for major titles and key metrics.
+- Use a restrained typographic hierarchy with consistent letter spacing. Keep text readable and avoid unnecessary all-caps.
 - Large, confident screen titles; compact uppercase tracking for eyebrow labels; muted secondary text.
 - Never sacrifice readability for translucency or decorative effects.
 

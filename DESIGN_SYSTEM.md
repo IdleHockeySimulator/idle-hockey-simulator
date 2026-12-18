@@ -53,3 +53,11 @@ The user's supplied references define the intended appearance: Apple Liquid Glas
 - All app screens and modal flows must be descendants of the fixed `.app` viewport container.
 - Full-screen overlays use `position:absolute; inset:0; width:100%; height:100%; box-sizing:border-box` and fully opaque base backgrounds; never position app screens relative to the document/body.
 - Use a single app-level viewport (`100dvh`, with `100vh` fallback) and safe-area insets. Content grids must use `min-height:0`; only their inner content areas may scroll. Keep headers and bottom action bars inside the viewport.
+
+
+## Career hub and persistence
+- Completing career setup must create a real career record and persist it locally; never stop at a temporary toast or in-memory pending config.
+- The main menu's Continue action must restore the saved career after a reload.
+- The first career destination is the club hub. It must identify the selected club, city, manager, season, difficulty, and career rules.
+- Future hub navigation may expose modules progressively, but unavailable modules must be clearly labelled as not yet implemented. Never fabricate roster, standings, finances, or schedule data.
+- Keep the hub within the same fixed landscape viewport and reuse the global Oswald + Liquid Glass system.

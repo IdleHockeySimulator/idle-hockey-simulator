@@ -47,3 +47,9 @@ The user's supplied references define the intended appearance: Apple Liquid Glas
 - Step 02: configure manager profile, management difficulty, financial realism, transfer realism, and roster control.
 - Preserve the selected club when navigating back from step 02 to step 01.
 - Do not claim a career is saved or playable until persistent save data and the simulation world are implemented.
+
+
+## Full-screen screen containment
+- All app screens and modal flows must be descendants of the fixed `.app` viewport container.
+- Full-screen overlays use `position:absolute; inset:0; width:100%; height:100%; box-sizing:border-box` and fully opaque base backgrounds; never position app screens relative to the document/body.
+- Use a single app-level viewport (`100dvh`, with `100vh` fallback) and safe-area insets. Content grids must use `min-height:0`; only their inner content areas may scroll. Keep headers and bottom action bars inside the viewport.
